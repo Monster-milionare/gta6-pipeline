@@ -37,7 +37,7 @@ RED_FLAGS_VAZAMENTO = ["vazamento exclusivo", "fonte anonima", "fonte anônima",
 RESSALVA_VAZAMENTO = ("nao confirm", "não confirm", "sem confirma", "nao e oficial", "não é oficial",
                       "nao foi confirmad", "não foi confirmad")
 
-MIN_LONG_WORDS, MAX_LONG_WORDS = 900, 1800
+MIN_LONG_WORDS, MAX_LONG_WORDS = 450, 1800   # supervisor 28/11: minimo alto obrigava o modelo a inventar jogo
 MIN_SHORT_WORDS, MAX_SHORT_WORDS = 60, 200
 
 # Acima desse limiar, dois roteiros do MESMO lote soam como "a mesma

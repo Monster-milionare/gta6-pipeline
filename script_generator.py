@@ -33,7 +33,7 @@ Regras rígidas:
    mesmo lote — nada de repetir a mesma estrutura "Top 5 curiosidades"
    em todos. Varie formato: pergunta, comparação, contagem regressiva,
    reação a um detalhe específico, contexto histórico da franquia etc.
-4. Roteiro do vídeo longo: 1000-1400 palavras (dá ~7-9 min falado, denso: cada bloco entrega um fato novo, sem enrolação).
+4. Roteiro do vídeo longo: 500-800 palavras. Se faltar fato confirmado, escreva MENOS; nunca encha com dica, missão, item ou mecânica inventada.
 5. Roteiro de cada short: 80-150 palavras (30-60s falado).
 6. Escreva em frases curtas e diretas (facilita a narração em TTS e a
    sincronização de legenda frase a frase).
@@ -66,7 +66,7 @@ Regras rígidas:
 14. A primeira frase do short quebra o padrao em ate 10 palavras, sem
     cumprimento e sem apresentacao. A ULTIMA frase fecha o loop voltando para o
     gancho da primeira (isso faz a pessoa rever o video e sobe a retencao).
-15. SOMENTE em shorts (o roteiro longo NAO muda e segue a regra 4, com 1000-1400
+15. SOMENTE em shorts (o roteiro longo NAO muda e segue a regra 4, com 500-800
     palavras): um unico assunto, promessa clara no inicio, 75-105 palavras,
     frases de 4 a 9 palavras, uma virada de ritmo a cada duas frases (o editor
     troca de plano a cada frase, entao cada frase precisa ser uma imagem/ideia
@@ -210,6 +210,12 @@ def _chat(client, prompt: str, temperatura: float = 0.9) -> dict:
     raise ultimo
 
 
+# Termos que so aparecem quando o modelo inventa jogabilidade (nada disso esta no knowledge_base.json).
+INVENCAO_DE_JOGO = ("loot", "desbloque", "bônus", "bonus", "modo silencioso", "ponto de observação", "ponto de observacao",
+                    "missões de ", "missoes de ", "nível de alerta", "nivel de alerta", "armas ", "etapa 1",
+                    "como vencer", "easter egg", "recompensa", "comerciantes", "esconderijo")
+
+
 def _problema_individual(kind: str, titulo: str, roteiro: str, tipo: str = "", veiculos=()):
     """Motivo pelo qual o item nao pode ir ao ar (None = ok)."""
     n = len(roteiro.split())
@@ -220,6 +226,10 @@ def _problema_individual(kind: str, titulo: str, roteiro: str, tipo: str = "", v
     if not titulo.strip():
         return "titulo vazio"
     baixo = roteiro.lower()
+    if tipo not in ("vazamento", "teoria"):
+        for termo in INVENCAO_DE_JOGO:
+            if termo in baixo or termo in titulo.lower():
+                return f"detalhe de jogo nao confirmado ('{termo}')"
     for flag in (RED_FLAGS_VAZAMENTO if tipo == "vazamento" else RED_FLAGS):
         if flag in baixo:
             return f"expressao de claim nao verificavel ('{flag}')"
@@ -247,7 +257,7 @@ def _gerar_um(client, kind: str, fatos: str, proibidos: list, angulo: str, motiv
               tipo: str = "", pegada: str = "", relato: dict | None = None, historico_idx: int = 0):
     """Pede UM roteiro (cada item em sua propria chamada: respostas curtas
     quase nunca quebram o JSON, e cada uma ja nasce sabendo o que e proibido)."""
-    alvo = ("1 roteiro de video longo de 1100 a 1400 palavras (abaixo de 1000 sera recusado; denso e sem enrolacao: cada bloco entrega um fato confirmado novo e termina com um gancho para o proximo)" if kind == "long"
+    alvo = ("1 roteiro de video longo de 550 a 800 palavras (so fatos confirmados; PROIBIDO inventar dicas, missoes, itens, armas, veiculos ou mecanicas para encher)" if kind == "long"
             else "1 roteiro de short (80-150 palavras)")
     if tipo == "teoria":
         alvo = (
