@@ -598,5 +598,15 @@
   "estilo": "cinema",
   "pegada": "numero",
   "publicado_em": "2026-11-29T19:50:00-03:00"
+ },
+ {
+  "video_id": "UmDFKOcz0v8",
+  "item_id": "short-2026-11-29-04",
+  "kind": "short",
+  "tipo": "short",
+  "titulo": "Vice City e Miami: o que é inspiração e o que é ficção",
+  "estilo": "neon",
+  "pegada": "contagem",
+  "publicado_em": "2026-11-29T20:50:00-03:00"
  }
 ]
