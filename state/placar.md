@@ -1,59 +1,59 @@
-# Placar da Atualizacao 2.0 - 28/11/2026 08:53 UTC
+# Placar da Atualizacao 2.0 - 29/11/2026 08:41 UTC
 
-Fonte das views: pagina. Videos medidos (20h+ no ar): 49. Media geral: 7.9 views/dia (janela de 4 dias).
+Fonte das views: pagina. Videos medidos (20h+ no ar): 53. Media geral: 9.9 views/dia (janela de 4 dias).
 
 
 ## Estilos de edicao
 
 | nome | videos | views/dia | peso |
 |---|---|---|---|
-| turbo | 9 | 15.0 | 1.732 |
-| cinema | 13 | 11.0 | 1.339 |
-| neon | 12 | 5.6 | 0.746 |
-| limpo | 4 | 4.8 | 0.733 |
-| jornal | 7 | 2.8 | 0.494 |
-| leak | 3 | 1.4 | 0.507 |
-| padrao | 1 | 0.2 | 0.677 |
+| jornal | 8 | 18.5 | 1.696 |
+| turbo | 10 | 14.4 | 1.378 |
+| cinema | 14 | 10.0 | 1.012 |
+| neon | 12 | 5.6 | 0.626 |
+| limpo | 5 | 4.1 | 0.585 |
+| leak | 3 | 1.4 | 0.486 |
+| padrao | 1 | 0.2 | 0.675 |
 
 ## Pegadas de roteiro
 
 | nome | videos | views/dia | peso |
 |---|---|---|---|
-| detalhe | 9 | 14.9 | 1.726 |
-| alerta | 6 | 10.6 | 1.254 |
-| numero | 5 | 8.8 | 1.08 |
-| mito | 4 | 8.7 | 1.069 |
-| contagem | 9 | 7.8 | 0.986 |
-| pergunta | 4 | 3.8 | 0.653 |
-| lista3 | 4 | 2.9 | 0.574 |
-| ab | 5 | 2.0 | 0.466 |
-| vazamento | 3 | 1.4 | 0.507 |
+| contagem | 10 | 19.5 | 1.808 |
+| detalhe | 10 | 13.5 | 1.3 |
+| mito | 4 | 10.9 | 1.068 |
+| numero | 5 | 9.2 | 0.949 |
+| alerta | 7 | 9.1 | 0.934 |
+| pergunta | 4 | 3.7 | 0.584 |
+| lista3 | 5 | 2.6 | 0.471 |
+| ab | 5 | 2.0 | 0.43 |
+| vazamento | 3 | 1.4 | 0.486 |
 
 ## Tipos
 
 | nome | videos | views/dia | peso |
 |---|---|---|---|
-| short | 33 | 10.0 | 1.243 |
-| teoria | 2 | 5.2 | 0.832 |
-| long | 11 | 4.0 | 0.586 |
-| vazamento | 3 | 1.4 | 0.507 |
+| short | 37 | 12.6 | 1.255 |
+| teoria | 2 | 5.2 | 0.765 |
+| long | 11 | 4.1 | 0.504 |
+| vazamento | 3 | 1.4 | 0.486 |
 
 ## Ultimos videos
 
 | video | estilo | pegada | views |
 |---|---|---|---|
-| Por que Grassrivers apareceu em GTA VI? | neon | contagem | ? |
-| 30 fps em GTA VI: o que muda para você | limpo | numero | ? |
-| PS5, PS5 Pro ou Xbox: onde jogar GTA VI? | turbo | lista3 | ? |
-| GTA VI no PS5: 4 coisas oficiais antes de começar | jornal | contagem | ? |
-| GTA VI bate recorde e define padrão técnico? | cinema | lista3 | 3 |
+| Vice City e Miami: o que é inspiração e o que é ficção | neon | contagem | ? |
+| Black Friday: PS5 no topo do faturamento com GTA VI | cinema | numero | ? |
+| Festival em Miami: onde foi e quem tocou? | turbo | detalhe | ? |
+| Três anos de espera por GTA VI: os momentos oficiais | cinema | alerta | ? |
+| O vazamento que a Rockstar chamou de 'heartbreaking' | turbo | contagem | ? |
+| Por que Grassrivers apareceu em GTA VI? | neon | contagem | 32 |
+| 30 fps em GTA VI: o que muda para você | limpo | numero | 8 |
+| PS5, PS5 Pro ou Xbox: onde jogar GTA VI? | turbo | lista3 | 61 |
+| GTA VI no PS5: 4 coisas oficiais antes de começar | jornal | contagem | 127 |
+| GTA VI bate recorde e define padrão técnico? | cinema | lista3 | 1 |
 | Alerta: O que a Rockstar já prometeu e ainda não disse? | turbo | alerta | 0 |
-| GTA VI roda a 60 fps? A resposta é não | limpo | detalhe | 1 |
-| O que os trailers realmente confirmaram? Descubra! | neon | lista3 | 0 |
-| PS5 realmente tem mais quedas de FPS no GTA VI? | turbo | mito | 16 |
+| GTA VI roda a 60 fps? A resposta é não | limpo | detalhe | 3 |
+| O que os trailers realmente confirmaram? Descubra! | neon | lista3 | 2 |
+| PS5 realmente tem mais quedas de FPS no GTA VI? | turbo | mito | 50 |
 | Trailers x Realidade: 3 revelações que mudam GTA VI | jornal | lista3 | 0 |
-| Qual console tem menos quedas de FPS em GTA VI? | turbo | pergunta | 1 |
-| Leonida revelada: 6 regiões e o detalhe que ninguém viu | limpo | detalhe | 0 |
-| Qual região de Leonida define seu império? | neon | lista3 | 1 |
-| Leaker lança .exe: GTA VI no PC, mito? | neon | mito | 11 |
-| Vice City vs Mount Kalaga: escolha seu domínio | cinema | ab | 0 |

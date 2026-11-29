@@ -1,32 +1,32 @@
 {
  "estilos": {
-  "jornal": 0.494,
-  "cinema": 1.339,
-  "leak": 0.507,
-  "padrao": 0.677,
-  "neon": 0.746,
-  "limpo": 0.733,
-  "turbo": 1.732
+  "jornal": 1.696,
+  "cinema": 1.012,
+  "leak": 0.486,
+  "padrao": 0.675,
+  "neon": 0.626,
+  "limpo": 0.585,
+  "turbo": 1.378
  },
  "pegadas": {
-  "pergunta": 0.653,
-  "alerta": 1.254,
-  "vazamento": 0.507,
-  "detalhe": 1.726,
-  "mito": 1.069,
-  "numero": 1.08,
-  "contagem": 0.986,
-  "ab": 0.466,
-  "lista3": 0.574
+  "pergunta": 0.584,
+  "alerta": 0.934,
+  "vazamento": 0.486,
+  "detalhe": 1.3,
+  "mito": 1.068,
+  "numero": 0.949,
+  "contagem": 1.808,
+  "ab": 0.43,
+  "lista3": 0.471
  },
  "tipos": {
-  "long": 0.586,
-  "short": 1.243,
-  "vazamento": 0.507,
-  "teoria": 0.832
+  "long": 0.504,
+  "short": 1.255,
+  "vazamento": 0.486,
+  "teoria": 0.765
  },
- "amostra": 49,
- "media_views_dia": 7.9,
- "atualizado": "2026-11-28T08:53+00:00",
+ "amostra": 53,
+ "media_views_dia": 9.9,
+ "atualizado": "2026-11-29T08:41+00:00",
  "fonte_views": "pagina"
 }
