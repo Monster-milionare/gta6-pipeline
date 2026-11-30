@@ -134,3 +134,11 @@ AMB_3D.update({
 })
 PONTOS.update({"restaurante": {"mesa", "vela", "porta", "balcao"}, "escritorio": {"mesa", "computador", "janela", "planta"},
                "casamento": {"altar", "noiva", "bancos", "bolo"}, "elevador": {"botoes", "espelho", "teto"}})
+
+
+# SERIE: cenarios da serie 30 Dias Pra Mudar
+AMB_3D.update({
+    "quarto": dict(era="moderno", mostra="quarto bagunçado do Zé: cama desarrumada, PC gamer, pôster, caixas de pizza, janela de noite"),
+    "academia": dict(era="moderno", mostra="academia de bairro: esteira, supino, halteres, espelho grande"),
+})
+PONTOS.update({"quarto": {"cama", "computador", "janela", "pizza"}, "academia": {"esteira", "supino", "halteres", "espelho"}})

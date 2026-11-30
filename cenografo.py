@@ -10,7 +10,7 @@ import unicodedata
 
 CENARIOS = ["conves", "terra", "cabine", "palacio", "cidade", "cidade-antiga", "campo", "laboratorio", "lua", "arena",
             "deserto", "aerodromo", "selva", "vapor", "cidade-medieval", "cidade-colonial", "cidade-vitoriana", "cidade-futuro",
-            "cidade-oriental", "restaurante", "escritorio", "casamento", "elevador"]   # NFI:cenarios
+            "cidade-oriental", "restaurante", "escritorio", "casamento", "elevador", "quarto", "academia"]   # NFI:cenarios SERIE:cenarios
 # Protagonistas "viajantes no tempo" (o VOCE dos formatos em que o espectador acorda em outra epoca): rodizio pelo id
 VIAJANTES = ["viajante", "viajante-f", "estudante"]
 
