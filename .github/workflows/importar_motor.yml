@@ -1,13 +1,13 @@
-name: Importar motor 3D do Plano B (serie 30 dias)
+name: Importar motor 2D do Mata Adentro (serie 30 dias)
 
-# O canal virou "Nao Faca Isso" (humor). Este workflow copia o motor 3D do Plano B (repo publico), aplica o modo
-# humor (humor_patch.py, que vem no humor.zip junto com cenarios, roteiros e temas) e guarda a fila antiga do
-# Zero Gravidade DESATIVADA (nada e apagado). Pode rodar de novo para puxar melhorias novas do motor do Plano B.
+# Serie interativa "30 Dias Pra Mudar" (antigo GTA VI Brasil), em 2D. Este workflow copia o motor 2D do Mata Adentro
+# (repo publico) e aplica serie2d_patch.py (cenarios urbanos, elenco, celular, HUD do dia, identidade do canal).
+# Pode rodar de novo para puxar melhorias do motor do Mata Adentro. Nada e apagado: estado antigo fica em state/gta_antigo.
 on:
   workflow_dispatch:
     inputs:
       ref:
-        description: "commit ou branch do Plano B"
+        description: "commit ou branch do Mata Adentro"
         default: "main"
 
 permissions:
@@ -26,26 +26,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Copiar o motor e aplicar o modo humor
+      - name: Copiar o motor 2D e aplicar a serie
         run: |
           set -e
-          git clone -q https://github.com/Monster-milionare/plano-b-pipeline /tmp/pb
-          (cd /tmp/pb && git checkout -q "${{ github.event.inputs.ref }}")
+          git clone -q https://github.com/Monster-milionare/mata-adentro-pipeline /tmp/ma
+          (cd /tmp/ma && git checkout -q "${{ github.event.inputs.ref }}")
           rsync -a --exclude .git --exclude .github --exclude conteudo --exclude state --exclude previas \
-                --exclude temas.txt --exclude temas_longos.txt --exclude README.md --exclude notas_qualidade.md /tmp/pb/ ./
-          if [ -f humor.zip ]; then unzip -o humor.zip && rm -f humor.zip; fi
-          python3 humor_patch.py
-          python3 serie_patch.py
-          # o estado antigo do canal GTA VI fica guardado (nada e apagado)
+                --exclude temas.txt --exclude temas_longos.txt --exclude README.md --exclude leiame.md /tmp/ma/ ./
+          python3 serie2d_patch.py
           mkdir -p state/gta_antigo
           for f in pesos.json placar.md videos.json views.json; do
             if [ -f "state/$f" ] && [ ! -f "state/gta_antigo/$f" ] && ! grep -q '"dia-' "state/$f" 2>/dev/null; then git mv "state/$f" "state/gta_antigo/$f"; fi
           done
           python3 -m py_compile *.py
+          python3 coerencia.py --todos || true
       - name: Commit
         run: |
           git config user.name "serie30-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -q -m "feat: serie 30 Dias Pra Mudar - motor 3D do Plano B"
+          git diff --cached --quiet || git commit -q -m "feat: serie 30 Dias Pra Mudar em 2D - motor do Mata Adentro"
           for i in 1 2 3; do git push && break; git pull --rebase --autostash origin main; sleep 3; done
