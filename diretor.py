@@ -52,24 +52,6 @@ PONTOS_KW = {
         "dinos": r"dinossaur\w*|manada|braquiossaur\w*|pescoco",
         "trex": r"\bt-?rex\b|tiranossaur\w*|predador",
     },
-    "roma": {
-        "coliseu": r"coliseu|anfiteatro|gladiador\w*|arena",
-        "templo": r"templo\w*|deuses|sacrific\w*|altar",
-        "arco": r"\barco\b|triunfo",
-        "fogo": r"\bfogo\b|chamas?|incendi\w*|queima\w*|fumaca",
-        "cidade": r"\broma\b|cidade|forum|ruas?",
-        "escadaria": r"escada\w*|degraus",
-        "chao": r"\bchao\b|corpos?|mort[oa]s",
-    },
-    "chernobyl": {
-        "reator": r"reator\w*|bloco (quatro|4)|explos\w*|nucleo|telhado",
-        "coluna": r"\bazul\b|brilho|luz|coluna",
-        "chamine": r"chamine\w*|torre",
-        "cidade": r"pripyat|cidade|predios?|casa|familia",
-        "roda": r"roda.gigante|parque",
-        "caminhao": r"caminh\w*|bombeiros?|mangueira\w*|sirene\w*",
-        "grafite": r"grafite|pedras? pretas?|blocos? pretos?|\bchao\b|destrocos",
-    },
     "vapor": {
         "iceberg": r"iceberg|gelo|montanha de gelo",
         "mar": r"\bmar\b|oceano|\bagua\b|escuro",
@@ -88,13 +70,6 @@ NAO_NOMES = {"cidadao", "cidada", "marujo", "nativo", "soldado", "soldado romano
              "senador", "pretoriano", "escravo", "gladiador", "legionario", "plebeu", "plebeia", "menino", "menina", "dino",
              "bebe tricera", "viking", "egipcio", "samurai", "asteca", "cavaleiro", "engenheiro usina", "liquidador",
              "morador", "moradora", "oficial sovietico", "cidadao romano", "cidada romana", "medico"}
-PONTOS_KW.update({
-    "cidade-medieval": {"igreja": r"igreja\w*|catedral|sinos?|padre|missa", "poco": r"\bpoco\b|\bagua\b", "mercado": r"mercado|feira|barraca\w*|vende\w*"},
-    "cidade-colonial": {"igreja": r"igreja\w*|capela|sinos?|missa", "chafariz": r"chafariz|fonte|praca|\bagua\b"},
-    "cidade-vitoriana": {"relogio": r"relogio|torre|horas?\b", "bonde": r"bonde|eletric\w*|trilhos?", "banca": r"jorna\w*|noticia\w*|banca"},
-    "cidade-futuro": {"torre": r"torre|predios?|arranha", "carros": r"carros?|voador\w*|voando|drones?"},
-    "cidade-oriental": {"pagode": r"pagode|templo|santuario", "torii": r"portal|torii|portao"},
-})
 PONTOS_KW_GERAIS = {"ceu": r"\bceu\b|estrelas|\blua\b", "grupo": r"todos|voces|grupo|juntos"}
 
 
@@ -243,7 +218,6 @@ def planejar(conteudo: dict, sintetizar, elenco_vozes, work: Path):
     pov = conteudo.get("formato", "") in FORMATOS_POV or bool(conteudo.get("pov"))
     todos, bt, ultimo = [], [], None
     for ci, c in enumerate(cenas):
-        c = _quem_para_boneco(conteudo, c)
         if c.get("beats"):
             beats = [dict(b) for b in c["beats"]]
             pap = papeis_do_amb(conteudo, c.get("amb"), com_nomes=True)
@@ -288,7 +262,7 @@ def planejar(conteudo: dict, sintetizar, elenco_vozes, work: Path):
 
     shots, eventos, acoes, sfx = [], [], [], []
     tem_prot = bool((conteudo.get("elenco") or {}).get("prot"))
-    humor = conteudo.get("formato") in ("nao-faca", "serie")     # canal de humor: cenarios com cameras proprias (f0c, eu-frente...)
+    eh_2d = conteudo.get("motor") == "2d"
     n_ampla = 0
     for k, x in enumerate(bt):
         b, c, a, t1 = x["b"], x["c"], x["a"], x["t1"]
@@ -304,7 +278,7 @@ def planejar(conteudo: dict, sintetizar, elenco_vozes, work: Path):
         if alvo == "grupo" and not aqui:
             alvo = "ampla"
         zoom_b = b.get("zoom")
-        if k > 0 and alvo == "ampla" and not pov and tem_prot and not humor and b.get("fx", c.get("fx", "")) not in FX_SEM_ELENCO:
+        if k > 0 and alvo == "ampla" and not pov and tem_prot and not eh_2d and b.get("fx", c.get("fx", "")) not in FX_SEM_ELENCO:
             # a "ampla" dos cenarios fica atras de "voce": com o protagonista visivel vira as costas dele, de cima.
             # Metade das amplas vira um plano aberto DE FRENTE para ele, com o lugar ao fundo (pedido do Andre 30/11).
             n_ampla += 1
@@ -327,7 +301,7 @@ def planejar(conteudo: dict, sintetizar, elenco_vozes, work: Path):
         if k == 0 and gancho and dur > GANCHO_PLANO + 0.6 and gente is not None:
             # GANCHO: abre num rosto reagindo (susto + impacto + zoom rapido) e so depois chicoteia para o lugar
             tg = a + GANCHO_PLANO
-            shots.append(dict(base, t0=a, t1=tg, cam=gancho, mov="punch", zoom=0.8, pov=False, maos=None))
+            shots.append(dict(base, t0=a, t1=tg, cam=gancho, mov="punch", zoom=None if eh_2d else 0.8, pov=False, maos=None))
             if gancho != "prot" or not pov:
                 acoes.append({"quem": gancho, "faz": "susto", "para": alvo, "t0": a + 0.05, "t1": tg})
             sfx.append((a, "impacto"))
@@ -340,9 +314,8 @@ def planejar(conteudo: dict, sintetizar, elenco_vozes, work: Path):
             # fala longa: corta a cada ~2 s alternando alvo, reacao e um "punch-in" no alvo (jump cut)
             n = min(4, int(-(-dur // 2.0)))
             seq = [(alvo, mov, zoom_b)]
-            reac_cam = (reac + "c") if (humor and reac and re.match(r"^f\d$", reac)) else reac   # humor: close calibrado
-            alt = [(reac_cam, "corte", None)] if reac else []
-            alt += [(alvo, "punch", (zoom_b or 1) * 1.15)]
+            alt = [(reac, "corte", None)] if reac else []
+            alt += [(alvo, "punch", zoom_b if eh_2d else (zoom_b or 1) * 1.15)]   # no 2D o zoom e absoluto: o "punch" fica no motor
             if reac and reac != "grupo" and len(presentes(amb_b, a + dur * 0.8)) >= 2:
                 alt += [("grupo", "zoom", None)]
             while len(seq) < n:
@@ -353,7 +326,7 @@ def planejar(conteudo: dict, sintetizar, elenco_vozes, work: Path):
                 if j:
                     sh["maos"] = None
                 shots.append(sh)
-                if j and cam_j == reac_cam and reac.startswith("f") and alvo not in ("grupo", "ampla"):
+                if j and cam_j == reac and reac.startswith("f") and alvo not in ("grupo", "ampla"):
                     acoes.append({"quem": reac, "faz": "olha", "para": alvo, "t0": tj0, "t1": tj1})
         else:
             shots.append(dict(base, t0=a, t1=t1, cam=alvo, mov=mov, zoom=zoom_b))
@@ -553,32 +526,6 @@ def calcular_presenca(bt: list, conteudo: dict, pov: bool, gancho=None):
 
 def _entra_explicito(xs, fid) -> bool:
     return any(fid in _lista(x["b"].get("entra")) for x in xs)
-
-
-def _quem_para_boneco(conteudo: dict, cena: dict) -> dict:
-    """Roteiro que escreve o NOME do papel em "quem" (ex.: "camponesa") vira "f0/f1/f2" ou "prot". Sem isso a pessoa
-    nao entrava em cena, a camera nao ia nela e a voz saia como a do narrador (masculina ate para mulher)."""
-    el = conteudo.get("elenco") or {}
-    amb = cena.get("amb", "")
-    lista = ((el.get("amb") or {}).get(amb) or el.get("f") or [])[:3]
-    prot = (el.get("protAmb") or {}).get(amb) or el.get("prot")
-
-    def troca(x):
-        q = x.get("quem")
-        if not q or q in ("narrador", "radio", "prot") or re.match(r"^f\d$", q):
-            return x
-        if q in lista:
-            return dict(x, quem=f"f{lista.index(q)}")
-        if q == prot:
-            return dict(x, quem="prot")
-        print(f"[diretor] aviso: '{q}' fala em '{amb}' mas nao esta no elenco desse cenario", flush=True)
-        return x
-
-    cena = dict(cena)
-    for k in ("falas", "beats"):
-        if cena.get(k):
-            cena[k] = [troca(x) for x in cena[k]]
-    return cena
 
 
 def legenda_em(legendas, t, idx=0):

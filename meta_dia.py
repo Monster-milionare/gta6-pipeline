@@ -13,13 +13,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 BRT = timezone(timedelta(hours=-3))
-try:
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import config as _cfg
-    _META_CFG = getattr(_cfg, "SHORTS_POR_DIA", 2)
-except Exception:
-    _META_CFG = 2
-META = int(os.environ.get("META_SHORTS") or _META_CFG)   # o mesmo numero do programador (config.SHORTS_POR_DIA)
+META = int(os.environ.get("META_SHORTS", "1"))   # SERIE2D:meta
 JANELAS_FIXAS = [9, 12, 15, 18][:META] if META <= 4 else [9, 11, 13, 15, 17, 19][:META]
 INTERVALO_MIN = 70  # minutos entre dois videos
 ANTECEDENCIA_MIN = 45  # dispara o render este tanto antes do horario-alvo (o render leva ~5 min em 2D e ~25 em 3D)
@@ -27,13 +21,6 @@ ANTECEDENCIA_MIN = 45  # dispara o render este tanto antes do horario-alvo (o re
 
 def janelas_do_dia(dia):
     """Horarios-alvo (Brasilia) do dia: agenda aprendida de horarios.py; se falhar, as janelas fixas de sempre."""
-    try:   # MESMOS horarios do programador (senao o agendador soltava extra em outro horario)
-        import programador
-        h = [hh for hh, _m in programador.horas_do_dia(dia, META)]
-        if len(h) == META:
-            return h
-    except Exception as exc:
-        print(f"[meta_dia] horarios do programador falharam ({str(exc)[:80]})")
     try:
         import horarios
         h = horarios.planejar(dia, qtd=META)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renderiza e publica o(s) proximo(s) video(s) do Plano B da Historia.
+"""Renderiza e publica o(s) proximo(s) video(s) do Mata Adentro.
 
 Uso:
   python publish.py                 # publica 1 video pendente (o mais antigo)
@@ -28,7 +28,7 @@ def _renderizar(c, saida, estilo):
 
 PUB = config.STATE_DIR / "publicados.json"
 VIDEOS = config.STATE_DIR / "videos.json"
-HASHTAGS = "#shorts #30dias #serie #voceescolhe #humor #romance #brasil"   # NFI:hashtags
+HASHTAGS = "#shorts #30diaspramudar #serie #vocedecide #romance #humor #brasil"   # SERIE2D:hashtags
 
 
 class CotaEsgotada(Exception):
@@ -61,10 +61,12 @@ def _motor(c: dict) -> str:
 
 
 def alternar(fila: list) -> list:
-    """Andre 27/11: 100% 3D. Continuacao pelo voto primeiro (mesmo se o episodio original era 2D), depois Shorts 3D.
-    Sem estoque 3D, segue a fila normal como ultimo recurso (melhor um 2D do que um dia vazio) e avisa no log."""
+    """Rodizio do dia: 3 Shorts 2D + 1 Short 3D. O 3D entra como o 2o Short do dia (horario nobre da tarde);
+    os outros tres sao 2D. Sem estoque do motor desejado, segue a fila normal (e avisa no log)."""
     if not fila:
         return fila
+    if not any(_motor(c) == "3d" for c in fila):
+        return fila  # canal 100% 2D: nao ha rodizio com 3D
     from zoneinfo import ZoneInfo
     pub = _ler(PUB, [])
     por_id = {}
@@ -85,13 +87,13 @@ def alternar(fila: list) -> list:
             continue
         if c and c.get("formato") != "longo" and dia == hoje:
             feitos_hoje.append(_motor(c))
-    n, tem2d = len(feitos_hoje), "2d" in feitos_hoje
-    quer = "3d"                                              # Andre 27/11: 100% 3D (2D so em continuacao de episodio 2D)
-    pref = [c for c in fila if c.get("continuacao_de")] + [c for c in fila if _motor(c) == quer and not c.get("continuacao_de")]
+    n, tem3d = len(feitos_hoje), "3d" in feitos_hoje
+    quer = "3d" if (n >= 1 and not tem3d) else "2d"
+    pref = [c for c in fila if _motor(c) == quer]
     if not pref:
         print(f"[publish] rodizio: hoje {n} Short(s) ({', '.join(feitos_hoje) or '-'}), queria {quer.upper()} mas nao ha estoque - seguindo a fila normal. CRIE MAIS Shorts {quer.upper()}.", flush=True)
         return fila
-    print(f"[publish] rodizio 100% 3D: hoje {n} Short(s) ({', '.join(feitos_hoje) or '-'}) -> agora {quer.upper()} ({pref[0]['id']}).", flush=True)
+    print(f"[publish] rodizio 3x2D+1x3D: hoje {n} Short(s) ({', '.join(feitos_hoje) or '-'}) -> agora {quer.upper()} ({pref[0]['id']}).", flush=True)
     return pref + [c for c in fila if c not in pref]
 
 
@@ -110,9 +112,7 @@ def _descricao(c: dict) -> str:
     cred = ""
     if c.get("_creditos_musica"):
         cred = "\n\nMúsica:\n" + "\n".join(dict.fromkeys(c["_creditos_musica"]))
-    return (topo + (f"{fixo}\n\n" if fixo else "") + f"{c['descricao']}\n\n30 Dias Pra Mudar: o Zé tem 30 dias pra conquistar a Bia, e quem decide o que ele faz é VOCÊ.\n"
-            f"Comenta A ou B: a mais votada vira o próximo dia. Se inscreve pra não perder nenhum episódio!\n\n"
-            f"Série de ficção e humor.{cred}\n\n{HASHTAGS}")   # NFI:descricao
+    return (topo + (f"{fixo}\n\n" if fixo else "") + f"{c['descricao']}\n\n30 Dias Pra Mudar: o Zé tem 30 dias pra conquistar a Bia, uma garota que ninguém viu direito ainda. Quem decide o que ele faz é VOCÊ.\nComente A ou B: a opção mais votada vira o dia de amanhã!\n\nSérie de ficção e humor, episódio novo todo dia.{cred}\n\n{HASHTAGS}")
 
 
 def _enviar_youtube(video: Path, c: dict, publicar_em: str | None = None) -> str:
@@ -142,7 +142,7 @@ def registrar(c: dict, video_id: str, estilo: str, agora_iso: str, ig_id=None, a
 
 
 def _legenda_ig(c: dict) -> str:
-    return (f"{c['titulo']}\n\nSegue a serie 30 Dias Pra Mudar: voce decide o proximo dia!\n\n#serie #humor #romance")   # NFI:ig
+    return (f"{c['titulo']}\n\nSegue @30diaspramudaroficial e decide o próximo dia! Comenta A ou B.\n\n#30diaspramudar #serie #vocedecide #romance #humor")
 
 
 def _so_instagram(fila: list, a) -> int:

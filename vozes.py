@@ -10,8 +10,7 @@ import hashlib
 
 FEMININOS = {"rainha", "cidada", "cleopatra", "isabel", "cidada-berlim", "cidada-berlim2", "exploradora", "bebe-tricera",
              "passageira", "telefonista",
-             "camponesa", "senhora-colonial", "quitandeira", "dama-vitoriana", "dama-japonesa", "cidada-futuro", "aldea",
-             "viajante-f", "moradora", "plebeia", "cidada-romana", "menina"}
+             "ribeirinha", "iara", "matinta", "moca", "bia", "cida", "vizinha", "amiga"}   # SERIE2D:fem
 GRAVES = {"rei", "imperador", "cabral", "general-romano", "faraoh", "viking", "napoleao", "guia", "oficial", "capitao"}
 AGUDOS = {"cidadao2", "marujo2", "nativo3", "newton", "bebe-tricera", "menino"}
 
@@ -73,6 +72,7 @@ class Elenco:
         lista = NARRADORES if feminino is None else (NARRADORES_F if feminino else NARRADORES_M)
         idx = (n_pub // 2) if n_pub is not None else _h(self.semente)
         self.narrador = (elenco.get("narrador_voz") and (elenco["narrador_voz"], "+0Hz")) or lista[idx % len(lista)]
+        self.narrador = NARRADORA_SERIE   # SERIE2D:narradora - a mesma narradora todo episodio (identidade da serie)
         k = _h(self.semente + "m")
         self.masc = MASCULINAS[k % len(MASCULINAS):] + MASCULINAS[:k % len(MASCULINAS)]
         k = _h(self.semente + "f")
@@ -93,6 +93,8 @@ class Elenco:
         if quem in ("", "narrador", None):
             return self.narrador
         papel = papel_de(quem, cena, self.elenco).replace("-traje", "")     # mesma pessoa = mesma voz, com ou sem traje
+        if papel in VOZES_SERIE:                     # SERIE2D:vozes - cada personagem da serie tem SEMPRE a mesma voz
+            return VOZES_SERIE[papel]
         if papel not in self.por_papel:
             if papel in FEMININOS:
                 v, self.nf = self._proxima(self.fem, self.nf)
@@ -102,9 +104,11 @@ class Elenco:
             self.por_papel[papel] = (v[0], _hz(v[1], extra))
         return self.por_papel[papel]
 
-# NFI: vozes do canal de humor - narrador de zoeira (rapido, animado) e papeis femininos novos
-FEMININOS |= {"crush", "chefa", "noiva", "convidada", "sogra", "jorginha"}
-GRAVES |= {"seguranca", "chefe", "padre"}
-NARRADORES_M = [("pt-BR-MacerioMultilingualNeural", "~+6Hz@+14%"), ("pt-BR-AntonioNeural", "~+5Hz@+12%")]
-NARRADORES_F = [("pt-BR-ThalitaMultilingualNeural", "~+3Hz@+9%")]
-NARRADORES = NARRADORES_M + NARRADORES_F
+
+# SERIE2D: vozes da serie 30 Dias Pra Mudar
+NARRADORA_SERIE = ("pt-BR-FranciscaNeural", "~+2Hz@+20%")
+VOZES_SERIE = {"ze": ("pt-BR-AntonioNeural", "+4Hz"), "tiao": ("pt-BR-MacerioMultilingualNeural", "+6Hz"),
+               "rafa": ("pt-BR-AntonioNeural", "-8Hz"), "bia": ("pt-BR-ThalitaMultilingualNeural", "+3Hz"),
+               "cida": ("pt-BR-ThalitaMultilingualNeural", "-6Hz"), "vizinha": ("pt-BR-FranciscaNeural", "+8Hz"),
+               "amiga": ("pt-BR-ThalitaMultilingualNeural", "+9Hz"), "sorveteiro": ("pt-BR-MacerioMultilingualNeural", "-4Hz"),
+               "personal": ("pt-BR-MacerioMultilingualNeural", "-7Hz"), "porteiro": ("pt-BR-AntonioNeural", "-3Hz")}

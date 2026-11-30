@@ -20,7 +20,6 @@ import chamada_longo
 import estilos
 import musica
 import musica_real
-import config   # NFI:config
 import render as R
 import tts
 
@@ -149,7 +148,7 @@ def _cartao_inscreva(formato):
     bb = f1.getbbox(txt)
     d.text(((w - (bb[2] - bb[0])) // 2 - bb[0] + 40, 58 - (bb[3] - bb[1]) // 2 - bb[1]), txt, font=f1, fill=(255, 255, 255, 255))
     sub = {"escolha": "A MAIS VOTADA VIRA A PARTE 2", "quem-venceria": "TODO DIA UM DUELO NOVO",
-           "futuro": "TODO DIA UM FUTURO NOVO", "serie": "A MAIS VOTADA É O DIA DE AMANHÃ"}   # SERIE:cta.get(formato, "TODO DIA UMA HISTÓRIA NOVA")
+           "futuro": "TODO DIA UM FUTURO NOVO", "serie": "A MAIS VOTADA É O DIA DE AMANHÃ"}.get(formato, "TODO DIA UMA HISTÓRIA NOVA")
     t = R._texto_contorno(sub, 52, (255, 214, 10), 8)
     if t.width > w:
         k = w / t.width
@@ -175,12 +174,12 @@ def render_pov3d(conteudo: dict, out_path: Path, estilo_nome: str | None = None,
     import sfx as SFX
     work = config.OUT_DIR / f"_work_{conteudo['id']}"
     work.mkdir(parents=True, exist_ok=True)
-    estilo = estilos.ESTILOS.get(estilo_nome or conteudo.get("estilo") or "sepia") or estilos.ESTILOS["sepia"]
+    estilo = estilos.ESTILOS[estilo_nome or conteudo.get("estilo") or "sepia"]
     conteudo = cenografo.preparar(conteudo)
     cenas = conteudo["cenas"]
 
     sintetizar = tts.synthesize_sentences
-    if fake_tts or os.environ.get("PLANOB_FAKE_TTS") == "1":
+    if fake_tts or os.environ.get("CANAL_FAKE_TTS") == "1":
         import tts_fake
         sintetizar = tts_fake.synthesize_sentences
     import vozes
@@ -193,17 +192,6 @@ def render_pov3d(conteudo: dict, out_path: Path, estilo_nome: str | None = None,
     elenco_vozes = vozes.Elenco(conteudo.get("elenco") or {}, semente=conteudo["id"], feminino=feminino, n_pub=n_pub)
     print(f"[render3d] narracao: voz {'feminina' if feminino else 'masculina'} ({elenco_vozes.narrador[0]})", flush=True)
     P = diretor.planejar(conteudo, sintetizar, elenco_vozes, work)
-    lim = getattr(config, "DURACAO_MAX_SHORT", 0)
-    if lim and conteudo.get("formato") != "longo" and P["dur_voz"] > lim + 1.0 and sintetizar is tts.synthesize_sentences:
-        # Short de 30 a 40 s DE VERDADE (medido no audio pronto): passou, a voz inteira fala mais rapido e refaz o plano
-        extra = min(22, int((P["dur_voz"] / (lim - 1.0) - 1) * 100) + 2)
-        print(f"[render3d] fala com {P['dur_voz']:.1f}s (limite {lim:.0f}s): refazendo a voz {extra}% mais rapida", flush=True)
-        tts.RATE_EXTRA = extra
-        try:
-            P = diretor.planejar(conteudo, sintetizar, elenco_vozes, work)
-        finally:
-            tts.RATE_EXTRA = 0
-        print(f"[render3d] fala agora com {P['dur_voz']:.1f}s", flush=True)
     import qualidade
     Q = qualidade.avaliar(conteudo, P)
     for a in Q["avisos"]:
@@ -221,6 +209,15 @@ def render_pov3d(conteudo: dict, out_path: Path, estilo_nome: str | None = None,
         t_cta = max(tempos_cena[-1][0], dur_voz * 0.6)
         cartao_cta = _cartao_inscreva(conteudo.get("formato", ""))
         P["sfx"] = sorted(list(P["sfx"]) + [(t_cta + 0.05, "sino")])
+    cel = _celular_plano(conteudo, tempos_cena, dur_voz)     # SERIE2D:celular - mensagens da Bia na tela
+    for c_ in cel:
+        for tm_, _ in c_["tempos"]:
+            P["sfx"] = sorted(list(P["sfx"]) + [(tm_, "plim")])
+    if cartao_cta is not None and cel:        # o botao de inscricao espera o celular do fim sair da tela
+        fim_cel = max((c_["t1"] for c_ in cel if c_["t0"] <= t_cta + 0.5 <= c_["t1"] + 3), default=None)
+        if fim_cel and fim_cel > t_cta:
+            P["sfx"] = sorted([x for x in P["sfx"] if not (x[1] == "sino" and abs(x[0] - (t_cta + 0.05)) < 0.01)] + [(fim_cel + 0.05, "sino")])
+            t_cta = fim_cel
     nframes = int(total * FPS)
 
     segmentos = musica_real.plano_por_cenas([c for c, _ in P["climas"]], [t for _, t in P["climas"]], estilo.musica)
@@ -240,7 +237,7 @@ def render_pov3d(conteudo: dict, out_path: Path, estilo_nome: str | None = None,
 
     vig = R._vinheta(0.55)
     ep = conteudo.get("episodio") or {"e-se": "E SE...?", "voce-acorda": "VOCÊ ACORDA EM...", "quem-venceria": "QUEM VENCERIA?", "debate": "QUEM TEM RAZÃO?",
-                                       "pov": "POV", "escolha": "VOCÊ ESCOLHE", "futuro": "VOCÊ ACORDA NO FUTURO", "nao-faca": "NÃO FAÇA ISSO"}.get(conteudo.get("formato", "e-se"), "PLANO B")
+                                       "pov": "POV", "escolha": "VOCÊ ESCOLHE", "futuro": "VOCÊ ACORDA NO FUTURO"}.get(conteudo.get("formato", "e-se"), "30 DIAS PRA MUDAR")   # SERIE2D:chip3d
     barra = _barra_ep(ep, conteudo.get("titulo_curto") or conteudo["titulo"])
     uis = [(tempos_cena[i], c["ui"]) for i, c in enumerate(cenas) if c.get("ui")]
     leg_idx = 0
@@ -299,10 +296,6 @@ def render_pov3d(conteudo: dict, out_path: Path, estilo_nome: str | None = None,
                     R._blit(frame, im, (W - im.width) // 2, int(H * 0.52), opac=min(ent, sai))
                     break
 
-            # NFI:overlay - humor: faixa "REGRA No 1", carimbo "NAO FACA ISSO" e tarja "CENSURADO", por batida
-            if getattr(config, "CANAL_HUMOR", False):
-                frame = _humor_overlay(frame, t, P["beats"])
-
             # chip do episodio + titulo (primeiros 3 s)
             if t < 3.2:
                 ent = min(1.0, t / 0.3)
@@ -337,9 +330,14 @@ def render_pov3d(conteudo: dict, out_path: Path, estilo_nome: str | None = None,
                 im = cartao_cta.resize((int(cartao_cta.width * k), int(cartao_cta.height * k)), Image.BILINEAR)
                 R._blit(frame, im, (W - im.width) // 2, int(H * 0.66), opac=ent)
 
-            if conteudo.get("serie"):      # SERIE:hud - dia + barras que mudam no fim do episodio
+            cel_on = any(c_["t0"] - 0.1 <= t <= c_["t1"] + 0.2 for c_ in cel)
+            if conteudo.get("serie") and not cel_on:      # SERIE2D:hud - dia + barras que mudam no fim do episodio
                 hud = _hud_serie(conteudo["serie"], t, tempos_cena[-1][0] if tempos_cena else dur_voz)
                 R._blit(frame, hud, W - hud.width - 18, int(H * 0.30), opac=min(1.0, max(0.0, (t - 0.4) / 0.4)))
+            for c_ in cel:
+                if c_["t0"] <= t <= c_["t1"]:
+                    im_, ent_ = _celular_quadro(c_, t)
+                    R._blit(frame, im_, (W - im_.width) // 2, int(H * 0.34) + int((1 - ent_) * 700), opac=min(1.0, ent_ * 1.4))
             cv2.rectangle(frame, (0, 0), (int(W * fi / nframes), 10), (255, 214, 10), -1)
             if t > 3.2:
                 h_im = R._texto_contorno(R.HANDLE, 40, (255, 255, 255), 6)
@@ -365,99 +363,130 @@ def render_pov3d(conteudo: dict, out_path: Path, estilo_nome: str | None = None,
     creditos = [f for f in (faixas or []) if isinstance(f, tuple)]
     return {"duracao": total, "estilo": estilo.nome, "faixas": faixas, "creditos": creditos}
 
-# NFI: sprites do canal de humor
-from functools import lru_cache as _lru
 
-
-@_lru(maxsize=16)
-def _faixa_regra(texto):
-    f = R._fonte(86)
-    bb = f.getbbox(texto)
-    w, h = bb[2] - bb[0] + 90, 150
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.polygon([(18, 10), (w - 1, 0), (w - 18, h - 12), (0, h - 1)], fill=(255, 214, 10, 250), outline=(10, 8, 20, 255))
-    for x in range(-h, w, 46):
-        d.line([(x, h - 6), (x + 24, h - 6)], fill=(10, 8, 20, 255), width=8)
-    d.text((45 - bb[0], 22 - bb[1]), texto, font=f, fill=(15, 10, 30, 255))
-    return im.rotate(-3, expand=True, resample=Image.BICUBIC)
-
-
-@_lru(maxsize=8)
-def _carimbo_nao(texto):
-    f = R._fonte(150)
-    linhas = texto.split("|") if "|" in texto else ([texto] if len(texto) < 9 else [" ".join(texto.split()[:-1]), texto.split()[-1]])
-    larg = max(f.getbbox(x)[2] - f.getbbox(x)[0] for x in linhas)
-    w, h = larg + 130, 175 * len(linhas) + 80
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    cor = (220, 20, 30, 235)
-    d.rounded_rectangle([6, 6, w - 7, h - 7], radius=26, outline=cor, width=14)
-    d.rounded_rectangle([22, 22, w - 23, h - 23], radius=18, outline=cor, width=5)
-    for i, x in enumerate(linhas):
-        bb = f.getbbox(x)
-        d.text(((w - (bb[2] - bb[0])) // 2 - bb[0], 42 + i * 175 - bb[1]), x, font=f, fill=cor)
-    return im.rotate(12, expand=True, resample=Image.BICUBIC)
-
-
-def _humor_overlay(frame, t, beats):
-    for x in beats:
-        b, a, t1 = x["b"], x["a"], x["t1"]
-        if b.get("censura") and a <= t < t1 + 0.15:          # tarja pixelada no meio do quadro (onde o Jorginho apronta)
-            y0, y1, x0, x1 = int(H * 0.40), int(H * 0.80), int(W * 0.12), int(W * 0.88)
-            reg = frame[y0:y1, x0:x1]
-            peq = cv2.resize(reg, (max(1, (x1 - x0) // 34), max(1, (y1 - y0) // 34)), interpolation=cv2.INTER_AREA)
-            frame[y0:y1, x0:x1] = cv2.resize(peq, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
-            tag = R._texto_contorno("CENSURADO", 84, (255, 255, 255), 10)
-            fundo = Image.new("RGBA", (tag.width + 50, tag.height + 24), (10, 10, 12, 235))
-            fundo.alpha_composite(tag, (25, 12))
-            R._blit(frame, fundo, (W - fundo.width) // 2, (y0 + y1) // 2 - fundo.height // 2, opac=1.0)
-        if b.get("regra") and a <= t < a + 2.2:
-            im = _faixa_regra(str(b["regra"]).upper())
-            ent = min(1.0, (t - a) / 0.18)
-            sai = min(1.0, (a + 2.2 - t) / 0.25)
-            R._blit(frame, im, (W - im.width) // 2 + int((1 - ent) * -W), int(H * 0.30), opac=min(1.0, sai))
-        if b.get("carimbo") and a + 0.15 <= t < t1 + 0.6:
-            im = _carimbo_nao("NÃO FAÇA ISSO" if b["carimbo"] is True else str(b["carimbo"]).upper())
-            u = min(1.0, (t - a - 0.15) / 0.16)
-            k = 1.9 - 0.9 * u                                  # bate na tela: comeca grande e "carimba"
-            spr = im.resize((max(1, int(im.width * k * 0.92)), max(1, int(im.height * k * 0.92))), Image.BILINEAR)
-            R._blit(frame, spr, (W - spr.width) // 2, int(H * 0.5) - spr.height // 2, opac=min(1.0, 0.4 + u))
-    return frame
-
-
-# SERIE: HUD da serie "30 Dias Pra Mudar"
+# SERIE2D: HUD e celular da serie "30 Dias Pra Mudar"
 _HUD_ROT = [("chance", "BIA", (255, 92, 140), "%"), ("forma", "FORMA", (90, 210, 120), "%"), ("moral", "MORAL", (255, 196, 40), "%"),
             ("grana", "GRANA", (120, 190, 255), "R$")]
 
 
 def _hud_serie(info, t, t_fim):
     """Caixa com DIA X/30 e 4 barras. As barras andam de "antes" para "depois" no comeco da ultima cena."""
-    w, lin = 330, 64
-    im = Image.new("RGBA", (w, 74 + lin * len(_HUD_ROT) + 12), (0, 0, 0, 0))
+    w, lin = 300, 58
+    im = Image.new("RGBA", (w, 70 + lin * len(_HUD_ROT) + 10), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w - 1, im.height - 1], radius=26, fill=(12, 10, 24, 190), outline=(255, 255, 255, 120), width=3)
-    tit = R._texto_contorno(f"DIA {info.get('dia', 1)}/30", 56, (255, 214, 10), 6)
+    d.rounded_rectangle([0, 0, w - 1, im.height - 1], radius=24, fill=(12, 10, 24, 185), outline=(255, 255, 255, 110), width=3)
+    tit = R._texto_contorno(f"DIA {info.get('dia', 1)}/30", 52, (255, 214, 10), 6)
     im.alpha_composite(tit, ((w - tit.width) // 2, 6))
     k = min(1.0, max(0.0, (t - t_fim) / 1.2))
     k = k * k * (3 - 2 * k)
-    f = R._fonte(30)
+    f = R._fonte(27)
     antes, depois = info.get("antes", {}), info.get("depois", info.get("antes", {}))
     for i, (ch, rot, cor, un) in enumerate(_HUD_ROT):
         a0, a1 = float(antes.get(ch, 0)), float(depois.get(ch, antes.get(ch, 0)))
         v = a0 + (a1 - a0) * k
-        y = 76 + i * lin
-        d.text((18, y), rot, font=f, fill=(255, 255, 255, 255))
+        y = 70 + i * lin
+        d.text((16, y), rot, font=f, fill=(255, 255, 255, 255))
         val = (f"R$ {int(round(v))}" if un == "R$" else f"{int(round(v))}%")
         bb = f.getbbox(val)
-        d.text((w - 18 - (bb[2] - bb[0]), y), val, font=f, fill=(255, 255, 255, 255))
-        d.rounded_rectangle([18, y + 36, w - 18, y + 52], radius=8, fill=(255, 255, 255, 50))
+        d.text((w - 16 - (bb[2] - bb[0]), y), val, font=f, fill=(255, 255, 255, 255))
+        d.rounded_rectangle([16, y + 33, w - 16, y + 47], radius=7, fill=(255, 255, 255, 50))
         frac = max(0.0, min(1.0, v / (1000.0 if un == "R$" else 100.0)))
         if frac > 0:
-            d.rounded_rectangle([18, y + 36, 18 + int((w - 36) * frac), y + 52], radius=8, fill=cor + (255,))
+            d.rounded_rectangle([16, y + 33, 16 + int((w - 32) * frac), y + 47], radius=7, fill=cor + (255,))
         if k > 0.05 and abs(a1 - a0) >= 0.5:
             dif = a1 - a0
             txt = (f"{'+' if dif > 0 else '-'}R$ {int(abs(dif))}" if un == "R$" else f"{'+' if dif > 0 else ''}{int(dif)}")
-            sp = R._texto_contorno(txt, 34, (90, 230, 120) if dif > 0 else (255, 80, 80), 5)
-            im.alpha_composite(sp, (w - sp.width - 120, y - 2))
+            sp = R._texto_contorno(txt, 32, (90, 230, 120) if dif > 0 else (255, 80, 80), 5)
+            im.alpha_composite(sp, (w - sp.width - 110, y - 2))
     return im
+
+
+def _celular_plano(conteudo, tempos_cena, dur_voz):
+    """conteudo["celular"] = [{"quando": 0.2 | "fim" | "cena:N", "de": "B.", "msgs": ["oi", "..."], "eu": [indices do Ze]}].
+    Cada mensagem chega com "digitando..." antes (0.7 s) e fica na tela; o bloco some 1.2 s depois da ultima."""
+    out = []
+    for c in conteudo.get("celular") or []:
+        q = c.get("quando", 0.2)
+        if q == "fim":
+            t0 = tempos_cena[-1][0] if tempos_cena else max(0.0, dur_voz - 4)
+        elif isinstance(q, str) and q.startswith("cena:"):
+            i = int(q.split(":")[1])
+            t0 = tempos_cena[min(i, len(tempos_cena) - 1)][0] if tempos_cena else 0.2
+        else:
+            t0 = float(q)
+        msgs = c.get("msgs") or []
+        passo = float(c.get("passo", 1.15))
+        tempos = [(t0 + 0.7 + i * passo, m) for i, m in enumerate(msgs)]
+        t1 = float(c.get("ate", (tempos[-1][0] if tempos else t0) + float(c.get("fica", 2.4 if q == "fim" else 1.6))))
+        out.append({"t0": t0, "t1": t1, "de": c.get("de", "B."), "tempos": tempos, "eu": set(c.get("eu") or []),
+                    "status": c.get("status", "online"), "revelado": c.get("revelado", "")})
+    return out
+
+
+def _celular_quadro(c, t):
+    """Celular (mockup generico, sem marca) com o chat. Retorna (imagem RGBA, entrada 0..1)."""
+    w, h = 700, 860
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=64, fill=(18, 18, 22, 255))
+    d.rounded_rectangle([14, 14, w - 15, h - 15], radius=52, fill=(236, 229, 221, 255))
+    d.rounded_rectangle([14, 14, w - 15, 150], radius=52, fill=(42, 40, 64, 255))
+    d.rectangle([14, 100, w - 15, 150], fill=(42, 40, 64, 255))
+    d.rounded_rectangle([w // 2 - 70, 26, w // 2 + 70, 44], radius=9, fill=(8, 8, 10, 255))
+    # foto do contato: silhueta com "?"
+    d.ellipse([40, 64, 112, 136], fill=(90, 40, 110, 255))
+    d.ellipse([60, 74, 92, 106], fill=(20, 10, 30, 255))
+    d.pieslice([48, 100, 104, 156], 180, 360, fill=(20, 10, 30, 255))
+    q = R._texto_contorno("?", 40, (255, 122, 192), 4)
+    im.alpha_composite(q, (76 - q.width // 2, 70))
+    f_nome, f_st, f_msg = R._fonte(48), R._fonte(30), R._fonte(46)
+    d.text((130, 66), c["de"], font=f_nome, fill=(255, 255, 255, 255))
+    chegou = [(tm, m) for tm, m in c["tempos"] if t >= tm]
+    digitando = any(tm - 0.7 <= t < tm for tm, _ in c["tempos"])
+    st = "digitando..." if digitando else c["status"]
+    d.text((130, 112), st, font=f_st, fill=(140, 230, 160, 255) if digitando else (200, 200, 220, 255))
+    # baloes (de baixo pra cima: o mais novo embaixo)
+    y = h - 60
+    blocos = []
+    for i, (tm, m) in reversed(list(enumerate(chegou))):
+        linhas = _quebra(m, f_msg, 520)
+        bh = 26 + 56 * len(linhas)
+        bw = max(f_msg.getbbox(l)[2] for l in linhas) + 44
+        eu = i in c["eu"]
+        y -= bh + 16
+        if y < 170:
+            break
+        pop = min(1.0, (t - tm) / 0.18)
+        blocos.append((y, bh, bw, linhas, eu, pop))
+    if digitando:
+        y -= 76
+        blocos.append((y, 60, 120, None, False, 1.0))
+    for (y, bh, bw, linhas, eu, pop) in blocos:
+        x0 = w - 40 - bw if eu else 40
+        cor = (210, 248, 196, 255) if eu else (255, 255, 255, 255)
+        d.rounded_rectangle([x0, y, x0 + bw, y + bh], radius=24, fill=cor)
+        if linhas is None:
+            for k in range(3):
+                a = 0.4 + 0.6 * abs(((t * 3 + k * 0.33) % 1) - 0.5) * 2
+                d.ellipse([x0 + 22 + k * 30, y + 20, x0 + 42 + k * 30, y + 40], fill=(120, 120, 130, int(255 * a)))
+            continue
+        for j, l in enumerate(linhas):
+            d.text((x0 + 22, y + 10 + j * 56), l, font=f_msg, fill=(20, 20, 24, int(255 * pop)))
+    ent = min(1.0, (t - c["t0"]) / 0.35)
+    ent = 1 - (1 - ent) ** 3
+    sai = min(1.0, max(0.0, (c["t1"] - t) / 0.3))
+    return im, min(ent, sai)
+
+
+def _quebra(txt, fonte, larg):
+    pal, linhas, cur = txt.split(), [], ""
+    for p in pal:
+        tst = (cur + " " + p).strip()
+        if fonte.getbbox(tst)[2] > larg and cur:
+            linhas.append(cur)
+            cur = p
+        else:
+            cur = tst
+    if cur:
+        linhas.append(cur)
+    return linhas or [""]

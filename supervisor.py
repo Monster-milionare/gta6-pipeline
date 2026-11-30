@@ -4,7 +4,7 @@
   state/supervisor.md  relatorio: alertas de repeticao/qualidade/estoque + o que fazer (lido pelo Claude supervisor)
   state/foco.json      pesos por tema (views/dia relativo) que diversidade.diversificar usa para priorizar a fila
 
-Auditorias: (1) repeticao de tema, cenarios e elenco nos ultimos Shorts; (2) rodizio 2D/3D; (3) estoque por motor e tema;
+Auditorias: (1) repeticao de tema, cenarios e elenco nos ultimos Shorts; (2) rodizio (so se o canal usa 2 motores); (3) estoque e tema;
 (4) elenco generico/suspeito; (5) metricas por tema/formato/horario. Nunca derruba o workflow e nunca remove item da fila.
 """
 from __future__ import annotations
@@ -50,8 +50,7 @@ def auditar() -> tuple:
         if n >= max(4, len(rec) // 2 + 1):
             alertas.append(f"MODELO repetido: '{e}' aparece em {n} dos ultimos {len(rec)} Shorts.")
     motores = Counter(r["motor"] for r in rec)
-    import programador                 # so cobra os motores que o canal realmente usa (Plano B e Nao Faca Isso: 100% 3D)
-    usa = set(programador.ORDEM_MOTOR)
+    usa = {"2d"}                       # Mata Adentro e 100% animacao 2D (leiame.md)
     if rec and len(usa) > 1 and (motores["2d"] == 0 or motores["3d"] == 0):
         alertas.append(f"Rodizio 2D/3D quebrado nos ultimos {len(rec)} Shorts: {dict(motores)}.")
     # estoque
@@ -79,17 +78,6 @@ def auditar() -> tuple:
             tarefas.append(f"Corrigir a direcao de {c['id']}: {e}")
         for a in q["avisos"]:
             alertas.append(f"direcao {c['id']}: {a}")
-    st = _ler(config.STATE_DIR / "respostas_status.json", {})
-    if False and st.get("precisa_autorizar"):     # Andre 26/11: nao precisa responder comentario, so fazer o video
-        alertas.append(f"COMENTARIOS: {st.get('pendentes', 0)} resposta(s) de voto esperando: o token do canal nao tem permissao de comentar.")
-        tarefas.append("Andre: rodar autorizar_youtube.py no PC e atualizar o secret YOUTUBE_TOKEN_JSON (libera as respostas aos votos).")
-    try:
-        import continuacao
-        pend = continuacao.pendentes()
-        if pend:
-            alertas.append(f"CONTINUACAO: {len(pend)} video(s) com voto vencedor ainda sem episodio seguinte: " + ", ".join(o["id"] for _, o in pend[:5]))
-    except Exception:
-        pass
     for c in ok:
         r = coerencia.validar(c)
         for a in r["avisos"]:
@@ -145,7 +133,7 @@ def main() -> int:
     alertas, tarefas, est, tem_est = auditar()
     tp, fp, med = foco()
     agora = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
-    L = [f"# Supervisor geral - {getattr(config, 'CANAL_NOME', 'Plano B')} ({agora})", ""]
+    L = [f"# Supervisor geral - Mata Adentro ({agora})", ""]
     L += ["## Alertas", ""] + ([f"- {a}" for a in alertas] or ["- Nenhum alerta de repeticao ou estoque."]) + [""]
     L += ["## O que fazer", ""] + ([f"- {t}" for t in dict.fromkeys(tarefas)] or ["- Nada urgente."]) + [""]
     L += ["## Estoque liberado (fila)", "", f"- 2D: {est['2d']} | 3D: {est['3d']}",
