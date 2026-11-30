@@ -1,0 +1,51 @@
+name: Importar motor 3D do Plano B (serie 30 dias)
+
+# O canal virou "Nao Faca Isso" (humor). Este workflow copia o motor 3D do Plano B (repo publico), aplica o modo
+# humor (humor_patch.py, que vem no humor.zip junto com cenarios, roteiros e temas) e guarda a fila antiga do
+# Zero Gravidade DESATIVADA (nada e apagado). Pode rodar de novo para puxar melhorias novas do motor do Plano B.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "commit ou branch do Plano B"
+        default: "main"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: importar-motor
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Copiar o motor e aplicar o modo humor
+        run: |
+          set -e
+          git clone -q https://github.com/Monster-milionare/plano-b-pipeline /tmp/pb
+          (cd /tmp/pb && git checkout -q "${{ github.event.inputs.ref }}")
+          rsync -a --exclude .git --exclude .github --exclude conteudo --exclude state --exclude previas \
+                --exclude temas.txt --exclude temas_longos.txt --exclude README.md --exclude notas_qualidade.md /tmp/pb/ ./
+          if [ -f humor.zip ]; then unzip -o humor.zip && rm -f humor.zip; fi
+          python3 humor_patch.py
+          python3 serie_patch.py
+          # o estado antigo do canal GTA VI fica guardado (nada e apagado)
+          mkdir -p state/gta_antigo
+          for f in pesos.json placar.md videos.json views.json; do
+            if [ -f "state/$f" ] && [ ! -f "state/gta_antigo/$f" ] && ! grep -q '"dia-' "state/$f" 2>/dev/null; then git mv "state/$f" "state/gta_antigo/$f"; fi
+          done
+          python3 -m py_compile *.py
+      - name: Commit
+        run: |
+          git config user.name "serie30-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "feat: serie 30 Dias Pra Mudar - motor 3D do Plano B"
+          for i in 1 2 3; do git push && break; git pull --rebase --autostash origin main; sleep 3; done
