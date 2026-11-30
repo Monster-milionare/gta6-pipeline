@@ -1,0 +1,192 @@
+{
+ "id": "01-dia-01-a-aposta",
+ "ordem": 1,
+ "formato": "serie",
+ "motor": "3d",
+ "estilo": "aquarela",
+ "episodio": "DIA 1 DE 30",
+ "titulo": "Dia 1: o Zé tem 30 dias pra conquistar a Bia. Você decide o que ele faz",
+ "titulo_youtube": "Dia 1 de 30: o Zé tem 30 dias pra conquistar a Bia (você decide)",
+ "titulo_curto": "DIA 1 DE 30",
+ "thumb_texto": "30 DIAS PRA CONQUISTAR",
+ "descricao": "Dia 1. O Zé apostou com o Tião que conquista a Bia em 30 dias. Cada episódio, você escolhe nos comentários o que ele faz no dia seguinte.",
+ "comentario_fixado": "A: amanhã o Zé vai pra academia. B: amanhã ele chama a Bia pra sair. Comenta A ou B!",
+ "tags": [
+  "serie",
+  "30 dias",
+  "voce decide",
+  "humor",
+  "romance",
+  "comedia",
+  "conquista",
+  "desafio"
+ ],
+ "serie": {
+  "dia": 1,
+  "antes": {
+   "chance": 2,
+   "forma": 10,
+   "moral": 20,
+   "grana": 340
+  },
+  "depois": {
+   "chance": 5,
+   "forma": 10,
+   "moral": 35,
+   "grana": 340
+  }
+ },
+ "votacao": {
+  "A": {
+   "rotulo": "A: academia",
+   "palavras": [
+    "academia",
+    "treinar",
+    "treino",
+    "malhar"
+   ]
+  },
+  "B": {
+   "rotulo": "B: chamar a Bia pra sair",
+   "palavras": [
+    "chamar",
+    "sair",
+    "bia",
+    "convidar"
+   ]
+  }
+ },
+ "elenco": {
+  "prot": "ze",
+  "f": [
+   "tiao",
+   "bia"
+  ],
+  "amb": {
+   "quarto": [
+    "tiao"
+   ],
+   "elevador": [
+    "bia"
+   ]
+  }
+ },
+ "cenas": [
+  {
+   "amb": "quarto",
+   "beats": [
+    {
+     "quem": "narrador",
+     "texto": "Dia um. O Zé tem trinta dias pra conquistar a mulher mais linda do prédio.",
+     "cam": "eu-frente"
+    },
+    {
+     "quem": "narrador",
+     "texto": "E quem decide cada passo dele é você.",
+     "cam": "ampla"
+    }
+   ],
+   "emocao": "feliz",
+   "clima": "animada",
+   "presentes": [
+    "f0"
+   ],
+   "fala": "Dia um. O Zé tem trinta dias pra conquistar a mulher mais linda do prédio. E quem decide cada passo dele é você."
+  },
+  {
+   "amb": "quarto",
+   "beats": [
+    {
+     "quem": "narrador",
+     "texto": "Esse é o Zé. Trinta e quatro anos, mora com a mãe e não treina desde a escola.",
+     "cam": "ampla"
+    },
+    {
+     "quem": "f0",
+     "texto": "Aposto cem conto que tu não chama a Bia pra sair em trinta dias.",
+     "cam": "f0c"
+    },
+    {
+     "quem": "prot",
+     "texto": "Fechado. Eu sou um partidão!",
+     "cam": "eu-frente",
+     "acoes": [
+      {
+       "quem": "prot",
+       "faz": "comemora"
+      }
+     ]
+    },
+    {
+     "quem": "narrador",
+     "texto": "Ele não é.",
+     "cam": "eu-lado",
+     "sfx": "risada"
+    }
+   ],
+   "emocao": "feliz",
+   "clima": "animada",
+   "fala": "Esse é o Zé. Trinta e quatro anos, mora com a mãe e não treina desde a escola. Aposto cem conto que tu não chama a Bia pra sair em trinta dias. Fechado. Eu sou um partidão! Ele não é."
+  },
+  {
+   "amb": "elevador",
+   "beats": [
+    {
+     "quem": "narrador",
+     "texto": "Mais tarde, o elevador para no quinto andar. E quem entra? Ela.",
+     "cam": "ampla",
+     "sfx": "plim"
+    },
+    {
+     "quem": "f0",
+     "texto": "Oi! Você é o vizinho novo do quinto?",
+     "cam": "f0c"
+    },
+    {
+     "quem": "prot",
+     "texto": "Sou. Não. Sou! Prazer, Zé. Quer dizer, Zé é meu nome.",
+     "cam": "eu-frente",
+     "acoes": [
+      {
+       "quem": "prot",
+       "faz": "treme"
+      }
+     ]
+    },
+    {
+     "quem": "f0",
+     "texto": "Haha. Prazer, Zé. Eu sou a Bia.",
+     "cam": "f0c"
+    },
+    {
+     "quem": "narrador",
+     "texto": "Ela riu. A chance subiu pra cinco por cento.",
+     "cam": "ampla",
+     "sfx": "plim"
+    }
+   ],
+   "emocao": "surpreso",
+   "clima": "animada",
+   "presentes": [
+    "f0"
+   ],
+   "fala": "Mais tarde, o elevador para no quinto andar. E quem entra? Ela. Oi! Você é o vizinho novo do quinto? Sou. Não. Sou! Prazer, Zé. Quer dizer, Zé é meu nome. Haha. Prazer, Zé. Eu sou a Bia. Ela riu. A chance subiu pra cinco por cento."
+  },
+  {
+   "amb": "elevador",
+   "beats": [
+    {
+     "quem": "narrador",
+     "texto": "Agora é com você. Comenta A: amanhã ele vai pra academia. Ou B: chama a Bia pra sair. A mais votada vira o dia dois.",
+     "cam": "eu-frente"
+    }
+   ],
+   "emocao": "neutro",
+   "clima": "animada",
+   "presentes": [
+    "f0"
+   ],
+   "fala": "Agora é com você. Comenta A: amanhã ele vai pra academia. Ou B: chama a Bia pra sair. A mais votada vira o dia dois."
+  }
+ ]
+}
