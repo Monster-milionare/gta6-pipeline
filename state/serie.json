@@ -1,0 +1,22 @@
+{
+ "temporada": 1,
+ "titulo": "O Zé tem 30 dias pra conquistar a Bia",
+ "dia": 1,
+ "atributos": {
+  "chance": 5,
+  "forma": 10,
+  "moral": 35,
+  "grana": 340
+ },
+ "historico": [
+  {
+   "dia": 1,
+   "id": "01-dia-01-a-aposta",
+   "opcoes": {
+    "A": "academia",
+    "B": "chamar a Bia pra sair"
+   },
+   "escolha": null
+  }
+ ]
+}
