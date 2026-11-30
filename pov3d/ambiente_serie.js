@@ -6,7 +6,7 @@
 
 Object.assign(PAPEIS, {
   ze:    {roupa: 0xf08a24, pele: 0xf0c49a, cabelo: 0x3a2414, chapeu: 'bone', corChapeu: 0x1f3f7a, barba: 0x5a3a22, cinto: 0x2a2a3a, barrigao: true, mancha: true},
-  bia:   {roupa: 0x7a3ad8, pele: 0xb97a52, vestido: true, chapeu: 'rabo', cabelo: 0x2a1408, cabeloTras: true, colar: 0xf2e6c8, flor: 0xffd23f, batom: true},
+  bia:   {roupa: 0x7a3ad8, pele: 0xb97a52, vestido: true, cabelo: 0x2a1408, cabeloLongo: true, colar: 0xf2e6c8, flor: 0xffd23f, batom: true},
   tiao:  {roupa: 0x2f8a6a, pele: 0x8d5733, cabelo: 0x111111, cinto: 0x2a2a3a, oculos: true, botoes: 0xffffff},
   cida:  {roupa: 0xd84a7a, pele: 0xe3b48a, vestido: true, cabelo: 0x9a9aa2, chapeu: 'coque', palito: 0xd9b24a, oculos: true, colar: 0xf2e6c8},
   rafa:  {roupa: 0x15151a, pele: 0xc98a5a, cabelo: 0xd9b24a, cinto: 0x0a0a0a, escala: 1.14, regata: true},
@@ -18,6 +18,12 @@ Object.assign(PAPEIS, {
     _ce(o, cab, g);
     if (o.barrigao) { const b = mesh(new THREE.SphereGeometry(0.62, 16, 12), M(o.roupa), 0, 0.78, 0.18, g); b.scale.set(1.12, 0.92, 0.95); }
     if (o.mancha) mesh(new THREE.CircleGeometry(0.11, 10), M(0x8a4a14), 0.18, 0.95, 0.75, g);
+    if (o.cabeloLongo) {      // cabelo comprido e volumoso (cachos caindo nos ombros)
+      const mc = M(o.cabelo, {flatShading: true});
+      const topo = mesh(new THREE.SphereGeometry(0.66, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.36), mc, 0, 0.12, -0.1, cab); topo.scale.set(1.08, 1.0, 1.06); topo.rotation.x = -0.35;
+      for (const s of [-1, 1]) for (let k = 0; k < 4; k++) mesh(new THREE.SphereGeometry(0.2, 8, 6), mc, s * (0.56 + k * 0.02), -0.12 - k * 0.2, -0.05 - k * 0.04, cab);
+      for (let k = 0; k < 5; k++) mesh(new THREE.SphereGeometry(0.3, 8, 6), mc, -0.4 + k * 0.2, -0.35 - (k % 2) * 0.12, -0.38, cab);
+    }
     if (o.regata) for (const s of [-1, 1]) { const m = mesh(new THREE.SphereGeometry(0.24, 10, 8), M(o.pele), 0.5 * s, 1.25, 0.05, g); m.scale.set(1, 0.9, 1); }
   };
 })();
