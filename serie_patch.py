@@ -40,6 +40,15 @@ def anexar(arq, bloco, marca):
 troca("pov3d/engine.html", '<script src="ambiente_humor.js"></script>',
       '<script src="ambiente_humor.js"></script>\n<script src="ambiente_serie.js"></script><!-- SERIE:cenarios -->', "SERIE:cenarios")
 
+# cenarios da serie no catalogo (coerencia.py so aceita cenario que esta no AMB_3D)
+anexar("catalogo_cenas.py", '''# SERIE: cenarios da serie 30 Dias Pra Mudar
+AMB_3D.update({
+    "quarto": dict(era="moderno", mostra="quarto bagunçado do Zé: cama desarrumada, PC gamer, pôster, caixas de pizza, janela de noite"),
+    "academia": dict(era="moderno", mostra="academia de bairro: esteira, supino, halteres, espelho grande"),
+})
+PONTOS.update({"quarto": {"cama", "computador", "janela", "pizza"}, "academia": {"esteira", "supino", "halteres", "espelho"}})''', "SERIE: cenarios da serie")
+troca("cenografo.py", '''"casamento", "elevador"]   # NFI:cenarios''', '''"casamento", "elevador", "quarto", "academia"]   # NFI:cenarios SERIE:cenarios''', "SERIE:cenarios")
+
 anexar("config.py", '''# SERIE: "30 Dias Pra Mudar" - 1 episodio por dia (o dia seguinte depende do voto nos comentarios)
 SERIE_NOME = "30 Dias Pra Mudar"
 SHORTS_POR_DIA = 1
