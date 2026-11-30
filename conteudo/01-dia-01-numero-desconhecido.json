@@ -1,0 +1,169 @@
+{
+  "id": "01-dia-01-numero-desconhecido",
+  "ordem": 1,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 1 DE 30",
+  "titulo": "Dia 1: um número desconhecido mandou mensagem pro Zé. Quem é B.?",
+  "titulo_youtube": "DIA 1/30: o Zé recebeu mensagem de uma garota que ninguém viu direito. Você decide: A ou B?",
+  "titulo_curto": "DIA 1: QUEM É B.?",
+  "thumb_texto": "QUEM É ELA?",
+  "descricao": "Dia 1 de 30. O Zé, nosso herói sem academia, sem grana e sem coragem, recebe mensagem de um número desconhecido: B. Hoje cedo ele só viu a sombra dela no elevador. Ninguém sabe como ela é. Você decide o que o Zé faz amanhã.",
+  "comentario_fixado": "A: o Zé vai na praça às 7h. B: o Zé pergunta quem ela é antes de ir. Comenta A ou B: a mais votada é o Dia 2!",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 1"
+  ],
+  "serie": {
+    "dia": 1,
+    "antes": {
+      "chance": 1,
+      "forma": 10,
+      "moral": 15,
+      "grana": 40
+    },
+    "depois": {
+      "chance": 5,
+      "forma": 10,
+      "moral": 35,
+      "grana": 40
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "predio": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 1,
+        "revela": []
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "oi",
+        "vc é o do 104 né?"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "amanhã 7h na praça?",
+        "vou estar de vermelho"
+      ],
+      "passo": 1.3,
+      "fica": 2.2
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "surpreso",
+      "cams": [
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Dez da noite. O celular do Zé vibra. Número desconhecido."
+        },
+        {
+          "quem": "prot",
+          "texto": "B.? Quem é B.?"
+        }
+      ],
+      "fala": "Dez da noite. O celular do Zé vibra. Número desconhecido. B.? Quem é B.?"
+    },
+    {
+      "amb": "predio",
+      "hora": "manha",
+      "emocao": "misterioso",
+      "cams": [
+        "ampla",
+        "f0",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Hoje cedo, no elevador, apareceu uma vizinha nova. O Zé só viu a sombra dela."
+        },
+        {
+          "quem": "f0",
+          "texto": "Segura a porta?"
+        },
+        {
+          "quem": "prot",
+          "texto": "Seguro. A porta e a respiração."
+        }
+      ],
+      "fala": "Hoje cedo, no elevador, apareceu uma vizinha nova. O Zé só viu a sombra dela. Segura a porta? Seguro. A porta e a respiração."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "f0",
+          "texto": "Mano, se ela achou teu número, você tem trinta dias pra virar outro cara."
+        },
+        {
+          "quem": "prot",
+          "texto": "Trinta dias? Eu levo trinta dias pra lavar a louça."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Zero academia, quarenta reais e nenhuma coragem. A partir de hoje, quem decide a vida do Zé é você."
+        }
+      ],
+      "fala": "Mano, se ela achou teu número, você tem trinta dias pra virar outro cara. Trinta dias? Eu levo trinta dias pra lavar a louça. Zero academia, quarenta reais e nenhuma coragem. A partir de hoje, quem decide a vida do Zé é você."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "tenso",
+      "cams": [
+        "eu-frente",
+        "eu-lado"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ela mandou mais uma. A: ele vai na praça às sete. B: ele pergunta quem ela é antes. Comenta A ou B. A mais votada é o dia de amanhã."
+        }
+      ],
+      "fala": "Ela mandou mais uma. A: ele vai na praça às sete. B: ele pergunta quem ela é antes. Comenta A ou B. A mais votada é o dia de amanhã."
+    }
+  ]
+}
