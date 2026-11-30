@@ -29,11 +29,12 @@ import config
 import estilos
 
 VIEWS_ARQ = config.STATE_DIR / "views.json"
+VIDEOS_ARQ = config.STATE_DIR / "videos.json"
 PLACAR_ARQ = config.STATE_DIR / "placar.md"
 IDADE_MIN_H = 20
 DIAS_JANELA = 4
 PRIOR = 2          # "videos fantasmas" na media geral (encolhimento)
-MIN_AMOSTRA = 6    # menos que isso de videos medidos: pesos ficam neutros
+MIN_AMOSTRA = 5    # menos que isso de videos medidos: pesos ficam neutros
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 
 
@@ -139,10 +140,20 @@ def _pesos_por_grupo(medidas: list, campo: str, media: float) -> tuple:
     return pesos, resumo
 
 
+def _votos():
+    """Le os comentarios dos Shorts com votacao (nao derruba o placar se falhar)."""
+    try:
+        import votos
+        votos.coletar()
+    except Exception as exc:
+        print(f"[metricas] leitor de votos falhou: {str(exc)[:150]}")
+
+
 def main() -> int:
-    videos = _ler_json(estilos.VIDEOS_ARQ, [])
+    _votos()
+    videos = _ler_json(VIDEOS_ARQ, [])
     if not videos:
-        print("[metricas] state/videos.json vazio (nenhum video da Atualizacao 2.0 publicado ainda).")
+        print("[metricas] state/videos.json vazio (nenhum video publicado ainda).")
         return 0
     agora = datetime.now(timezone.utc)
     recentes = sorted(videos, key=lambda v: v.get("publicado_em", ""), reverse=True)[:80]
@@ -165,11 +176,11 @@ def main() -> int:
         dias = min(max(idade / 24, 1.0), DIAS_JANELA)
         medidas.append((v, info["views"] / dias))
 
-    pesos = {"estilos": {}, "pegadas": {}, "tipos": {}}
+    pesos = {"estilos": {}, "formatos": {}}
     resumos = {}
     if len(medidas) >= MIN_AMOSTRA:
         media = sum(x for _v, x in medidas) / len(medidas)
-        for campo, chave in (("estilo", "estilos"), ("pegada", "pegadas"), ("tipo", "tipos")):
+        for campo, chave in (("estilo", "estilos"), ("formato", "formatos")):
             pesos[chave], resumos[chave] = _pesos_por_grupo(medidas, campo, media)
     else:
         media = sum(x for _v, x in medidas) / len(medidas) if medidas else 0.0
@@ -179,19 +190,19 @@ def main() -> int:
     pesos["fonte_views"] = metodo
     estilos.PESOS_ARQ.write_text(json.dumps(pesos, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    linhas = [f"# Placar da Atualizacao 2.0 - {agora:%d/%m/%Y %H:%M} UTC", "",
+    linhas = [f"# Placar do Plano B - {agora:%d/%m/%Y %H:%M} UTC", "",
               f"Fonte das views: {metodo}. Videos medidos (20h+ no ar): {len(medidas)}. "
               f"Media geral: {media:.1f} views/dia (janela de {DIAS_JANELA} dias).", ""]
     if len(medidas) < MIN_AMOSTRA:
         linhas.append(f"Amostra ainda pequena (minimo {MIN_AMOSTRA}): pesos neutros por enquanto.")
-    for titulo, chave in (("Estilos de edicao", "estilos"), ("Pegadas de roteiro", "pegadas"), ("Tipos", "tipos")):
+    for titulo, chave in (("Estilos de edicao", "estilos"), ("Formatos", "formatos")):
         if chave in resumos:
             linhas += ["", f"## {titulo}", "", "| nome | videos | views/dia | peso |", "|---|---|---|---|"]
             for nome, (n, m) in sorted(resumos[chave].items(), key=lambda kv: -kv[1][1]):
                 linhas.append(f"| {nome} | {n} | {m:.1f} | {pesos[chave].get(nome, 1.0)} |")
-    linhas += ["", "## Ultimos videos", "", "| video | estilo | pegada | views |", "|---|---|---|---|"]
+    linhas += ["", "## Ultimos videos", "", "| video | estilo | formato | views |", "|---|---|---|---|"]
     for v in recentes[:15]:
-        linhas.append(f"| {v.get('titulo','')[:55]} | {v.get('estilo','')} | {v.get('pegada','')} | "
+        linhas.append(f"| {v.get('titulo','')[:55]} | {v.get('estilo','')} | {v.get('formato','')} | "
                       f"{cache.get(v['video_id'], {}).get('views', '?')} |")
     PLACAR_ARQ.write_text("\n".join(linhas) + "\n", encoding="utf-8")
     print("\n".join(linhas))

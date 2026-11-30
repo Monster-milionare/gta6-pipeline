@@ -54,12 +54,13 @@ VOICE = VOICE_PREFERENCIAS[0]
 
 # IMPORTANTE: edge-tts exige sinal explícito (+/-) mesmo pra zero - "0%"
 # sozinho derruba com ValueError (bug real que já quebrou a publicação).
-_RATE_VARIACAO = ("+4%", "+7%", "+2%", "+10%", "+5%", "+12%", "+8%")
+_RATE_VARIACAO = ("+18%", "+20%", "+17%", "+22%", "+19%", "+21%")
 _PITCH_VARIACAO = ("+0Hz", "+2Hz", "-2Hz", "+4Hz", "-3Hz", "+1Hz")
-_RATE_VARIACAO_ENERGICA = ("+12%", "+15%", "+18%", "+13%", "+16%")
+_RATE_VARIACAO_ENERGICA = ("+24%", "+26%", "+25%", "+27%")
 _PITCH_VARIACAO_ENERGICA = ("+4Hz", "+6Hz", "+8Hz", "+5Hz")
 
-PAUSA_ENTRE_FRASES_SEC = 0.22
+RATE_EXTRA = 0   # % a mais em todas as frases (o render3d sobe isso quando o Short passa de 40 s)
+PAUSA_ENTRE_FRASES_SEC = 0.04   # ritmo de Short: quase sem respiro entre frases
 
 
 @dataclass
@@ -133,7 +134,7 @@ def _limpar_para_voz(text: str) -> str:
 # Pronuncia: a voz le "GTA VI"/"GTA 6" errado (sexto, "vi"...). Pra VOZ troca
 # por "gê tê á seis"; na LEGENDA continua aparecendo "GTA VI" (ver
 # _restaurar_palavras, que junta de volta os tempos das 4 palavras faladas).
-_RE_GTA6 = re.compile(r"\bGTA\s*[-]?\s*(?:VI|6)\b", re.IGNORECASE)
+_RE_GTA6 = re.compile(r"(?!x)x")
 _FALA_GTA6 = "gê tê á seis"
 
 
@@ -178,13 +179,13 @@ def _synth_gtts(text: str, out_path: Path) -> list:
     return []
 
 
-def _synth_com_fallback(text: str, out_path: Path, rate: str, pitch: str) -> list:
+def _synth_com_fallback(text: str, out_path: Path, rate: str, pitch: str, voz: str | None = None) -> list:
     texto = _pronuncia(_limpar_para_voz(text) or text)
     ultimo_erro = None
     # 1) vozes do edge-tts, varias tentativas com espera crescente (soluco de
     #    rede/servico). Na ultima volta tenta sem rate/pitch customizados.
     for volta in range(3):
-        for voice in VOICE_PREFERENCIAS:
+        for voice in ([voz] if voz and volta < 2 else []) + VOICE_PREFERENCIAS:
             r, p = (rate, pitch) if volta < 2 else ("+0%", "+0Hz")
             try:
                 return _restaurar_palavras(asyncio.run(_synth_one(texto, out_path, voice, r, p)))
@@ -201,7 +202,7 @@ def _synth_com_fallback(text: str, out_path: Path, rate: str, pitch: str) -> lis
         ) from exc
 
 
-def synthesize_sentences(text: str, out_dir: Path, cta: bool = False) -> list:
+def synthesize_sentences(text: str, out_dir: Path, cta: bool = False, voz: str | None = None, tom: str | None = None) -> list:
     """Gera um mp3 por frase do roteiro e retorna cada um com sua duração
     e o tempo de cada palavra.
 
@@ -219,8 +220,21 @@ def synthesize_sentences(text: str, out_dir: Path, cta: bool = False) -> list:
         else:
             rate = random.choice(_RATE_VARIACAO)
             pitch = random.choice(_PITCH_VARIACAO)
-        words = _synth_com_fallback(sentence, audio_path, rate, pitch)
-        duration = _probe_duration(audio_path) + PAUSA_ENTRE_FRASES_SEC
+        if tom and tom.startswith("~"):   # persona de narracao: tom e ritmo fixos do video, com variacao pequena
+            tb, _, rb = tom[1:].partition("@")
+            base_p, base_r = int(tb.replace("Hz", "")), int((rb or "+0%").replace("%", ""))
+            pitch = f"{base_p + random.choice((-1, 0, 1)) + (3 if energica else 0):+d}Hz"
+            rate = f"{base_r + random.choice((-2, 0, 2)) + (5 if energica else 0):+d}%"
+        elif tom:   # voz de personagem: tom fixo (com uma variacao minima) em vez de sortear
+            base = int(tom.replace("Hz", ""))
+            pitch = f"{base + (4 if energica else 0):+d}Hz"
+        if RATE_EXTRA:
+            rate = f"{int(rate.rstrip('%')) + RATE_EXTRA:+d}%"
+        words = _synth_com_fallback(sentence, audio_path, rate, pitch, voz)
+        duration = _probe_duration(audio_path)
+        if words:   # o edge-tts deixa ~0,3-0,6 s de silencio no fim de cada frase: corta logo depois da ultima palavra
+            duration = min(duration, max(w[2] for w in words) + 0.12)
+        duration += PAUSA_ENTRE_FRASES_SEC
         segments.append(Segment(text=sentence, audio_path=audio_path, duration_sec=duration,
                                 is_cta=cta, words=words, energica=energica))
     return segments

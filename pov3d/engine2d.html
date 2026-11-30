@@ -1,0 +1,505 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script>
+// Motor 2D ilustrado (camadas com parallax + personagens vetoriais). Mesma API do motor 3D:
+// window.setElenco(spec), window.setShots(shots), window.frame(t, amp[, fmt]) -> dataURL.
+const W = window.__W || 1080, H = window.__H || 1920;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+
+// ---------------------------------------------------------------- utilidades
+let _s = 987654;
+const rnd = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
+const rr = (a, b) => a + rnd() * (b - a);
+const pick = a => a[Math.floor(rnd() * a.length)];
+const lerp = (a, b, u) => a + (b - a) * u;
+const ease = u => u * u * (3 - 2 * u);
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function off(w, h) { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return [c, c.getContext('2d')]; }
+function lg(c, x0, y0, x1, y1, stops) { const r = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, col]) => r.addColorStop(o, col)); return r; }
+function rg(c, x, y, r0, r1, stops) { const r = c.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([o, col]) => r.addColorStop(o, col)); return r; }
+function hex(c, a) { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+function mix(c1, c2, u) { const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16); const m = (s) => Math.round(lerp((a >> s) & 255, (b >> s) & 255, u)); return '#' + ((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1); }
+function glow(c, x, y, r, col, a) { c.fillStyle = rg(c, x, y, 0, r, [[0, hex(col, a)], [1, hex(col, 0)]]); c.fillRect(x - r, y - r, r * 2, r * 2); }
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function capsule(c, x0, y0, x1, y1, w) { c.lineCap = 'round'; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); }
+function ell(c, x, y, rx, ry, rot) { c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); }
+
+// ---------------------------------------------------------------- personagens (frente, estilo "boneco" fofo)
+const ROLES = {};   // preenchido pelos arquivos de cenario/papeis
+function papel2d(nome) { if (!ROLES[nome]) throw new Error('papel 2D inexistente: ' + nome); return Object.assign({}, ROLES[nome]); }
+// figurante repetido NUNCA e clone: a 2a/3a copia do mesmo papel muda pele, cabelo, barba, roupa e altura
+const PELES2 = ['#f2c9a0', '#d9a77c', '#b57e55', '#8d5733', '#e8b890', '#6e4227'];
+const CABELOS2 = ['#2a1a10', '#6a4a2a', '#c9a050', '#111111', '#8a3a1a', '#9a9a9a'];
+function variar2d(o, k) {
+  if (!k || o.tipo === 'tricera') return o;
+  o = Object.assign({}, o);
+  o.pele = PELES2[(PELES2.indexOf(o.pele) + 1 + k * 2) % PELES2.length];
+  if (o.cabelo) o.cabelo = CABELOS2[(k * 2 + 1) % CABELOS2.length];
+  if (o.cachos) o.cachos = o.cabelo || CABELOS2[k % CABELOS2.length];
+  o.barba = k % 2 ? (o.cabelo || CABELOS2[k % CABELOS2.length]) : (o.barba ? null : o.barba);
+  if (!o.barba && k % 2 === 0 && !o.bigode) o.bigode = o.cabelo || '#2a1a10';
+  for (const campo of ['camisa', 'manga', 'calca', 'capa', 'saia']) if (o[campo]) o[campo] = mix(o[campo], k % 2 ? '#1a1a2a' : '#f4e8d0', 0.22 + 0.08 * k);
+  o.escala = (o.escala || 1) * (k % 2 ? 0.94 : 1.05);
+  if (o.penteado === undefined && k % 2) o.penteado = 'mop';
+  return o;
+}
+
+function olhos(c, o, ox, oy, abre, piscar, olhaX, olhaY, arregala) {
+  olhaY = olhaY || 0; const ar = 1 + (arregala || 0) * 0.25;
+  for (const s of [-1, 1]) {
+    const ex = ox + 44 * s, ey = oy;
+    c.fillStyle = '#fff'; ell(c, ex, ey, 27 * ar, 31 * piscar * ar); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 3; c.stroke();
+    if (piscar > 0.4) {
+      const px = ex + olhaX * 10, py = ey + 2 + olhaY * 11, ir = 1 - (arregala || 0) * 0.3;
+      c.fillStyle = o.iris || '#4a2a14'; ell(c, px, py, 15 * ir, 17 * piscar * ir); c.fill();
+      c.fillStyle = '#0a0606'; ell(c, px, py + 1, 8 * ir, 9 * piscar * ir); c.fill();
+      c.fillStyle = '#fff'; ell(c, px + 5, py - 7, 5, 5); c.fill();
+    }
+  }
+}
+
+function humano(c, o, x, y, s, t, falando, amp, olhaX, st) {
+  st = st || {};
+  c.save(); c.translate(x, y); c.scale(s, s * (1 - (st.agacha || 0) * 0.16));
+  const bob = Math.sin(t * 2.2 + (o.fase || 0)) * 3 + (st.passo ? Math.abs(Math.sin(st.passo)) * -14 : 0), gest = falando ? Math.sin(t * 5) : 0;
+  if (st.pulo) c.translate(0, -st.pulo * 70);
+  // sombra
+  c.fillStyle = 'rgba(0,0,0,0.28)'; ell(c, 0, 6, 120, 22); c.fill();
+  c.translate(0, bob * 0.4);
+  if (window.TRAJES) TRAJES.tras(c, o, t);
+  const pant = o.calca || '#3a4a6a', top = o.camisa || '#d8c8a0', vest = o.colete, skin = o.pele || '#f0c49a', skin2 = mix(skin, '#8a4a2a', 0.22);
+  // mochila (atras)
+  if (o.mochila) { c.fillStyle = o.mochila; rrect(c, -86, -330, 172, 190, 34); c.fill(); c.fillStyle = 'rgba(0,0,0,0.18)'; rrect(c, -86, -250, 172, 20, 8); c.fill(); }
+  // rabo de cavalo atras
+  if (o.cabelo && o.penteado === 'rabo') { c.fillStyle = o.cabelo; ell(c, 92, -440, 34, 58, 0.5); c.fill(); }
+  // pernas
+  for (const sx of [-1, 1]) { c.strokeStyle = pant; capsule(c, 30 * sx, -150, 34 * sx, -26, 50); c.fillStyle = o.bota || '#3a2a1a'; ell(c, 36 * sx, -12, 38, 20); c.fill(); }
+  // tronco
+  c.fillStyle = lg(c, -80, -330, 80, -140, [[0, mix(top, '#ffffff', 0.18)], [1, mix(top, '#000000', 0.18)]]);
+  c.beginPath(); c.moveTo(-76, -325); c.quadraticCurveTo(0, -352, 76, -325); c.lineTo(66, -138); c.quadraticCurveTo(0, -122, -66, -138); c.closePath(); c.fill();
+  if (o.listras) { c.fillStyle = o.listras; for (let i = 0; i < 5; i++) c.fillRect(-72, -310 + i * 36, 144, 12); }
+  if (vest) { c.fillStyle = vest; c.beginPath(); c.moveTo(-76, -325); c.lineTo(-24, -330); c.lineTo(-14, -138); c.lineTo(-66, -138); c.closePath(); c.fill(); c.beginPath(); c.moveTo(76, -325); c.lineTo(24, -330); c.lineTo(14, -138); c.lineTo(66, -138); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(0,0,0,0.16)'; rrect(c, -62, -250, 40, 44, 6); c.fill(); rrect(c, 22, -250, 40, 44, 6); c.fill(); }
+  c.fillStyle = o.cinto || '#4a3220'; c.fillRect(-68, -150, 136, 14);
+  if (o.binoculos) { c.strokeStyle = '#2a2a30'; c.lineWidth = 5; c.beginPath(); c.moveTo(-34, -330); c.quadraticCurveTo(0, -240, 34, -330); c.stroke(); c.fillStyle = '#2a2a34'; rrect(c, -34, -262, 26, 40, 8); c.fill(); rrect(c, 8, -262, 26, 40, 8); c.fill(); c.fillStyle = '#5a8ad0'; ell(c, -21, -222, 9, 6); c.fill(); ell(c, 21, -222, 9, 6); c.fill(); }
+  if (o.gravata) { c.fillStyle = o.gravata; c.beginPath(); c.moveTo(-10, -332); c.lineTo(10, -332); c.lineTo(15, -300); c.lineTo(0, -214); c.lineTo(-15, -300); c.closePath(); c.fill(); }
+  if (o.emblema) { c.fillStyle = o.emblema; ell(c, -40, -262, 17, 17); c.fill(); c.fillStyle = 'rgba(255,255,255,0.85)'; ell(c, -40, -262, 9, 9); c.fill(); }
+  if (o.lenco) { c.fillStyle = o.lenco; c.beginPath(); c.moveTo(-44, -332); c.quadraticCurveTo(0, -300, 44, -332); c.lineTo(0, -270); c.closePath(); c.fill(); }
+  if (o.jaleco) { c.fillStyle = 'rgba(255,255,255,0.0)'; }
+  if (window.TRAJES) TRAJES.corpo(c, o, t);
+  // bracos
+  let a0 = 0.22 + (falando ? 0.12 + gest * 0.2 : Math.sin(t * 1.6) * 0.02), a1 = -0.22 - (falando ? 0.3 + gest * 0.25 : Math.sin(t * 1.6 + 1) * 0.02);
+  if (st.passo) { a0 = 0.22 + Math.sin(st.passo) * 0.35; a1 = -0.22 + Math.sin(st.passo) * 0.35; }
+  if (st.susto) { a0 = lerp(a0, 2.5, st.susto); a1 = lerp(a1, -2.5, st.susto); }
+  if (st.comemora) { a0 = 2.7 + Math.sin(t * 9) * 0.2; a1 = -2.7 - Math.sin(t * 9) * 0.2; }
+  if (st.braco !== undefined && st.braco !== null) a1 = st.braco;
+  [-1, 1].forEach(sx => {
+    c.save(); c.translate(80 * sx, -308); c.rotate(sx < 0 ? a0 : a1);
+    c.strokeStyle = o.manga || top; capsule(c, 0, 0, 0, 122, 40);
+    c.fillStyle = skin; ell(c, 0, 138, 21, 21); c.fill();
+    c.restore();
+  });
+  // pescoco + cabeca
+  c.fillStyle = skin2; rrect(c, -22, -352, 44, 34, 10); c.fill();
+  const hy = -450;
+  c.save(); c.translate(0, hy); c.rotate((falando ? Math.sin(t * 2.4) * 0.05 : Math.sin(t * 0.9 + (o.fase || 0)) * 0.03) + (olhaX || 0) * 0.07 + (st.susto ? Math.sin(t * 40) * 0.04 * st.susto : 0));
+  c.translate(0, (st.olhaY || 0) * -10);
+  // orelhas
+  c.fillStyle = skin; ell(c, -112, 8, 16, 22); c.fill(); ell(c, 112, 8, 16, 22); c.fill();
+  c.fillStyle = lg(c, -110, -110, 90, 120, [[0, mix(skin, '#ffffff', 0.25)], [1, skin2]]); ell(c, 0, 0, 114, 112); c.fill();
+  // cabelo
+  if (o.cabelo && o.penteado !== 'careca') {
+    c.fillStyle = o.cabelo;
+    if (o.penteado === 'mop') { c.beginPath(); c.moveTo(-116, 10); c.quadraticCurveTo(-130, -100, -20, -118); c.quadraticCurveTo(80, -130, 116, 0); c.quadraticCurveTo(120, -50, 70, -70); c.quadraticCurveTo(0, -30, -70, -70); c.closePath(); c.fill(); }
+    else { c.beginPath(); c.moveTo(-114, 6); c.quadraticCurveTo(-128, -112, 0, -118); c.quadraticCurveTo(128, -112, 114, 6); c.quadraticCurveTo(100, -52, 0, -62); c.quadraticCurveTo(-100, -52, -114, 6); c.closePath(); c.fill(); }
+  }
+  // rosto
+  const pisc = (Math.sin(t * 1.3 + (o.fase || 0) * 3) > 0.985) ? 0.12 : 1;
+  olhos(c, o, 0, -4, 1, st.susto ? 1 : pisc, olhaX, st.olhaY, st.susto);
+  c.strokeStyle = o.cabelo || '#2a1a10'; c.lineWidth = 8; c.lineCap = 'round';
+  const sob = (st.susto || 0) * -16 + (st.olhaY < -0.4 ? -6 : 0);
+  for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(44 * sx - 24, -42 + sob + (falando ? -4 : 0)); c.lineTo(44 * sx + 24, -50 + sob - sx * (falando ? 4 : 0) + (falando ? -3 : 0)); c.stroke(); }
+  c.fillStyle = hex('#e87a6a', 0.45); ell(c, -74, 40, 20, 13); c.fill(); ell(c, 74, 40, 20, 13); c.fill();
+  c.fillStyle = skin2; ell(c, 0, 26, 12, 10); c.fill();
+  if (o.oculos) { c.strokeStyle = o.oculos; c.lineWidth = 6; ell(c, -44, -4, 36, 36); c.stroke(); ell(c, 44, -4, 36, 36); c.stroke(); c.beginPath(); c.moveTo(-8, -6); c.lineTo(8, -6); c.stroke(); c.fillStyle = 'rgba(180,220,255,0.18)'; ell(c, -44, -4, 34, 34); c.fill(); ell(c, 44, -4, 34, 34); c.fill(); }
+  if (o.barba) { c.fillStyle = o.barba; c.beginPath(); c.moveTo(-92, 24); c.quadraticCurveTo(-96, 130, 0, 138); c.quadraticCurveTo(96, 130, 92, 24); c.quadraticCurveTo(60, 70, 0, 66); c.quadraticCurveTo(-60, 70, -92, 24); c.closePath(); c.fill(); }
+  // boca
+  const ab = falando ? clamp(amp * 1.3, 0.12, 1) : (st.susto ? 0.55 * st.susto : 0.0);
+  if (ab > 0.08) { c.fillStyle = '#4a1410'; ell(c, 0, 64 + ab * 6, 20 - ab * 3, 6 + ab * 24); c.fill(); c.fillStyle = '#e8706a'; ell(c, 0, 64 + ab * 16, 12, 4 + ab * 9); c.fill(); }
+  else { c.strokeStyle = '#6a2a20'; c.lineWidth = 6; c.beginPath(); c.arc(0, 52, 18, 0.25, Math.PI - 0.25); c.stroke(); }
+  if (o.bigode) { c.fillStyle = o.bigode; c.beginPath(); c.moveTo(-40, 46); c.quadraticCurveTo(0, 30, 40, 46); c.quadraticCurveTo(0, 58, -40, 46); c.fill(); }
+  if (window.TRAJES) TRAJES.rosto(c, o, t);
+  // headset (controlador)
+  if (o.headset) { c.strokeStyle = '#1a1a20'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.arc(0, -8, 120, Math.PI * 1.08, Math.PI * 1.92); c.stroke(); c.fillStyle = '#26262e'; ell(c, -118, 10, 20, 30); c.fill(); ell(c, 118, 10, 20, 30); c.fill(); c.strokeStyle = '#1a1a20'; c.lineWidth = 7; c.beginPath(); c.moveTo(-118, 36); c.quadraticCurveTo(-96, 90, -40, 78); c.stroke(); c.fillStyle = '#1a1a20'; ell(c, -36, 78, 12, 9); c.fill(); }
+  // capacete de astronauta (bolha de vidro + argola)
+  if (o.capacete) { c.fillStyle = 'rgba(190,225,255,0.20)'; ell(c, 0, -2, 150, 148); c.fill(); c.strokeStyle = 'rgba(255,255,255,0.65)'; c.lineWidth = 7; ell(c, 0, -2, 150, 148); c.stroke(); c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, -66, -70, 30, 14, -0.7); c.fill(); c.fillStyle = o.argola || '#d8dde6'; rrect(c, -104, 118, 208, 34, 14); c.fill(); c.fillStyle = 'rgba(0,0,0,0.18)'; rrect(c, -104, 140, 208, 12, 6); c.fill(); }
+  // chapeus
+  if (o.chapeu === 'safari') { c.fillStyle = o.corChapeu || '#c9b27a'; ell(c, 0, -68, 150, 34); c.fill(); c.fillStyle = mix(o.corChapeu || '#c9b27a', '#ffffff', 0.12); c.beginPath(); c.moveTo(-84, -70); c.quadraticCurveTo(-88, -168, 0, -170); c.quadraticCurveTo(88, -168, 84, -70); c.closePath(); c.fill(); c.fillStyle = o.faixa || '#6a4a2a'; c.fillRect(-84, -96, 168, 20); }
+  if (o.chapeu === 'bone') { c.fillStyle = o.corChapeu || '#c8281e'; c.beginPath(); c.moveTo(-108, -30); c.quadraticCurveTo(-110, -148, 0, -150); c.quadraticCurveTo(110, -148, 108, -30); c.closePath(); c.fill(); c.fillRect(-20, -60, 190, 20); }
+  if (window.TRAJES) TRAJES.cabeca(c, o, t);
+  c.restore();
+  c.restore();
+}
+
+// ---------------------------------------------------------------- filhote de tricerátopo (frente)
+function tricera(c, o, x, y, s, t, falando, amp, olhaX, st) {
+  st = st || {};
+  c.save(); c.translate(x, y); c.scale(s, s * (1 - (st.agacha || 0) * 0.12));
+  const bob = Math.sin(t * 2.6 + 1) * 4 + (st.passo ? Math.abs(Math.sin(st.passo)) * -12 : 0);
+  if (st.pulo || st.susto) c.translate(0, -((st.pulo || 0) + (st.susto || 0) * 0.6) * 60);
+  c.fillStyle = 'rgba(0,0,0,0.28)'; ell(c, 0, 6, 150, 24); c.fill();
+  c.translate(0, bob * 0.4);
+  const verde = o.cor || '#6fae6a', verde2 = mix(verde, '#000000', 0.25), barriga = o.barriga || '#e8e0a0';
+  // pernas
+  for (const sx of [-1, 1]) { c.fillStyle = verde2; rrect(c, 92 * sx - 30, -90, 60, 90, 24); c.fill(); c.fillStyle = barriga; for (let k = -1; k <= 1; k++) { ell(c, 92 * sx + k * 17, -4, 9, 8); c.fill(); } }
+  // corpo
+  c.fillStyle = lg(c, -140, -240, 140, -60, [[0, mix(verde, '#ffffff', 0.2)], [1, verde2]]); ell(c, 0, -150, 150, 100); c.fill();
+  c.fillStyle = barriga; ell(c, 0, -112, 100, 56); c.fill();
+  // rabinho
+  c.fillStyle = verde2; c.beginPath(); c.moveTo(130, -160); c.quadraticCurveTo(210, -170, 220, -120); c.quadraticCurveTo(170, -130, 130, -110); c.fill();
+  // babado (frill)
+  const fr = o.babado || '#e8744a';
+  c.fillStyle = mix(fr, '#000000', 0.1); c.beginPath(); c.arc(0, -300, 150, Math.PI * 1.02, Math.PI * 1.98); c.lineTo(0, -240); c.closePath(); c.fill();
+  c.fillStyle = fr; c.beginPath(); c.arc(0, -300, 132, Math.PI * 1.03, Math.PI * 1.97); c.lineTo(0, -250); c.closePath(); c.fill();
+  c.fillStyle = '#f6d878'; for (let i = 0; i < 9; i++) { const a = Math.PI * (1.1 + i * 0.1); ell(c, Math.cos(a) * 150, -300 + Math.sin(a) * 150, 14, 14); c.fill(); }
+  c.fillStyle = hex('#ffffff', 0.35); for (let i = 0; i < 5; i++) { const a = Math.PI * (1.18 + i * 0.16); ell(c, Math.cos(a) * 84, -300 + Math.sin(a) * 84, 9, 9); c.fill(); }
+  // cabeca
+  c.fillStyle = lg(c, -100, -400, 100, -200, [[0, mix(verde, '#ffffff', 0.22)], [1, verde2]]); ell(c, 0, -280, 108, 96); c.fill();
+  c.fillStyle = mix(verde, '#ffffff', 0.34); ell(c, 0, -234, 74, 48); c.fill();
+  // chifres
+  c.fillStyle = '#f6efd6'; for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(60 * sx - 14, -340); c.lineTo(104 * sx, -430); c.lineTo(60 * sx + 14, -330); c.closePath(); c.fill(); }
+  c.beginPath(); c.moveTo(-12, -262); c.lineTo(0, -320); c.lineTo(12, -262); c.closePath(); c.fill();
+  c.fillStyle = '#d9c88a'; ell(c, 0, -218, 40, 16); c.fill();
+  // olhos
+  const pisc = (Math.sin(t * 1.1 + 2) > 0.985) ? 0.12 : 1;
+  olhos(c, o, 0, -292, 1, st.susto ? 1 : pisc, olhaX || 0, st.olhaY, st.susto);
+  c.fillStyle = hex('#e87a6a', 0.4); ell(c, -76, -250, 16, 11); c.fill(); ell(c, 76, -250, 16, 11); c.fill();
+  c.fillStyle = '#3a1a10'; ell(c, -12, -246, 4, 6); c.fill(); ell(c, 12, -246, 4, 6); c.fill();
+  const ab = falando ? clamp(amp * 1.3, 0.12, 1) : (st.susto ? 0.5 * st.susto : 0);
+  if (ab > 0.08) { c.fillStyle = '#4a1410'; ell(c, 0, -206 + ab * 3, 24 - ab * 4, 5 + ab * 20); c.fill(); }
+  else { c.strokeStyle = '#4a2a18'; c.lineWidth = 5; c.beginPath(); c.arc(0, -214, 20, 0.3, Math.PI - 0.3); c.stroke(); }
+  c.restore();
+}
+
+// ---------------------------------------------------------------- elenco e cameras
+let cast = {prot: 'explorador', f: ['exploradora', 'guia', 'bebe-tricera'], amb: {}};
+window.setElenco = spec => { cast = Object.assign({prot: 'explorador', f: [], amb: {}}, spec || {}); };
+let shots = [];
+window.setShots = s => { shots = s; for (const k in _fimCache) delete _fimCache[k]; };
+
+const scenes = {};      // nome -> {build(hora) -> inst}
+const cache = {};
+function getInst(amb, hora) {
+  const key = amb + '|' + (hora || 'padrao');
+  if (!cache[key]) { const S = scenes[amb]; if (!S) throw new Error('cenario 2D inexistente: ' + amb); cache[key] = S.build(hora || 'manha'); }
+  return cache[key];
+}
+
+// posicao (mundo) das pessoas de cada cenario: {prot:[x,yChao], f:[[x,y],..]} e largura do mundo
+function camPara(inst, nome, u, cx0) {
+  const C = inst.WW / 2, sl = inst.slots, cab = -430;
+  const P = sl.prot, F = sl.f;
+  const pos = id => id === 'prot' ? P : F[parseInt(id.slice(1)) % F.length];
+  let cx = C, cy = H / 2 + inst.cyBase, z = 1.0;
+  const e = ease(u);
+  const perto = (p, zz, dx) => { cx = p[0] + (dx || 0); cy = p[1] - 330; z = zz; };
+  if (/^f\d$/.test(nome)) { const p = pos(nome); perto(p, lerp(1.7, 1.95, e), lerp(-30, 10, e)); }
+  else if (/^f\dc$/.test(nome)) { const p = pos(nome.slice(0, 2)); perto(p, lerp(1.2, 1.38, e), lerp(60, -20, e)); }
+  else if (nome === 'eu-frente') perto(P, lerp(1.65, 1.9, e), lerp(20, -20, e));
+  else if (nome === 'eu-costas') perto(P, lerp(1.15, 1.3, e), lerp(-180, -90, e));
+  else if (nome === 'eu-lado') perto(P, lerp(1.25, 1.1, e), lerp(220, 100, e));
+  else if (nome === 'alto') { cx = lerp(C - 160, C + 160, e); cy = H / 2 + inst.cyBase - 360; z = lerp(1.05, 1.0, e); }
+  else if (nome === 'panoramica' || nome === 'ampla') { cx = lerp(C - 210, C + 210, e); cy = H / 2 + inst.cyBase; z = nome === 'ampla' ? lerp(1.0, 1.08, e) : 1.0; }
+  else { cx = C + lerp(-60, 80, e); cy = H / 2 + inst.cyBase - 40; z = lerp(1.0, 1.28, e); }       // pov*: dolly lento
+  // nao deixa a camera sair do mundo
+  const lim = (inst.WW - W / z) / 2; cx = clamp(cx, C - lim, C + lim);
+  const vy0 = inst.yMin + H / (2 * z), vy1 = inst.yMax - H / (2 * z); cy = clamp(cy, vy0, Math.max(vy0, vy1));
+  return {cx, cy, z};
+}
+
+function layerDraw(inst, L, cam) {
+  const p = L.p, zl = 1 + (cam.z - 1) * (0.25 + 0.75 * p);
+  const sx = (cam.cx - inst.WW / 2) * p, sy = (cam.cy - (H / 2 + inst.cyBase)) * p * 0.8;
+  const x = W / 2 - (L.c.width / 2 + sx) * zl, y = H / 2 + (L.y - H / 2 - sy) * zl;
+  g.drawImage(L.c, x, y, L.c.width * zl, L.c.height * zl);
+}
+
+// ================================================================ DIRETOR 2D
+// Linha do tempo: shots (camera por batida) + eventos (entidades que se movem) + acoes (gestos dos personagens).
+let TL = {eventos: [], acoes: [], pov: false, presenca: null};
+window.setTimeline = tl => { TL = Object.assign({eventos: [], acoes: [], pov: false, presenca: null}, tl || {}); };
+const DUR_CHEGADA = 1.1;   // segundos que um personagem leva entrando no quadro
+const ENTS = {};          // entidades desenhaveis (ptero, etc.): ENTS[nome] = {draw(g, sx, sy, esc, t, info), chao: bool}
+
+function shotEm(t) { for (let i = 0; i < shots.length; i++) if (t >= shots[i].t0 && t < shots[i].t1) return i; return shots.length - 1; }
+
+// posicao de um ponto do cenario no mundo (para trajetorias de entidades)
+function pontoPos(inst, nome) {
+  const P = inst.pontos || {};
+  if (P[nome]) return P[nome].pos || [P[nome].cx, P[nome].cy];
+  if (nome === 'fora-esq') return [-600, 300];
+  if (nome === 'fora-dir') return [inst.WW + 600, 300];
+  return [inst.WW / 2, 600];
+}
+function pontoEsc(inst, nome) { const P = inst.pontos || {}; return (P[nome] && P[nome].esc) || 1; }
+
+// estado de uma entidade no instante t: o evento ativo ou o ultimo que ja aconteceu
+function entEstado(inst, nome, t, amb) {
+  let ev = null;
+  for (const e of TL.eventos) if (e.ent === nome && (!e.amb || e.amb === amb) && e.t0 <= t) { if (!ev || e.t0 >= ev.t0) ev = e; }
+  if (!ev) return null;
+  const u = clamp((t - ev.t0) / Math.max(0.05, ev.t1 - ev.t0), 0, 1);
+  if ((ev.faz === 'some' || ev.para === 'fora') && u >= 1) return null;
+  const de = ev.de ? pontoPos(inst, ev.de) : pontoPos(inst, ev.para), pa = pontoPos(inst, ev.para || ev.de);
+  const e1 = ev.de ? pontoEsc(inst, ev.de) : pontoEsc(inst, ev.para), e2 = pontoEsc(inst, ev.para || ev.de);
+  let uu = ev.faz === 'pousa' ? 1 - Math.pow(1 - u, 2.2) : ease(u);
+  let x = lerp(de[0], pa[0], uu), y = lerp(de[1], pa[1], uu);
+  if (ev.faz === 'voa' || ev.faz === 'passa') y -= Math.sin(Math.PI * u) * 140;      // arco de voo
+  const dir = ev.dir || (pa[0] === de[0] ? 1 : pa[0] > de[0] ? 1 : -1);
+  let esc = lerp(e1, e2, uu);
+  let alfa = 1;
+  if (ev.faz === 'surge') { esc *= 0.4 + 0.6 * ease(clamp(u * 1.5, 0, 1)); alfa = clamp(u * 3, 0, 1); }
+  if (ev.faz === 'some') alfa = 1 - u;
+  const chao = ev.faz === 'anda' || (ev.faz === 'pousa' && u >= 0.98) || ev.faz === 'fica';
+  return {x, y, esc, dir, u, faz: ev.faz, chao, alfa, ev, t};
+}
+
+// enquadramento (cx, cy, z) de um alvo
+function enquadrar(inst, alvo, t, s, elencoPos) {
+  const C = inst.WW / 2;
+  const P = inst.pontos || {};
+  if (P[alvo]) return {cx: P[alvo].cx, cy: P[alvo].cy, z: P[alvo].z || 1.2};
+  const ep = elencoPos[alvo];
+  if (ep) return {cx: ep[0], cy: ep[1] - 330 * (ep[2] || 1), z: 1.72};
+  if (ENTS[alvo] || TL.eventos.some(e => e.ent === alvo)) {
+    const st = entEstado(inst, alvo, t, s.amb);
+    if (st) return st.chao ? {cx: st.x + 120 * st.dir * st.esc, cy: st.y - 470 * st.esc, z: 1.02} : {cx: st.x, cy: st.y + 40, z: 1.15};
+  }
+  if (alvo === 'grupo') {
+    const ps = Object.entries(elencoPos).filter(([k]) => !(s.pov && k === 'prot')).map(([, v]) => v);
+    if (ps.length) { const mx = ps.reduce((a, p) => a + p[0], 0) / ps.length, my = ps.reduce((a, p) => a + p[1], 0) / ps.length; return {cx: mx, cy: my - 300, z: 1.32}; }
+  }
+  if (alvo === 'ampla' || alvo === 'panoramica' || !alvo) return {cx: C, cy: H / 2 + inst.cyBase, z: 1.0};
+  return null;   // nome antigo de camera: resolvido pelo camPara
+}
+
+function limitar(inst, cam) {
+  cam.z = clamp(cam.z, 0.95, 2.6);
+  const C = inst.WW / 2, lim = Math.max(0, (inst.WW - W / cam.z) / 2); cam.cx = clamp(cam.cx, C - lim, C + lim);
+  const vy0 = inst.yMin + H / (2 * cam.z), vy1 = inst.yMax - H / (2 * cam.z); cam.cy = clamp(cam.cy, vy0, Math.max(vy0, vy1));
+  return cam;
+}
+
+const _fimCache = {};
+function camDoShot(i, t, inst, elencoPos) {
+  const s = shots[i];
+  const dur = Math.max(0.05, s.t1 - s.t0), u = clamp((t - s.t0) / dur, 0, 1);
+  let A = enquadrar(inst, s.cam, s.mov === 'segue' ? t - 0.12 : t, s, elencoPos);
+  if (!A) { const c = camPara(inst, s.cam || 'ampla', u); return limitar(inst, c); }
+  A = Object.assign({}, A); if (s.zoom) A.z = s.zoom;
+  if (s.pov && s.maos === 'binoculo') A.z *= 1.7;
+  const prevFim = () => {
+    if (i === 0) return null;
+    const k = i - 1; if (shots[k].amb !== s.amb) return null;
+    if (!_fimCache[k]) { const sv = shots[k]; _fimCache[k] = camDoShot(k, sv.t1 - 0.001, getInst(sv.amb, sv.hora), elencoPos); }
+    return _fimCache[k];
+  };
+  let cam;
+  const mov = s.mov || 'corte';
+  if (mov === 'pan' || mov === 'chicote') {
+    const B = prevFim() || Object.assign({}, A, {z: A.z * 0.9});
+    const tp = mov === 'chicote' ? 0.24 : Math.min(1.1, dur * 0.6);
+    const k = ease(clamp((t - s.t0) / tp, 0, 1));
+    const zMeio = mov === 'chicote' ? 1 : 1 - 0.12 * Math.sin(Math.PI * k);       // pan "respira" (abre um pouco no meio)
+    cam = {cx: lerp(B.cx, A.cx, k), cy: lerp(B.cy, A.cy, k), z: lerp(B.z, A.z, k) * zMeio};
+    const pos = clamp((t - s.t0 - tp) / Math.max(0.2, dur - tp), 0, 1);
+    cam.z *= 1 + 0.05 * pos;
+  } else if (mov === 'zoom') { cam = {cx: A.cx, cy: A.cy, z: A.z * lerp(0.86, 1.08, ease(u))}; }
+  else if (mov === 'recua') { cam = {cx: A.cx, cy: A.cy, z: A.z * lerp(1.3, 0.92, ease(u))}; }
+  else if (mov === 'segue') { cam = {cx: A.cx, cy: A.cy, z: A.z}; }
+  else if (mov === 'caminha') {   // voce anda (1a pessoa): avanca para o alvo, com o balanco dos passos
+    cam = {cx: A.cx + Math.sin(t * 3.75) * 14, cy: A.cy + Math.abs(Math.sin(t * 7.5)) * 16 - 8, z: A.z * lerp(0.82, 1.18, ease(u))};
+  }
+  else { cam = {cx: A.cx + lerp(-18, 18, u), cy: A.cy, z: A.z * lerp(1.0, 1.05, u)}; }   // corte: deriva lenta
+  if (mov === 'tremor' || s.tremor) { const f = (s.tremor || 1) * 22 * Math.max(0.15, 1 - u); cam.cx += Math.sin(t * 47) * f; cam.cy += Math.cos(t * 41) * f; }
+  if (s.pov) { cam.cy += Math.sin(t * 2.1) * 5; cam.cx += Math.sin(t * 1.3) * 4; }       // respiracao de quem esta olhando
+  return limitar(inst, cam);
+}
+
+// ------------------------------------------------ elenco: posicao (com caminhadas) e gesto de cada um
+function acoesDe(id, t) { return TL.acoes.filter(a => (a.quem === id || (a.quem === 'todos' && !(TL.pov && id === 'prot'))) && a.t0 <= t); }
+function posChar(inst, id, base, t) {
+  let p = base.slice();
+  for (const a of acoesDe(id, t)) {
+    if (!['anda', 'corre', 'esconde'].includes(a.faz)) continue;
+    const alvo = pontoPos(inst, a.para);
+    const u = clamp((t - a.t0) / Math.max(0.1, a.t1 - a.t0), 0, 1), k = ease(u);
+    const sl = [inst.slots.prot].concat(inst.slots.f), cx0 = sl.reduce((q, v) => q + v[0], 0) / sl.length, cy0 = sl.reduce((q, v) => q + v[1], 0) / sl.length;
+    const dest = [base[0] + alvo[0] - cx0, Math.max(1380, base[1] + alvo[1] - cy0)];
+    p = [lerp(p[0], dest[0], k), lerp(p[1], dest[1], k), p[2]];
+  }
+  return p;
+}
+function estadoChar(inst, id, t, sx, sy, cam, s, elencoPos) {
+  const st = {}; let olhaX = null;
+  const ativas = acoesDe(id, t).filter(a => t < a.t1);
+  const telaDe = nome => {
+    if (elencoPos[nome]) { const p = elencoPos[nome]; return [W / 2 + (p[0] - cam.cx) * cam.z, H / 2 + (p[1] - 330 - cam.cy) * cam.z]; }
+    const e = entEstado(inst, nome, t, s.amb); if (e) return [W / 2 + (e.x - cam.cx) * cam.z, H / 2 + (e.y - cam.cy) * cam.z];
+    if (nome === 'ceu') return [sx + (sx < W / 2 ? 200 : -200), -400];
+    if (nome === 'camera' || nome === 'voce') return [W / 2, H * 0.42];
+    const pp = pontoPos(inst, nome); return [W / 2 + (pp[0] - cam.cx) * cam.z, H / 2 + (pp[1] - cam.cy) * cam.z];
+  };
+  for (const a of ativas) {
+    const u = clamp((t - a.t0) / Math.max(0.1, a.t1 - a.t0), 0, 1);
+    const alvo = telaDe(a.para || 'camera'), dx = alvo[0] - sx, dy = alvo[1] - (sy - 450 * cam.z);
+    const d = Math.hypot(dx, dy) || 1;
+    if (['olha', 'aponta', 'susto', 'anda', 'corre', 'esconde'].includes(a.faz)) { olhaX = clamp(dx / 260, -1, 1); st.olhaY = clamp(dy / 320, -1, 1); }
+    if (a.faz === 'aponta') { const k = ease(clamp(u * 4, 0, 1)); st.braco = lerp(-0.22, Math.atan2(-dx / d, dy / d), k); }
+    if (a.faz === 'susto') { const k = clamp((t - a.t0) / 0.18, 0, 1) * clamp((a.t1 - t) / 0.4, 0, 1); st.susto = k; st.pulo = Math.max(0, Math.sin(Math.PI * clamp((t - a.t0) / 0.45, 0, 1))) * 0.8; }
+    if (a.faz === 'anda' || a.faz === 'corre') st.passo = (t - a.t0) * (a.faz === 'corre' ? 15 : 8);
+    if (a.faz === 'esconde') { st.passo = (t - a.t0) * 12; st.agacha = ease(u); }
+    if (a.faz === 'abaixa') st.agacha = ease(clamp(u * 3, 0, 1));
+    if (a.faz === 'pula') st.pulo = Math.abs(Math.sin((t - a.t0) * 7)) * 0.7;
+    if (a.faz === 'comemora') { st.comemora = 1; st.pulo = Math.abs(Math.sin((t - a.t0) * 7)) * 0.5; }
+  }
+  // depois de esconder, fica agachado
+  if (acoesDe(id, t).some(a => a.faz === 'esconde' && t >= a.t1)) st.agacha = 1;
+  return [olhaX, st];
+}
+
+// ------------------------------------------------ maos em primeira pessoa (2D) e binoculo
+function maos2d(g, tipo, t, prot, alvoTela) {
+  if (!tipo) return;
+  const o = papel2d(prot), pele = o.pele || '#f0c49a', manga = o.manga || o.camisa || '#d8c8a0', bob = Math.sin(t * 3.1) * 8;
+  if (tipo === 'binoculo') {
+    g.save(); g.fillStyle = '#05070a';
+    g.beginPath(); g.rect(0, 0, W, H);
+    const r = W * 0.46, cy = H * 0.47 + bob * 0.5;
+    g.moveTo(W * 0.3 + r, cy); g.arc(W * 0.3, cy, r, 0, Math.PI * 2, true);
+    g.moveTo(W * 0.7 + r, cy); g.arc(W * 0.7, cy, r, 0, Math.PI * 2, true);
+    g.fill('evenodd');
+    g.globalCompositeOperation = 'source-over';
+    for (const cx of [W * 0.3, W * 0.7]) { const rg2 = g.createRadialGradient(cx, cy, r * 0.75, cx, cy, r); rg2.addColorStop(0, 'rgba(0,0,0,0)'); rg2.addColorStop(1, 'rgba(0,0,0,0.75)'); g.fillStyle = rg2; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill(); }
+    g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2 - 30, cy); g.lineTo(W / 2 + 30, cy); g.moveTo(W / 2, cy - 30); g.lineTo(W / 2, cy + 30); g.stroke();
+    g.restore();
+    return;
+  }
+  const braco = (x0, y0, x1, y1, apontando) => {
+    g.save(); g.lineCap = 'round';
+    g.strokeStyle = mix(manga, '#000000', 0.12); g.lineWidth = 150; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    g.strokeStyle = manga; g.lineWidth = 128; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    const ang = Math.atan2(y1 - y0, x1 - x0);
+    g.translate(x1, y1); g.rotate(ang);
+    g.fillStyle = mix(pele, '#000000', 0.08); ell(g, 52, 0, 62, 54); g.fill();
+    g.fillStyle = pele; ell(g, 48, -4, 56, 48); g.fill();
+    if (apontando) { g.fillStyle = pele; rrect(g, 80, -18, 120, 34, 17); g.fill(); g.fillStyle = mix(pele, '#ffffff', 0.25); ell(g, 182, -8, 12, 8); g.fill(); g.fillStyle = mix(pele, '#000000', 0.12); ell(g, 70, 30, 34, 22); g.fill(); }
+    else { g.fillStyle = mix(pele, '#000000', 0.1); for (let k = 0; k < 4; k++) { ell(g, 86, -30 + k * 20, 24, 11); g.fill(); } }
+    g.restore();
+  };
+  if (tipo === 'aponta') {
+    const [ax, ay] = alvoTela || [W * 0.62, H * 0.35];
+    const x0 = W * 0.98, y0 = H * 1.06, d = Math.hypot(ax - x0, ay - y0) || 1, L = Math.min(620, d * 0.62);
+    braco(x0, y0 + bob, x0 + (ax - x0) / d * L, y0 + (ay - y0) / d * L + bob, true);
+  } else if (tipo === 'neutro' || tipo === 'segura') {
+    braco(W * 0.02, H * 1.08, W * 0.22, H * 0.9 + bob, false); braco(W * 0.98, H * 1.08, W * 0.78, H * 0.9 - bob, false);
+  }
+}
+
+window.frame = function (t, amp, fmt) {
+  const si = shotEm(t), s = shots[si];
+  const inst = getInst(s.amb, s.hora);
+  const lista = (cast.amb && cast.amb[s.amb]) || cast.f || [];
+  const vazio = (cast.vazio || []).indexOf(s.amb) >= 0;
+  const protRole = (cast.protAmb && cast.protAmb[s.amb]) || cast.prot;
+  const elenco = [];
+  if (!vazio) {
+    elenco.push({id: 'prot', role: protRole, base: inst.slots.prot});
+    const vistos = {};
+    inst.slots.f.forEach((p, i) => { if (lista.length && i < lista.length) { vistos[lista[i]] = (vistos[lista[i]] || 0) + 1; elenco.push({id: 'f' + i, role: lista[i], base: p, copia: vistos[lista[i]] - 1}); } });
+  }
+  // entrada progressiva: so desenha quem ja entrou na historia (TL.presenca); quem chega, chega andando
+  const presentesAgora = elenco.filter(e => {
+    if (e.id === 'prot' || !TL.presenca) return true;
+    const ints = TL.presenca[e.id] || [];
+    const it = ints.find(i => i[2] === s.amb && i[0] <= t && t < i[1]);
+    if (!it) return false;
+    e.chegada = it[3] ? clamp((t - it[0]) / DUR_CHEGADA, 0, 1) : 1;
+    return true;
+  });
+  elenco.length = 0; presentesAgora.forEach(e => elenco.push(e));
+  const elencoPos = {};
+  for (const e of elenco) {
+    e.pos = posChar(inst, e.id, e.base, t);
+    if (e.chegada !== undefined && e.chegada < 1) {      // vem de fora do quadro, do lado mais perto
+      const lado = e.base[0] < inst.WW / 2 ? -1 : 1, k = ease(e.chegada);
+      e.posDraw = [e.pos[0] + lado * (1 - k) * 1100, e.pos[1], e.pos[2]];
+    }
+    elencoPos[e.id] = e.pos;          // a camera enquadra onde a pessoa VAI ficar (ela entra no quadro)
+  }
+  const cam = camDoShot(si, t, inst, elencoPos);
+  if (!s.pov) { const sh = 3; cam.cx += Math.sin(t * 1.7) * sh; cam.cy += Math.sin(t * 2.3) * sh; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  // efeitos de cena (decolagem, nave passando...) andam pelo TRECHO inteiro com o mesmo efeito, nao por plano:
+  // cortar de camera no meio da decolagem nao pode fazer o foguete voltar pra base (bug do longo da Apollo 8)
+  let r0 = si, r1 = si;
+  if (s.fx) { while (r0 > 0 && shots[r0 - 1].amb === s.amb && shots[r0 - 1].fx === s.fx) r0--; while (r1 < shots.length - 1 && shots[r1 + 1].amb === s.amb && shots[r1 + 1].fx === s.fx) r1++; }
+  const u = clamp((t - shots[r0].t0) / Math.max(0.05, shots[r1].t1 - shots[r0].t0), 0, 1);
+  const ents = Object.keys(ENTS).map(n => [n, entEstado(inst, n, t, s.amb)]).filter(([, e]) => e);
+  const desenhaEnt = ([n, e]) => { const sx = W / 2 + (e.x - cam.cx) * cam.z, sy = H / 2 + (e.y - cam.cy) * cam.z; g.save(); g.globalAlpha = e.alfa; ENTS[n].draw(g, sx, sy, e.esc * cam.z, t, e); g.restore(); };
+  inst.draw(g, t, cam, {
+    layer: L => layerDraw(inst, L, cam),
+    personagens: () => {
+      ents.filter(([n]) => ENTS[n].sob).forEach(desenhaEnt);
+      ents.filter(([n, e]) => !e.chao && !ENTS[n].sob).forEach(desenhaEnt);
+      const falante = s.falante || '';
+      const itens = elenco.filter(e => !(s.pov && e.id === 'prot')).map(e => ({tipo: 'p', y: e.pos[1], e}))
+        .concat(ents.filter(([n, e]) => e.chao && !ENTS[n].sob).map(x => ({tipo: 'e', y: x[1].y, x})));
+      itens.sort((a, b) => a.y - b.y);
+      for (const it of itens) {
+        if (it.tipo === 'e') { desenhaEnt(it.x); continue; }
+        const e = it.e;
+        const o = variar2d(papel2d(e.role), e.copia || 0); o.fase = e.id.length * 1.7 + e.id.charCodeAt(e.id.length - 1);
+        const pd = e.posDraw || e.pos;
+        const sx = W / 2 + (pd[0] - cam.cx) * cam.z, sy = H / 2 + (pd[1] - cam.cy) * cam.z;
+        const fala = falante === e.id;
+        let [olha, st] = estadoChar(inst, e.id, t, sx, sy, cam, s, elencoPos);
+        if (e.chegada !== undefined && e.chegada < 1) { st.passo = t * 9; if (olha === null) olha = e.base[0] < inst.WW / 2 ? 0.8 : -0.8; }
+        if (olha === null) {
+          if (s.pov || falante === 'prot') olha = clamp((W / 2 - sx) / 500, -0.8, 0.8);             // olham para voce
+          else if (falante && elencoPos[falante] && falante !== e.id) olha = elencoPos[falante][0] < e.pos[0] ? -0.8 : 0.8;
+          else olha = e.pos[0] < inst.WW / 2 ? 0.5 : -0.5;
+        }
+        const esc = (o.escala || 1) * cam.z * (e.pos[2] || 1);
+        (o.tipo === 'tricera' ? tricera : humano)(g, o, sx, sy, esc, t, fala, amp, olha, st);
+      }
+    },
+    cam, t, amp, shot: s, u});
+  if (s.pov && s.maos) {
+    let alvoTela = null;
+    const ev = entEstado(inst, s.cam, t, s.amb);
+    if (ev) alvoTela = [W / 2 + (ev.x - cam.cx) * cam.z, H / 2 + (ev.y - cam.cy) * cam.z];
+    else if (inst.pontos && inst.pontos[s.cam]) { const pp = pontoPos(inst, s.cam); alvoTela = [W / 2 + (pp[0] - cam.cx) * cam.z, H / 2 + (pp[1] - cam.cy) * cam.z]; }
+    maos2d(g, s.maos, t, protRole, alvoTela);
+  }
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.78);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.42)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  return fmt === 'png' ? cv.toDataURL('image/png') : cv.toDataURL('image/jpeg', 0.93);
+};
+
+window.ambientes = () => Object.fromEntries(Object.keys(scenes).map(k => [k, ['ampla']]));
+window.posRender = () => {};
+</script>
+<script src="cena2d_cretaceo.js"></script>
+<script src="cena2d_nasa.js"></script>
+<script src="cena2d_lua.js"></script>
+<script src="cena2d_apollo_extra.js"></script>
+<script src="cena2d_trajes.js"></script>
+<script src="cena2d_roma.js"></script>
+<script src="cena2d_chernobyl.js"></script>
+</body></html>

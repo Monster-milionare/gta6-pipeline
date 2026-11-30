@@ -1,7 +1,6 @@
-.env
-client_secret.json
-token.json
 __pycache__/
-*.pyc
-assets/tmp/
-state/
+out/
+cache/
+token.json
+client_secret*.json
+.env

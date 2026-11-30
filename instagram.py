@@ -1,60 +1,13 @@
-#!/usr/bin/env python3
-"""
-Posta como Reels no Instagram os shorts que o publish.py acabou de subir no
-YouTube (mesmo video vertical, sem custo extra de producao).
-
-Roda como passo do workflow DEPOIS do publish.py, no mesmo job - e la que os
-arquivos .mp4 renderizados ainda existem (assets/tmp). Se os secrets
-IG_ACCESS_TOKEN / IG_USER_ID nao existirem, nao faz nada e termina em
-silencio: o canal do YouTube nunca depende disso.
-
-Fluxo (API de publicacao de conteudo do Instagram, upload resumivel - nao
-precisa de URL publica pro video):
-  1. cria o "container" do Reel e recebe o endereco de upload;
-  2. envia o arquivo de video pra esse endereco;
-  3. espera o Instagram processar (status FINISHED);
-  4. publica o container.
-O que ja foi postado fica em review/instagram_postados.txt (anti-duplicata).
-Qualquer erro em um video e registrado e o proximo segue; este script
-termina sempre com codigo 0.
-
-Uso: python instagram.py
-"""
+"""Posta o mesmo video vertical como Reel no Instagram (@planobdahistoria).
+Precisa dos secrets IG_ACCESS_TOKEN e IG_USER_ID; sem eles, so o YouTube roda."""
 import os
 import subprocess
-import sys
 import time
-from datetime import datetime
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import requests
 
-import config
-from content_batch import load_batch
-
 GRAPH = "https://graph.facebook.com/v21.0"
-POSTADOS = config.REVIEW_DIR / "instagram_postados.txt"
-HASHTAGS = ("#gta6 #gtavi #gta6brasil #rockstargames #gtavicity #games #gamer "
-            "#noticiasgames #trailer #gta")
-POSTADOS_REELS = config.REVIEW_DIR / "reels" / "postados.txt"   # escrito pelo reels.py
-
-
-def _ja_postados() -> set:
-    feitos = set()
-    for arq in (POSTADOS, POSTADOS_REELS):
-        if arq.exists():
-            feitos |= {l.strip() for l in arq.read_text(encoding="utf-8").splitlines() if l.strip()}
-    return feitos
-
-
-def _legenda(item) -> str:
-    if item.item_id.startswith("teoria-"):
-        pedido = "Qual teoria voce acha mais certa? Comenta 1 ou 2! A mais votada vira video exclusivo."
-    else:
-        pedido = ("Segue @gta6brasil.hoje pra nao perder nada de GTA VI ate o lancamento "
-                  "(19/11/2026). Compartilha com quem joga GTA!")
-    return f"{item.titulo}\n\n{pedido}\n\n{HASHTAGS}"[:2200]
 
 
 def _erro(resp) -> str:
@@ -64,18 +17,19 @@ def _erro(resp) -> str:
         return f"HTTP {resp.status_code}: {resp.text[:200]}"
 
 
-def _normalizar(video: Path) -> Path:
+def _normalizar(video: Path, leve: bool = False) -> Path:
     """Re-encoda num perfil conservador que o Instagram aceita sempre.
 
     Alguns arquivos do motor de render eram recusados no upload (erro
     ProcessingFailedError); o mesmo video, re-encodado assim, passa."""
-    saida = video.with_name(video.stem + "_ig.mp4")
+    saida = video.with_name(video.stem + ("_ig_leve.mp4" if leve else "_ig.mp4"))
+    taxa, buf, crf = ("3500k", "7M", "25") if leve else ("8M", "16M", "23")
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(video),
-           "-c:v", "libx264", "-preset", "veryfast", "-profile:v", "high", "-level", "4.1",
-           "-crf", "23", "-maxrate", "8M", "-bufsize", "16M", "-pix_fmt", "yuv420p",
+           "-c:v", "libx264", "-preset", "veryfast", "-profile:v", "main" if leve else "high", "-level", "4.0" if leve else "4.1",
+           "-crf", crf, "-maxrate", taxa, "-bufsize", buf, "-pix_fmt", "yuv420p",
            "-r", "30", "-g", "60",
-           "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
-           "-movflags", "+faststart", str(saida)]
+           "-c:a", "aac", "-b:a", "128k", "-ar", "48000" if leve else "44100", "-ac", "2",
+           "-movflags", "+faststart", *(["-use_editlist", "0"] if leve else []), str(saida)]
     try:
         r = subprocess.run(cmd, capture_output=True, timeout=600)
         if r.returncode == 0 and saida.exists() and saida.stat().st_size > 50_000:
@@ -129,6 +83,11 @@ def postar_reel(token: str, ig_id: str, video: Path, legenda: str) -> str:
     arquivo = _normalizar(video)
     ultimo = None
     for tentativa in range(1, 6):
+        if tentativa == 3:      # a Meta recusa mais os arquivos longos/pesados: da 3a vez em diante vai uma versao leve
+            leve = _normalizar(video, leve=True)
+            if leve != video:
+                arquivo = leve
+                print("[instagram] tentando com a versao leve do video", flush=True)
         try:
             container = _enviar(token, ig_id, arquivo, legenda)
             break
@@ -152,55 +111,20 @@ def postar_reel(token: str, ig_id: str, video: Path, legenda: str) -> str:
     return p.json().get("id", "?")
 
 
-def main() -> int:
+def postar(video: Path, legenda: str) -> str | None:
+    """Devolve o id do Reel, ou None se nao configurado/erro (nunca levanta)."""
     token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
     ig_id = os.environ.get("IG_USER_ID", "").strip()
     if not token or not ig_id:
         print("[instagram] IG_ACCESS_TOKEN/IG_USER_ID nao configurados - pulando (so YouTube).")
-        return 0
-
-    hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
-    revisao = config.REVIEW_DIR / f"{hoje}.md"
-    if not revisao.exists():
-        print("[instagram] sem lote de hoje - nada a postar.")
-        return 0
-    batch = load_batch(revisao, hoje)
-    feitos = _ja_postados()
-
-    pendentes = []
-    for item in batch.items:
-        video = config.ASSETS_DIR / "tmp" / f"{item.item_id}.mp4"
-        if item.kind == "short" and item.publicado and item.item_id not in feitos and video.exists():
-            pendentes.append((item, video))
-    if not pendentes:
-        print("[instagram] nenhum short novo pra postar.")
-        return 0
-
-    # confere o token antes de gastar tempo com upload
-    chk = requests.get(f"{GRAPH}/{ig_id}", timeout=30,
-                       params={"fields": "username", "access_token": token})
-    if chk.status_code != 200:
-        print(f"[instagram] token/ID invalidos ou sem permissao: {_erro(chk)}")
-        return 0
-    print(f"[instagram] conta: @{chk.json().get('username', '?')} - {len(pendentes)} Reel(s) pra postar.")
-
-    for n, (item, video) in enumerate(pendentes):
-        if n:
-            time.sleep(60)
-        try:
-            media = postar_reel(token, ig_id, video, _legenda(item))
-        except Exception as exc:
-            print(f"[instagram] {item.item_id}: ERRO - {str(exc)[:300]}", flush=True)
-            continue
-        with open(POSTADOS, "a", encoding="utf-8") as f:
-            f.write(item.item_id + "\n")
-        print(f"[instagram] {item.item_id} postado como Reel (id {media}).", flush=True)
-    return 0
-
-
-if __name__ == "__main__":
+        return None
     try:
-        sys.exit(main())
-    except Exception as exc:        # nunca derruba o workflow
-        print(f"[instagram] erro inesperado: {exc!r}")
-        sys.exit(0)
+        chk = requests.get(f"{GRAPH}/{ig_id}", timeout=30, params={"fields": "username", "access_token": token})
+        if chk.status_code != 200:
+            print(f"[instagram] token/ID invalidos ou sem permissao: {_erro(chk)}")
+            return None
+        print(f"[instagram] conta: @{chk.json().get('username', '?')}")
+        return postar_reel(token, ig_id, video, legenda)
+    except Exception as exc:
+        print(f"[instagram] ERRO: {str(exc)[:300]}", flush=True)
+        return None

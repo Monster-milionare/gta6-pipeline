@@ -1,351 +1,280 @@
 #!/usr/bin/env python3
+"""Renderiza e publica o(s) proximo(s) video(s) do Plano B da Historia.
+
+Uso:
+  python publish.py                 # publica 1 video pendente (o mais antigo)
+  python publish.py --max 2         # ate 2
+  python publish.py --id 03-einstein-newton
+  python publish.py --dry-run       # renderiza e NAO envia (teste)
+  python publish.py --id 01-brasil-ingles --so-instagram   # re-renderiza e posta SO no Instagram (video ja no YouTube)
+O que ja foi publicado fica em state/publicados.json; o que foi medido em state/videos.json.
 """
-Publica o lote do dia no YouTube. Pra cada item aprovado e ainda não
-publicado: gera a narração, monta o vídeo (render.py) e sobe pro YouTube.
-
-COMO ISSO SOBREVIVE AO CRON RUIM DO GITHUB (motivo de já ter ficado dias
-sem sair vídeo): o agendador do GitHub Actions atrasa horas ou nem dispara.
-Então o desenho aqui é "qualquer execução resolve o dia inteiro":
-
-1. UMA execução sobe TODOS os itens pendentes do dia de uma vez, e quem
-   espalha os vídeos ao longo do dia é o próprio YouTube: cada item sobe
-   como privado com "publishAt" no horário-alvo dele (SLOT_LONGO /
-   SLOTS_SHORTS, horário de Brasília). Não tem mais "sleep" de 12-25min
-   entre itens segurando a máquina (isso queimava a cota grátis de minutos
-   do Actions e deixava a execução horas exposta a falha).
-2. Se a execução sair atrasada e o horário-alvo de um item já passou, ele
-   sai na hora (ou GAP_MIN minutos depois do anterior, pra não virar
-   rajada de uploads públicos no mesmo minuto).
-3. O status "Publicado: sim" é salvo no repositório (git push) LOGO APÓS
-   cada item, não só no fim - se a execução morrer no meio, a próxima não
-   sobe o mesmo vídeo duas vezes.
-4. Se um item der erro (render, upload...), ele é pulado e os outros
-   continuam - um item quebrado não trava mais a fila inteira. A execução
-   termina vermelha no fim pra ficar visível na aba Actions.
-5. O "dia" é sempre o dia em Brasília (não UTC), então execução atrasada
-   de noite não cai no dia seguinte por engano.
-
-Uso: python publish.py [--all]
-"""
-import os
-import random
-import subprocess
+import argparse
+import json
 import sys
-import time
-import traceback
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import config
 import estilos
-import render as _render_mod
-import unicidade
-from content_batch import load_batch, mark_item_published
-from gerar_thumbnail import gerar_thumbnail
-from render import render_video
-from tts import synthesize_sentences
-from upload import set_thumbnail, upload_video
+import render
 
-FUSO = ZoneInfo("America/Sao_Paulo")
 
-# O video longo sai em 1280x720 (YouTube exibe em HD normal): o render quadro
-# a quadro em 1920x1080 era ~2,5x mais lento e queimava os minutos gratis do
-# GitHub Actions. O short continua 1080x1920.
-_render_mod.RESOLUTIONS["long"] = (1280, 720)
+def _renderizar(c, saida, estilo):
+    if c.get("motor") != "classico":
+        import render3d
+        return render3d.render_pov3d(c, saida, estilo)
+    return render.render_video(c, saida, estilo)
+
+PUB = config.STATE_DIR / "publicados.json"
+VIDEOS = config.STATE_DIR / "videos.json"
+HASHTAGS = "#shorts #30dias #serie #voceescolhe #humor #romance #brasil"   # NFI:hashtags
 
 
 class CotaEsgotada(Exception):
-    """Cota diaria da API do YouTube acabou - nao adianta tentar de novo hoje."""
-
-_thumb_bloqueada = False   # canal sem verificacao por telefone: 403 em toda thumbnail
-
-# Horários-alvo de publicação (Brasília). Longo perto do almoço, shorts
-# espalhados do almoço até a noite (picos de uso de celular no Brasil).
-SLOT_LONGO = "19:00"   # pico de noite no Brasil
-SLOTS_SHORTS = ["07:10", "12:20", "18:10", "20:50", "10:20", "14:10", "16:00", "17:40"]   # 1o Short no trajeto da manha (pedido do Andre)
-# Distância mínima entre dois vídeos indo ao ar (quando os horários-alvo
-# já passaram e a execução está "correndo atrás").
-GAP_MIN = 25
-# "publishAt" precisa estar no futuro; menos que isso de folga, publica na hora.
-ANTECEDENCIA_MIN = 12
-
-# Pedido de like/inscrição: fixo e programático (não depende do LLM lembrar
-# de pedir isso no roteiro) - roda no fim de todo vídeo. render.py detecta
-# Segment.is_cta=True e anima o botão de like/inscrição nesse trecho.
-CTA_TEORIA = ("Comenta 1 ou 2 aqui embaixo e se inscreve: a teoria mais votada "
-              "vira video exclusivo no canal.")
-CTA_FRASES = [
-    "Curte o vídeo e se inscreve no canal pra não perder nenhuma notícia de GTA VI.",
-    "Se esse vídeo te ajudou, deixa o like e se inscreve aqui no canal.",
-    "Ativa o sininho e se inscreve no canal pra acompanhar tudo sobre GTA VI em primeira mão.",
-    "Deixa o like, comenta o que você achou e se inscreve pra ficar por dentro de GTA VI.",
-]
+    pass
 
 
-CTA_VAZAMENTO = ("Quer saber o que a Rockstar realmente confirmar? Se inscreve no canal: "
-                 "aqui rumor e rumor, e fato e fato.")
-
-
-def _cta_frase(item) -> str:
-    if item.item_id.startswith("teoria-"):
-        return CTA_TEORIA
-    if item.item_id.startswith("vazamento-"):
-        return CTA_VAZAMENTO
-    idx = sum(ord(c) for c in item.item_id) % len(CTA_FRASES)
-    return CTA_FRASES[idx]
-
-
-def _gerar_thumbnail_seguro(item) -> Path | None:
-    """Erro na thumbnail nunca derruba a publicação - pior caso o vídeo
-    sai sem thumbnail customizada."""
+def _ler(p, padrao):
     try:
-        thumb_path = config.ASSETS_DIR / "tmp" / f"{item.item_id}_thumb.jpg"
-        return gerar_thumbnail(item.titulo, thumb_path)
-    except Exception as exc:
-        print(f"[publish] aviso: falhou ao gerar thumbnail de {item.item_id}: {exc}")
-        return None
-
-
-def _set_thumbnail_seguro(video_id: str, thumb_path: Path) -> None:
-    """set_thumbnail dá 403 em canal sem telefone verificado - esperado,
-    nunca trava o resto."""
-    global _thumb_bloqueada
-    if _thumb_bloqueada:
-        return
-    try:
-        set_thumbnail(video_id, thumb_path)
-    except Exception as exc:
-        if "403" in str(exc) or "forbidden" in str(exc).lower():
-            _thumb_bloqueada = True   # nao gasta cota tentando de novo
-        print(f"[publish] aviso: falhou ao definir thumbnail de {video_id}: {exc}")
-
-
-def _description(item) -> str:
-    aviso = ("ATENCAO: este video fala de um RELATO/RUMOR NAO CONFIRMADO pela Rockstar Games. "
-             "Nada aqui e oficial.\n\n") if item.item_id.startswith("vazamento-") else ""
-    return (
-        f"{item.titulo}\n\n{aviso}"
-        f"Conteúdo baseado em material oficial da Rockstar Games/Take-Two "
-        f"Interactive sobre GTA VI. Lançamento: 19/11/2026.\n"
-        f"#GTA6 #GTAVI #RockstarGames"
-    )
-
-
-def _upload_com_retry(**kwargs) -> str:
-    """Sobe o video tentando de novo em erro passageiro (rede, 5xx do Google).
-    Cota esgotada levanta CotaEsgotada (sem insistir); outros erros sobem."""
-    ultimo = None
-    for tentativa in range(1, 5):
-        try:
-            return upload_video(**kwargs)
-        except Exception as exc:
-            msg = str(exc)
-            if "quotaExceeded" in msg or "uploadLimitExceeded" in msg or "dailyLimitExceeded" in msg:
-                raise CotaEsgotada(msg) from exc
-            if "invalid_grant" in msg or "RefreshError" in type(exc).__name__:
-                raise RuntimeError(
-                    "TOKEN DO YOUTUBE INVALIDO/EXPIRADO (invalid_grant): gere de novo o "
-                    "token.json e atualize o secret YOUTUBE_TOKEN_JSON.") from exc
-            status = getattr(getattr(exc, "resp", None), "status", None)
-            passageiro = status in (500, 502, 503, 504) or isinstance(
-                exc, (ConnectionError, TimeoutError, OSError)) or "timed out" in msg.lower()
-            ultimo = exc
-            if not passageiro or tentativa == 4:
-                break
-            espera = 20 * tentativa
-            print(f"[publish] upload falhou ({exc!r}) - tentativa {tentativa}/4, aguardando {espera}s")
-            time.sleep(espera)
-    raise ultimo
-
-
-def _alternar_narrador() -> None:
-    """Um video com narrador, o seguinte com narradora (pedido do Andre). So vozes com sotaque brasileiro."""
-    import json as _json
-    import tts as _tts
-    try:
-        n = len(_json.loads((config.BASE_DIR / "state" / "videos.json").read_text(encoding="utf-8")))
+        return json.loads(p.read_text(encoding="utf-8"))
     except Exception:
-        n = 0
-    fem = ["pt-BR-ThalitaMultilingualNeural", "pt-BR-FranciscaNeural"]
-    masc = ["pt-BR-MacerioMultilingualNeural", "pt-BR-AntonioNeural"]
-    _tts.VOICE_PREFERENCIAS[:] = (fem + masc) if n % 2 else (masc + fem)
-    print(f"[publish] narracao: {'feminina' if n % 2 else 'masculina'} ({_tts.VOICE_PREFERENCIAS[0]})", flush=True)
+        return padrao
 
 
-def _slot_do_item(batch, item, date_str: str) -> datetime:
-    if item.kind == "long":
-        hhmm = SLOT_LONGO
-    else:
-        shorts = [i.item_id for i in batch.items if i.kind == "short"]
-        idx = shorts.index(item.item_id) if item.item_id in shorts else 0
-        hhmm = SLOTS_SHORTS[min(idx, len(SLOTS_SHORTS) - 1)]
-    hora, minuto = (int(x) for x in hhmm.split(":"))
-    ano, mes, dia = (int(x) for x in date_str.split("-"))
-    return datetime(ano, mes, dia, hora, minuto, tzinfo=FUSO)
-
-
-def _decidir_horario(slot: datetime, ultimo: datetime | None) -> datetime | None:
-    """None = publica agora (público direto). datetime = sobe privado e o
-    YouTube publica sozinho nesse horário."""
-    agora = datetime.now(FUSO)
-    folga = timedelta(minutes=ANTECEDENCIA_MIN)
-    gap = timedelta(minutes=GAP_MIN)
-    alvo = slot if ultimo is None else max(slot, ultimo + gap)
-    if alvo > agora + folga:
-        return alvo
-    if ultimo is None or ultimo + gap <= agora:
-        return None
-    return max(ultimo + gap, agora + folga)
-
-
-def _git(*args: str) -> int:
-    return subprocess.run(["git", *args], check=False).returncode
-
-
-def _salvar_status_git(item_id: str) -> None:
-    """Empurra "Publicado: sim" pro repositório logo depois de cada item
-    (só dentro do GitHub Actions). O vídeo já está no YouTube nesse ponto;
-    perder essa marcação = risco de subir o mesmo vídeo de novo."""
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        return
-    try:
-        _git("config", "user.name", "gta6-pipeline-bot")
-        _git("config", "user.email", "actions@users.noreply.github.com")
-        _git("add", "review/")
-        for f in ("state/videos.json", "state/pesos.json"):
-            if Path(f).exists():
-                _git("add", "-f", f)
-        if _git("diff", "--cached", "--quiet") == 0:
-            return
-        _git("commit", "-m", f"chore: {item_id} publicado")
-        for tentativa in range(1, 6):
-            if _git("push") == 0:
-                print(f"[publish] status de {item_id} salvo no repositorio.")
-                return
-            print(f"[publish] push rejeitado (tentativa {tentativa}/5) - rebase e tenta de novo")
-            _git("pull", "--rebase", "--autostash", "origin", "main")
-            time.sleep(5)
-        print(f"[publish] AVISO: nao consegui salvar o status de {item_id} no repositorio.")
-    except Exception as exc:
-        print(f"[publish] AVISO: erro ao salvar status de {item_id} no git: {exc}")
-
-
-def _process_item(batch, item, date_str: str, review_path: Path, ultimo: datetime | None) -> datetime:
-    """Renderiza + sobe 1 item. Retorna o horário em que ele vai ao ar."""
-    print(f"[publish] processando {item.item_id} ({item.kind}): {item.titulo}", flush=True)
-
-    audio_dir = config.ASSETS_DIR / "tmp" / "audio" / item.item_id
-    _alternar_narrador()
-    segments = synthesize_sentences(item.roteiro, audio_dir)
-    cta_segments = synthesize_sentences(_cta_frase(item), audio_dir / "cta", cta=True)
-    segments = segments + cta_segments
-
-    video_path = config.ASSETS_DIR / "tmp" / f"{item.item_id}.mp4"
-    # Atualizacao 2.0: o ritmo de corte vem do estilo do item (rotativo). Lotes
-    # antigos, sem "Estilo:", ganham um estilo sorteado de forma estavel pelo id.
-    if not item.estilo:
+def pendentes() -> list:
+    feitos = {d["id"] for d in _ler(PUB, [])}
+    itens = []
+    for arq in sorted(config.CONTEUDO_DIR.glob("*.json")):
         try:
-            item.estilo = estilos.planejar_dia([(item.item_id, item.kind)], item.item_id)[0][0]
+            c = json.loads(arq.read_text(encoding="utf-8"))
         except Exception:
-            item.estilo = "neon"
-    print(f"[publish] estilo de edicao: {item.estilo} | pegada: {item.pegada or '-'}", flush=True)
-    render_video(item.kind, item.titulo, segments, video_path, item.estilo)
+            continue
+        if c.get("id") and c["id"] not in feitos and not c["id"].startswith("00-") and not c.get("desativado") and c.get("formato") != "longo":
+            itens.append(c)
+    itens.sort(key=lambda c: (c.get("ordem", 999), c["id"]))
+    return itens
 
-    thumb_path = _gerar_thumbnail_seguro(item)
 
-    quando = _decidir_horario(_slot_do_item(batch, item, date_str), ultimo)
-    kwargs = dict(
-        video_path=video_path,
-        title=item.titulo,
-        description=_description(item),
-        tags=["GTA VI", "GTA 6", "Rockstar Games"] + (["GTA 6 vazamento", "GTA 6 rumor"] if item.item_id.startswith("vazamento-") else []),
-        is_short=(item.kind == "short"),
-    )
-    video_id = None
-    if quando is not None:
-        iso = quando.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+def _motor(c: dict) -> str:
+    return "2d" if c.get("motor") == "2d" else "3d"
+
+
+def alternar(fila: list) -> list:
+    """Andre 27/11: 100% 3D. Continuacao pelo voto primeiro (mesmo se o episodio original era 2D), depois Shorts 3D.
+    Sem estoque 3D, segue a fila normal como ultimo recurso (melhor um 2D do que um dia vazio) e avisa no log."""
+    if not fila:
+        return fila
+    from zoneinfo import ZoneInfo
+    pub = _ler(PUB, [])
+    por_id = {}
+    for arq in config.CONTEUDO_DIR.glob("*.json"):
         try:
-            video_id = _upload_com_retry(publish_at_iso=iso, **kwargs)
-            print(f"[publish] {item.item_id} agendado pra {quando:%d/%m %H:%M} (Brasilia)")
-        except CotaEsgotada:
-            raise
+            d = json.loads(arq.read_text(encoding="utf-8"))
+            por_id[d.get("id")] = d
+        except Exception:
+            pass
+    tz = ZoneInfo("America/Sao_Paulo")
+    hoje = datetime.now(tz).date()
+    feitos_hoje = []
+    for d in pub:
+        c = por_id.get(d.get("id"))
+        try:
+            dia = datetime.fromisoformat(d["publicado_em"]).astimezone(tz).date()
+        except Exception:
+            continue
+        if c and c.get("formato") != "longo" and dia == hoje:
+            feitos_hoje.append(_motor(c))
+    n, tem2d = len(feitos_hoje), "2d" in feitos_hoje
+    quer = "3d"                                              # Andre 27/11: 100% 3D (2D so em continuacao de episodio 2D)
+    pref = [c for c in fila if c.get("continuacao_de")] + [c for c in fila if _motor(c) == quer and not c.get("continuacao_de")]
+    if not pref:
+        print(f"[publish] rodizio: hoje {n} Short(s) ({', '.join(feitos_hoje) or '-'}), queria {quer.upper()} mas nao ha estoque - seguindo a fila normal. CRIE MAIS Shorts {quer.upper()}.", flush=True)
+        return fila
+    print(f"[publish] rodizio 100% 3D: hoje {n} Short(s) ({', '.join(feitos_hoje) or '-'}) -> agora {quer.upper()} ({pref[0]['id']}).", flush=True)
+    return pref + [c for c in fila if c not in pref]
+
+
+def _descricao(c: dict) -> str:
+    import chamada_longo
+    fixo = c.get("comentario_fixado")
+    lg = chamada_longo.info(c)
+    topo = (f"▶ Vídeo completo sobre isso no canal: {lg['url']}\n\n" if lg else "")
+    if c.get("continuacao_de"):
+        try:
+            import votos
+            cred = votos.creditos(c["continuacao_de"])
+            topo += (cred + "\n\n") if cred else ""
+        except Exception:
+            pass
+    cred = ""
+    if c.get("_creditos_musica"):
+        cred = "\n\nMúsica:\n" + "\n".join(dict.fromkeys(c["_creditos_musica"]))
+    return (topo + (f"{fixo}\n\n" if fixo else "") + f"{c['descricao']}\n\n30 Dias Pra Mudar: o Zé tem 30 dias pra conquistar a Bia, e quem decide o que ele faz é VOCÊ.\n"
+            f"Comenta A ou B: a mais votada vira o próximo dia. Se inscreve pra não perder nenhum episódio!\n\n"
+            f"Série de ficção e humor.{cred}\n\n{HASHTAGS}")   # NFI:descricao
+
+
+def _enviar_youtube(video: Path, c: dict, publicar_em: str | None = None) -> str:
+    import upload
+    from googleapiclient.errors import HttpError
+    try:
+        tit = (c.get("titulo_youtube") or c["titulo"]).strip()
+        return upload.upload_video(video, tit[:92] + " #shorts" if len(tit) <= 92 else tit[:100],
+                                   _descricao(c), c.get("tags", []) + ["shorts"], publicar_em, True)
+    except HttpError as exc:
+        if "quota" in str(exc).lower() or "uploadLimitExceeded" in str(exc):
+            raise CotaEsgotada(str(exc)[:200]) from exc
+        raise
+
+
+def registrar(c: dict, video_id: str, estilo: str, agora_iso: str, ig_id=None, agendado: bool = False):
+    pubs = [d for d in _ler(PUB, []) if d["id"] != c["id"]]
+    item = {"id": c["id"], "video_id": video_id, "publicado_em": agora_iso, "instagram": ig_id}
+    if agendado:
+        item["agendado"] = True
+    pubs.append(item)
+    PUB.write_text(json.dumps(pubs, ensure_ascii=False, indent=1), encoding="utf-8")
+    vids = [d for d in _ler(VIDEOS, []) if d.get("video_id") != video_id]
+    vids.append({"video_id": video_id, "item_id": c["id"], "titulo": c["titulo"], "estilo": estilo,
+                 "formato": c.get("formato", ""), "publicado_em": agora_iso})
+    VIDEOS.write_text(json.dumps(vids, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _legenda_ig(c: dict) -> str:
+    return (f"{c['titulo']}\n\nSegue a serie 30 Dias Pra Mudar: voce decide o proximo dia!\n\n#serie #humor #romance")   # NFI:ig
+
+
+def _so_instagram(fila: list, a) -> int:
+    """Re-renderiza o video (o mesmo estilo do YouTube) e posta apenas no Instagram."""
+    import instagram
+    pubs = _ler(PUB, [])
+    vids = {d["item_id"]: d for d in _ler(VIDEOS, [])}
+    erros = 0
+    for c in fila[: a.max]:
+        ja = next((d for d in pubs if d["id"] == c["id"]), None)
+        if not ja:
+            print(f"[publish] {c['id']} ainda nao esta no YouTube - use o fluxo normal.")
+            erros += 1
+            continue
+        if ja.get("instagram"):
+            print(f"[publish] {c['id']} ja esta no Instagram ({ja['instagram']}) - nada a fazer.")
+            continue
+        estilo = c.get("estilo") or (vids.get(c["id"]) or {}).get("estilo") or estilos.sortear(c["id"], evitar=None)
+        saida = config.OUT_DIR / f"{c['id']}.mp4"
+        print(f"[publish] (so IG) {c['id']} | estilo={estilo}", flush=True)
+        try:
+            _renderizar(c, saida, estilo)
         except Exception as exc:
-            print(f"[publish] aviso: upload agendado falhou ({exc}) - tentando publicar direto.")
-            quando = None
-    if video_id is None:
-        video_id = _upload_com_retry(**kwargs)
-        quando = datetime.now(FUSO)
-        print(f"[publish] {item.item_id} publicado direto (publico agora).")
-
-    if thumb_path is not None:
-        _set_thumbnail_seguro(video_id, thumb_path)
-
-    mark_item_published(review_path, date_str, item.item_id)
-    estilos.registrar_video(item, video_id, (quando or datetime.now(FUSO)).isoformat())
-    _salvar_status_git(item.item_id)
-    print(f"[publish] {item.item_id} -> https://youtu.be/{video_id}", flush=True)
-    return quando
+            print(f"[publish] render falhou: {exc!r}")
+            erros += 1
+            continue
+        ig = instagram.postar(saida, _legenda_ig(c))
+        if not ig:
+            erros += 1
+            continue
+        ja["instagram"] = ig
+        PUB.write_text(json.dumps(pubs, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[publish] Instagram OK: {ig}", flush=True)
+    return 1 if erros else 0
 
 
 def main() -> int:
-    date_str = datetime.now(FUSO).date().isoformat()
-    review_path = config.REVIEW_DIR / f"{date_str}.md"
-
-    if not review_path.exists():
-        print(f"[publish] {review_path} não existe — rode generate.py hoje.")
-        return 0
-
-    batch = load_batch(review_path, date_str)
-    if batch.status != "APROVADO":
-        print(f"[publish] lote de {date_str} não está aprovado (trava de qualidade) - nada a publicar.")
-        return 0
-
-    try:
-        _lim = int((config.BASE_DIR / "limite_uploads.txt").read_text().strip())
-    except Exception:
-        _lim = 2
-    pendentes = [i for i in batch.items[:_lim] if not i.publicado]   # Atualizacao 3.0: teto diario
-    if not pendentes:
-        print(f"[publish] nada pendente em {date_str} — todo o lote já foi publicado.")
-        return 0
-    if "--all" not in sys.argv:
-        pendentes = pendentes[:1]
-
-    ultimo = None
-    falhas = []
-    for n, item in enumerate(pendentes):
-        if n > 0:
-            time.sleep(random.randint(5, 15))
-        # Ultima trava anti-repeticao: nunca sobe tema igual a algo ja publicado
-        # (de hoje ou de qualquer dia anterior).
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--id")
+    ap.add_argument("--max", type=int, default=1)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--se-nao-publicou-ha", type=float, default=0, help="pula se algo foi publicado nas ultimas N horas (reforco de agendamento)")
+    ap.add_argument("--so-instagram", action="store_true", help="posta so no Instagram um video ja publicado no YouTube")
+    ap.add_argument("--publicar-em", default="", help="ISO UTC: sobe AGENDADO no YouTube (privado + publishAt); Instagram fica pro ig_agendado")
+    a = ap.parse_args()
+    if a.se_nao_publicou_ha and not a.id:
         try:
-            repetido = unicidade.achar_repeticao(
-                item.titulo, item.roteiro,
-                unicidade.carregar_historico(so_publicados=True), ignorar_id=item.item_id)
+            ult = max(datetime.fromisoformat(d["publicado_em"]) for d in _ler(PUB, []) if d.get("publicado_em"))
+            if (datetime.now(timezone.utc) - ult).total_seconds() < a.se_nao_publicou_ha * 3600:
+                print(f"[publish] ja publicou ha menos de {a.se_nao_publicou_ha}h ({ult.isoformat()}) - pulando este horario.")
+                return 0
+        except ValueError:
+            pass
+
+    fila = pendentes()
+    if not a.id:
+        import coerencia
+        validos = []
+        for c in fila:
+            r = coerencia.validar(c)
+            if r["erros"]:
+                print(f"[publish] {c['id']} BLOQUEADO pela checagem de coerencia (fica na fila, nao e removido): {r['erros'][0]}"
+                      f"{' (+' + str(len(r['erros']) - 1) + ')' if len(r['erros']) > 1 else ''}", flush=True)
+                continue
+            validos.append(c)
+        fila = alternar(validos)
+        try:
+            import diversidade
+            fila = diversidade.diversificar(fila)
         except Exception as exc:
-            repetido = None
-            print(f"[publish] aviso: checagem de repeticao falhou ({exc!r}) - seguindo.")
-        if repetido:
-            print(f"[publish] PULADO {item.item_id}: tema repetido - {repetido}", flush=True)
-            mark_item_published(review_path, date_str, item.item_id)
-            _salvar_status_git(item.item_id)
+            print(f"[publish] trava de variedade falhou ({str(exc)[:80]}): fila normal", flush=True)
+    if a.id:
+        todos = {json.loads(p.read_text(encoding="utf-8"))["id"]: json.loads(p.read_text(encoding="utf-8"))
+                 for p in config.CONTEUDO_DIR.glob("*.json")}
+        fila = [todos[a.id]] if a.id in todos else []
+    if not fila:
+        print("[publish] nada pendente - gere mais roteiros (roteirista.py).")
+        return 0
+
+    if a.so_instagram:
+        return _so_instagram(fila, a)
+
+    vids = _ler(VIDEOS, [])
+    ultimo_estilo = vids[-1]["estilo"] if vids else None
+    erros = 0
+    for c in fila[: a.max]:
+        estilo = c.get("estilo") or estilos.sortear(c["id"], evitar=ultimo_estilo)
+        saida = config.OUT_DIR / f"{c['id']}.mp4"
+        import coerencia
+        coerencia.exigir(c)          # mesmo com --id: nunca renderiza roteiro incoerente
+        if a.publicar_em:
+            c["_publicar_em"] = a.publicar_em
+        print(f"[publish] {c['id']} | estilo={estilo}", flush=True)
+        try:
+            r = _renderizar(c, saida, estilo)
+        except Exception as exc:
+            print(f"[publish] render falhou: {exc!r}")
+            erros += 1
             continue
         try:
-            ultimo = _process_item(batch, item, date_str, review_path, ultimo)
-        except CotaEsgotada as exc:
-            print(f"[publish] COTA DIARIA DO YOUTUBE ESGOTADA - paro por hoje ({exc}).")
-            return 2
+            c["_creditos_musica"] = [f[2] for f in (r or {}).get("faixas") or [] if isinstance(f, tuple) and len(f) > 2 and f[2]]
         except Exception:
-            print(f"[publish] ERRO em {item.item_id} - pulando pro próximo item:")
-            traceback.print_exc()
-            falhas.append(item.item_id)
-
-    if falhas:
-        print(f"[publish] terminou com falha em: {', '.join(falhas)} (a próxima execução tenta de novo).")
-        return 1
-    print(f"[publish] {len(pendentes)} item(ns) processado(s) sem erro.")
-    return 0
+            pass
+        ultimo_estilo = estilo
+        if a.dry_run:
+            print(f"[publish] dry-run: {saida}")
+            continue
+        try:
+            vid = _enviar_youtube(saida, c, a.publicar_em or None)
+        except CotaEsgotada as exc:
+            print(f"[publish] cota diaria do YouTube esgotada: {exc}")
+            return 2
+        except Exception as exc:
+            print(f"[publish] upload falhou: {exc!r}")
+            erros += 1
+            continue
+        print(f"[publish] YouTube OK: https://youtube.com/shorts/{vid}" + (f" (agendado para {a.publicar_em})" if a.publicar_em else ""), flush=True)
+        try:
+            import thumb
+            import upload as _up
+            th = thumb.gerar(c, estilo, config.OUT_DIR / f"{c['id']}_thumb.jpg", video=saida)  # fundo = quadro do proprio video
+            _up.set_thumbnail(vid, th)
+            print("[publish] thumbnail customizada enviada", flush=True)
+        except Exception as exc:
+            print(f"[publish] thumbnail pulada: {str(exc)[:160]}", flush=True)
+        if a.publicar_em:          # agendado: o Instagram posta na hora marcada (ig_agendado.py)
+            registrar(c, vid, estilo, a.publicar_em, None, agendado=True)
+            continue
+        import instagram
+        ig = instagram.postar(saida, _legenda_ig(c))
+        registrar(c, vid, estilo, datetime.now(timezone.utc).isoformat(timespec="seconds"), ig)
+    return 1 if erros and not a.dry_run and erros == len(fila[: a.max]) else 0
 
 
 if __name__ == "__main__":
