@@ -1,22 +1,13 @@
 {
  "temporada": 1,
- "titulo": "O Zé tem 30 dias pra conquistar a Bia",
+ "titulo": "O Zé tem 30 dias pra descobrir quem é B.",
+ "formato": "2d",
  "dia": 1,
- "atributos": {
-  "chance": 5,
-  "forma": 10,
-  "moral": 35,
-  "grana": 340
- },
+ "atributos": {"chance": 5, "forma": 10, "moral": 35, "grana": 40},
+ "bia": {"misterio": 1.0, "revela": [], "sabemos": ["mora no prédio do Zé", "assina B.", "vai estar de vermelho"]},
+ "visual": {"ze": {"barriga": 1.0}},
  "historico": [
-  {
-   "dia": 1,
-   "id": "01-dia-01-a-aposta",
-   "opcoes": {
-    "A": "academia",
-    "B": "chamar a Bia pra sair"
-   },
-   "escolha": null
-  }
- ]
+  {"dia": 1, "id": "01-dia-01-numero-desconhecido", "opcoes": {"A": "ir na praça às 7h", "B": "perguntar quem ela é antes de ir"}, "escolha": null}
+ ],
+ "antigo_3d": "01-dia-01-a-aposta (desativado, nunca publicado)"
 }
