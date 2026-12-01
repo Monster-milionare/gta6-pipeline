@@ -80,6 +80,11 @@ troca("publish.py", "Se inscreva no Mata Adentro: as lendas do Brasil, e quem de
 troca("publish.py", "Segue @mataadentrobr pra mais lendas do Brasil! Comenta A ou B.\\n\\n#folclore #lendasbrasileiras #curupira #saci #brasil",
       f"Segue {HANDLE} e decide o próximo dia! Comenta A ou B.\\n\\n#30diaspramudar #serie #vocedecide #romance #humor", "SERIE2D:ig", obrigatorio=False)
 
+# o token do canal (gerar_token.py do Andre) so tem o escopo youtube.upload: carregar com os escopos DO PROPRIO token
+# (pedir upload+readonly no refresh dava invalid_scope e barrava o upload)
+troca("upload.py", "creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)",
+      "creds = Credentials.from_authorized_user_file(str(token_path))   # SERIE2D:escopos do token", "SERIE2D:escopos do token")
+
 # ---------------------------------------------------------------- vozes fixas (serie = as mesmas vozes todo dia)
 troca("vozes.py", '''             "ribeirinha", "iara", "matinta", "moca"}''', '''             "ribeirinha", "iara", "matinta", "moca", "bia", "cida", "vizinha", "amiga"}   # SERIE2D:fem''', "SERIE2D:fem")
 troca("vozes.py", '''        if papel not in self.por_papel:

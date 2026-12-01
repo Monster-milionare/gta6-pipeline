@@ -27,7 +27,7 @@ def _get_credentials() -> Credentials:
     token_path = Path(config.YOUTUBE_TOKEN_FILE)
     creds = None
     if token_path.exists():
-        creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
+        creds = Credentials.from_authorized_user_file(str(token_path))   # SERIE2D:escopos do token
 
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
