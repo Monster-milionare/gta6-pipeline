@@ -1,0 +1,13 @@
+{
+ "atualizado": "01/12/2026 15:34 UTC",
+ "tema_peso": {},
+ "formato_peso": {},
+ "alertas": [
+  "ESTOQUE baixo de Shorts 2D liberados: 0 (meta >= 3).",
+  "ESTOQUE total de roteiros liberados: 0 (meta >= 8)."
+ ],
+ "tarefas": [
+  "Escrever mais Shorts 2D (temas novos, cenarios novos).",
+  "Escrever mais roteiros (temas novos, cenarios novos) ate ter pelo menos 8 liberados."
+ ]
+}
