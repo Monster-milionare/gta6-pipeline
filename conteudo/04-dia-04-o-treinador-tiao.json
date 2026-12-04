@@ -1,0 +1,208 @@
+{
+ "id": "04-dia-04-o-treinador-tiao",
+ "ordem": 4,
+ "formato": "serie",
+ "motor": "2d",
+ "estilo": "aquarela",
+ "tema": "30 dias pra mudar",
+ "episodio": "DIA 4 DE 30",
+ "titulo": "Dia 4: o Tião virou treinador e a B. contou um segredo",
+ "titulo_youtube": "DIA 4/30: o Zé contratou o pior treinador do mundo e a garota misteriosa contou um segredo. A ou B",
+ "titulo_curto": "DIA 4: O TREINADOR",
+ "thumb_texto": "O SEGREDO DELA",
+ "descricao": "Dia 4 de 30. Ninguém votou de novo, então o Zé chamou o único treinador que conhecia: o Tião. E à noite a B. contou o segredo. Você decide o dia 5.",
+ "comentario_fixado": "A: o Zé conta pra B. que tá treinando por causa dela. B: o Zé finge que sempre foi atleta. Comenta A ou B: a mais votada vira o Dia 5!",
+ "tags": [
+  "30 dias pra mudar",
+  "serie",
+  "voce decide",
+  "romance",
+  "humor",
+  "animacao",
+  "dia 4"
+ ],
+ "votacao": {
+  "A": {
+   "rotulo": "A: contar a verdade",
+   "palavras": [
+    "a",
+    "verdade",
+    "contar",
+    "conta"
+   ]
+  },
+  "B": {
+   "rotulo": "B: fingir que é atleta",
+   "palavras": [
+    "b",
+    "fingir",
+    "finge",
+    "atleta"
+   ]
+  }
+ },
+ "serie": {
+  "dia": 4,
+  "antes": {
+   "chance": 24,
+   "forma": 17,
+   "moral": 44,
+   "grana": 34
+  },
+  "depois": {
+   "chance": 29,
+   "forma": 21,
+   "moral": 52,
+   "grana": 31
+  }
+ },
+ "elenco": {
+  "prot": "ze",
+  "f": [
+   "tiao"
+  ],
+  "amb": {
+   "praca": [
+    "tiao",
+    "sorveteiro"
+   ],
+   "academia": [
+    "tiao",
+    "rafa"
+   ],
+   "quarto": [
+    "tiao"
+   ]
+  },
+  "visual": {
+   "bia": {
+    "misterio": 0.9,
+    "revela": [
+     "olhos"
+    ]
+   },
+   "ze": {
+    "barriga": 0.97
+   }
+  }
+ },
+ "celular": [
+  {
+   "quando": 0.15,
+   "de": "B.",
+   "msgs": [
+    "bom dia, atleta kkk",
+    "hoje à noite eu conto o segredo"
+   ],
+   "passo": 0.9,
+   "fica": 1.2
+  },
+  {
+   "quando": "fim",
+   "de": "B.",
+   "msgs": [
+    "meu segredo: eu também tô contando 30 dias",
+    "mas não vou dizer do quê 🤫"
+   ],
+   "passo": 1.3,
+   "fica": 2.4
+  }
+ ],
+ "cenas": [
+  {
+   "amb": "praca",
+   "hora": "manha",
+   "emocao": "engracado",
+   "cams": [
+    "eu-frente",
+    "f0",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ninguém votou de novo. Então o Zé fez a pior escolha possível: chamou o Tião."
+    },
+    {
+     "quem": "f0",
+     "texto": "Treinador formado pela internet, Zé. Regra um: não olha pro sorvete."
+    },
+    {
+     "quem": "prot",
+     "texto": "Já olhei."
+    }
+   ],
+   "fala": "Ninguém votou de novo. Então o Zé fez a pior escolha possível: chamou o Tião. Treinador formado pela internet, Zé. Regra um: não olha pro sorvete. Já olhei."
+  },
+  {
+   "amb": "praca",
+   "hora": "manha",
+   "emocao": "engracado",
+   "cams": [
+    "f1",
+    "eu-frente",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O treino era correr da fonte até o sorveteiro e voltar sem comprar nada."
+    },
+    {
+     "quem": "f1",
+     "texto": "Hoje tem de coco, Zé!"
+    },
+    {
+     "quem": "prot",
+     "texto": "Não me tenta, homem!"
+    }
+   ],
+   "fala": "O treino era correr da fonte até o sorveteiro e voltar sem comprar nada. Hoje tem de coco, Zé! Não me tenta, homem!"
+  },
+  {
+   "amb": "academia",
+   "hora": "tarde",
+   "emocao": "surpreso",
+   "cams": [
+    "ampla",
+    "f1",
+    "f0"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "De tarde, o Tião levou o Zé na academia. E travou na porta."
+    },
+    {
+     "quem": "f1",
+     "texto": "Primeira vez aqui, campeão?"
+    },
+    {
+     "quem": "f0",
+     "texto": "Zé... eu também nunca entrei numa academia."
+    },
+    {
+     "quem": "prot",
+     "texto": "Então entra comigo. Medo dividido pesa menos."
+    }
+   ],
+   "fala": "De tarde, o Tião levou o Zé na academia. E travou na porta. Primeira vez aqui, campeão? Zé... eu também nunca entrei numa academia. Então entra comigo. Medo dividido pesa menos."
+  },
+  {
+   "amb": "quarto",
+   "hora": "noite",
+   "emocao": "misterioso",
+   "cams": [
+    "eu-frente",
+    "eu-lado"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "À noite, o segredo da B. chegou. A: o Zé conta que tá treinando por causa dela. B: ele finge que sempre foi atleta. Comenta A ou B."
+    }
+   ],
+   "fala": "À noite, o segredo da B. chegou. A: o Zé conta que tá treinando por causa dela. B: ele finge que sempre foi atleta. Comenta A ou B."
+  }
+ ]
+}
