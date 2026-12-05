@@ -1,0 +1,221 @@
+{
+ "id": "05-dia-05-o-botijao-do-atleta",
+ "ordem": 5,
+ "formato": "serie",
+ "motor": "2d",
+ "estilo": "aquarela",
+ "tema": "30 dias pra mudar",
+ "episodio": "DIA 5 DE 30",
+ "titulo": "Dia 5: o Zé mentiu que é atleta e o prédio cobrou a prova",
+ "titulo_youtube": "DIA 5/30: o Zé mentiu que é atleta e o prédio inteiro cobrou a prova. A ou B",
+ "titulo_curto": "DIA 5: O BOTIJÃO",
+ "thumb_texto": "ATLETA??",
+ "descricao": "Dia 5 de 30. Sem voto, o Zé decidiu sozinho e mentiu que é atleta. Em uma hora o prédio inteiro sabia. Você decide o dia 6.",
+ "comentario_fixado": "A: o Zé confessa a mentira antes de domingo. B: o Zé treina escondido de madrugada. Comenta A ou B: a mais votada vira o Dia 6!",
+ "tags": [
+  "30 dias pra mudar",
+  "serie",
+  "voce decide",
+  "romance",
+  "humor",
+  "animacao",
+  "dia 5"
+ ],
+ "votacao": {
+  "A": {
+   "rotulo": "A: confessar a mentira",
+   "palavras": [
+    "a",
+    "confessa",
+    "confessar",
+    "verdade"
+   ]
+  },
+  "B": {
+   "rotulo": "B: treinar escondido",
+   "palavras": [
+    "b",
+    "treina",
+    "treinar",
+    "escondido",
+    "madrugada"
+   ]
+  }
+ },
+ "serie": {
+  "dia": 5,
+  "antes": {
+   "chance": 29,
+   "forma": 21,
+   "moral": 52,
+   "grana": 31
+  },
+  "depois": {
+   "chance": 34,
+   "forma": 27,
+   "moral": 49,
+   "grana": 33
+  }
+ },
+ "elenco": {
+  "prot": "ze",
+  "f": [
+   "cida"
+  ],
+  "amb": {
+   "quarto": [
+    "tiao"
+   ],
+   "predio": [
+    "cida",
+    "porteiro"
+   ]
+  },
+  "visual": {
+   "bia": {
+    "misterio": 0.88,
+    "revela": [
+     "olhos"
+    ]
+   },
+   "ze": {
+    "barriga": 0.96
+   }
+  }
+ },
+ "celular": [
+  {
+   "quando": 0.15,
+   "de": "B.",
+   "msgs": [
+    "peraí, vc é atleta DESDE PEQUENO??",
+    "agora eu quero ver kkk"
+   ],
+   "passo": 0.9,
+   "fica": 1.2
+  },
+  {
+   "quando": "fim",
+   "de": "B.",
+   "msgs": [
+    "inscrevi a gente na corrida do bairro",
+    "domingo. não me deixa ganhar fácil, tá? 🏃‍♀️"
+   ],
+   "passo": 1.3,
+   "fica": 2.4
+  }
+ ],
+ "cenas": [
+  {
+   "amb": "quarto",
+   "hora": "manha",
+   "emocao": "engracado",
+   "cams": [
+    "eu-frente",
+    "f0",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Sem voto, o Zé decidiu sozinho. E mentiu: sou atleta desde pequeno."
+    },
+    {
+     "quem": "f0",
+     "texto": "Atleta? Você cansa jogando videogame."
+    },
+    {
+     "quem": "prot",
+     "texto": "Fica quieto, ela acreditou."
+    }
+   ],
+   "fala": "Sem voto, o Zé decidiu sozinho. E mentiu: sou atleta desde pequeno. Atleta? Você cansa jogando videogame. Fica quieto, ela acreditou."
+  },
+  {
+   "amb": "predio",
+   "hora": "dia",
+   "emocao": "engracado",
+   "cams": [
+    "ampla",
+    "f0",
+    "eu-frente"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O porteiro ouviu. Em uma hora, o prédio inteiro sabia."
+    },
+    {
+     "quem": "f0",
+     "texto": "Um atleta! Que bênção. O elevador quebrou e o meu botijão tá aqui embaixo."
+    },
+    {
+     "quem": "prot",
+     "texto": "Botijão? É o meu aquecimento."
+    }
+   ],
+   "fala": "O porteiro ouviu. Em uma hora, o prédio inteiro sabia. Um atleta! Que bênção. O elevador quebrou e o meu botijão tá aqui embaixo. Botijão? É o meu aquecimento."
+  },
+  {
+   "amb": "predio",
+   "hora": "dia",
+   "emocao": "surpreso",
+   "cams": [
+    "f1",
+    "eu-lado",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "No segundo andar, o Zé já via a própria infância."
+    },
+    {
+     "quem": "f1",
+     "texto": "Cadê o fôlego, campeão?"
+    },
+    {
+     "quem": "prot",
+     "texto": "Ficou no térreo. Mas eu não largo."
+    }
+   ],
+   "fala": "No segundo andar, o Zé já via a própria infância. Cadê o fôlego, campeão? Ficou no térreo. Mas eu não largo."
+  },
+  {
+   "amb": "predio",
+   "hora": "tarde",
+   "emocao": "misterioso",
+   "cams": [
+    "f0",
+    "eu-frente"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "E não largou. Quatro andares, reclamando em todos."
+    },
+    {
+     "quem": "f0",
+     "texto": "Uma moça de cabelo cacheado viu tudo. Disse que você é teimoso, e que gostou."
+    }
+   ],
+   "fala": "E não largou. Quatro andares, reclamando em todos. Uma moça de cabelo cacheado viu tudo. Disse que você é teimoso, e que gostou."
+  },
+  {
+   "amb": "quarto",
+   "hora": "noite",
+   "emocao": "misterioso",
+   "cams": [
+    "eu-frente",
+    "eu-lado"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Domingo tem corrida. A: o Zé confessa a mentira. B: ele treina escondido de madrugada. Comenta A ou B."
+    }
+   ],
+   "fala": "Domingo tem corrida. A: o Zé confessa a mentira. B: ele treina escondido de madrugada. Comenta A ou B."
+  }
+ ]
+}
