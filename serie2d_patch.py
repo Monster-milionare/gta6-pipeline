@@ -61,6 +61,9 @@ LONGOS_PAUSADOS = True
 DURACAO_MAX_SHORT = 58.0''', "SERIE2D: canal")
 troca("meta_dia.py", 'META = int(os.environ.get("META_SHORTS", "4"))', 'META = int(os.environ.get("META_SHORTS", "1"))   # SERIE2D:meta', "SERIE2D:meta")
 troca("programador.py", "    horas = horas_do_dia(d)\n", "    horas = horas_do_dia(d, qtd=1)   # SERIE2D:1-por-dia\n", "SERIE2D:1-por-dia")
+troca("programador.py", '    horas = horas_do_dia(d, qtd=1)   # SERIE2D:1-por-dia\n',
+      '    horas = horas_do_dia(d, qtd=1)   # SERIE2D:1-por-dia\n    # SERIE2D:horario-reserva - o cron do GitHub atrasa: se as 07h ja passaram e nada saiu hoje, agenda mais tarde\n    if any(datetime.fromisoformat(x["publicado_em"]).astimezone(BRT).date() == d for x in pubs.values() if x.get("publicado_em")):\n        horas = []\n    else:\n        horas = [(h, m) for h, m in horas + [(12, 0), (18, 0), (20, 0)]\n                 if datetime(d.year, d.month, d.day, h, m, tzinfo=BRT).astimezone(timezone.utc) >= agora + MIN_ANTECEDENCIA][:1]\n',
+      "SERIE2D:horario-reserva")
 troca("longo_diario.py", "def escolher():\n", "def escolher():\n    return \"\"   # SERIE2D:sem-longos\n", "SERIE2D:sem-longos")
 troca("diversidade.py", '''    cont = [c for c in fila if c.get("continuacao_de")]      # parte 2 pedida nos comentarios: sempre primeiro''',
       '''    if any(c.get("formato") == "serie" for c in fila):        # SERIE2D:ordem - a serie sai em ordem de dia, sempre

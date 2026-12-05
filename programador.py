@@ -89,6 +89,12 @@ def planejar(d: date, gravar: bool = True) -> dict:
         ag = {"data": d.isoformat(), "shorts": [], "longo": None}
     pubs = {x["id"]: x for x in _ler(PUB, [])}
     horas = horas_do_dia(d, qtd=1)   # SERIE2D:1-por-dia
+    # SERIE2D:horario-reserva - o cron do GitHub atrasa: se as 07h ja passaram e nada saiu hoje, agenda mais tarde
+    if any(datetime.fromisoformat(x["publicado_em"]).astimezone(BRT).date() == d for x in pubs.values() if x.get("publicado_em")):
+        horas = []
+    else:
+        horas = [(h, m) for h, m in horas + [(12, 0), (18, 0), (20, 0)]
+                 if datetime(d.year, d.month, d.day, h, m, tzinfo=BRT).astimezone(timezone.utc) >= agora + MIN_ANTECEDENCIA][:1]
     fila = _fila_valida()
     usados = {s["id"] for s in ag["shorts"]}
     novos = []
