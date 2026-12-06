@@ -1,0 +1,220 @@
+{
+  "id": "06-dia-06-treino-as-cinco-da-manha",
+  "ordem": 6,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 6 DE 30",
+  "titulo": "Dia 6: o Zé treinou escondido às 5 da manhã e a B. viu tudo",
+  "titulo_youtube": "DIA 6/30: o Zé foi treinar escondido às 5 da manhã e a B. viu tudo. A ou B",
+  "titulo_curto": "DIA 6: 5 DA MANHÃ",
+  "thumb_texto": "ESCONDIDO",
+  "descricao": "Dia 6 de 30. Sem voto, o Zé decidiu sozinho: treinar escondido, de madrugada. Só que a B. também estava acordada. Você decide o dia 7.",
+  "comentario_fixado": "A: o Zé chama a B. pra treinar junto. B: o Zé pede um plano de treino de verdade ao Tião. Comenta A ou B: a mais votada vira o Dia 7!",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 6"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: chamar a B. pra treinar",
+      "palavras": [
+        "a",
+        "chama",
+        "chamar",
+        "junto",
+        "bia"
+      ]
+    },
+    "B": {
+      "rotulo": "B: plano do Tião",
+      "palavras": [
+        "b",
+        "tiao",
+        "tião",
+        "plano",
+        "treino"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 6,
+    "antes": {
+      "chance": 34,
+      "forma": 27,
+      "moral": 49,
+      "grana": 33
+    },
+    "depois": {
+      "chance": 39,
+      "forma": 33,
+      "moral": 53,
+      "grana": 31
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "rua": [
+        "vizinha"
+      ],
+      "praca": [
+        "sorveteiro"
+      ],
+      "quarto": [
+        "tiao"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.82,
+        "revela": [
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.94
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "vi um vulto correndo na rua às 5h",
+        "era vc?? 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "domingo que vem tem corrida de verdade",
+        "se vc chegar, eu sorrio. prometo 🙂"
+      ],
+      "passo": 1.3,
+      "fica": 2.4
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "rua",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "eu-frente",
+        "f0",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Sem voto, o Zé decidiu sozinho: treinar escondido, às cinco da manhã."
+        },
+        {
+          "quem": "prot",
+          "texto": "Ninguém me vê, ninguém me julga."
+        },
+        {
+          "quem": "f0",
+          "texto": "Bom dia, atleta! O botijão ainda tá te esperando."
+        }
+      ],
+      "fala": "Sem voto, o Zé decidiu sozinho: treinar escondido, às cinco da manhã. Ninguém me vê, ninguém me julga. Bom dia, atleta! O botijão ainda tá te esperando."
+    },
+    {
+      "amb": "praca",
+      "hora": "manha",
+      "emocao": "surpreso",
+      "cams": [
+        "ampla",
+        "f0",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na praça, o fôlego acabou na primeira volta."
+        },
+        {
+          "quem": "f0",
+          "texto": "Sorvete? Moço, eu nem abri. Tô só varrendo."
+        },
+        {
+          "quem": "prot",
+          "texto": "Eu vim só alongar."
+        }
+      ],
+      "fala": "Na praça, o fôlego acabou na primeira volta. Sorvete? Moço, eu nem abri. Tô só varrendo. Eu vim só alongar."
+    },
+    {
+      "amb": "rua",
+      "hora": "manha",
+      "emocao": "misterioso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na volta, uma silhueta na janela de cima. Ela sorriu de canto, e o sorriso chegou antes do resto do rosto."
+        },
+        {
+          "quem": "prot",
+          "texto": "Ela me viu suado. Pior: ela tá rindo."
+        }
+      ],
+      "fala": "Na volta, uma silhueta na janela de cima. Ela sorriu de canto, e o sorriso chegou antes do resto do rosto. Ela me viu suado. Pior: ela tá rindo."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "engracado",
+      "cams": [
+        "eu-frente",
+        "f0"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "À noite, o Zé caiu na cama de tênis."
+        },
+        {
+          "quem": "f0",
+          "texto": "Cara, você dormiu com o tênis. E tá sorrindo."
+        }
+      ],
+      "fala": "À noite, o Zé caiu na cama de tênis. Cara, você dormiu com o tênis. E tá sorrindo."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "misterioso",
+      "cams": [
+        "eu-frente",
+        "eu-lado"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Domingo tem corrida. A: o Zé chama a B. pra treinar junto. B: ele pede ao Tião um plano de verdade. Comenta A ou B."
+        }
+      ],
+      "fala": "Domingo tem corrida. A: o Zé chama a B. pra treinar junto. B: ele pede ao Tião um plano de verdade. Comenta A ou B."
+    }
+  ]
+}
