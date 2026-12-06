@@ -59,6 +59,8 @@ CANAL_NOME = "{NOME}"
 SHORTS_POR_DIA = 1
 LONGOS_PAUSADOS = True
 DURACAO_MAX_SHORT = 58.0''', "SERIE2D: canal")
+troca("meta_dia.py", 'META = int(os.environ.get("META_SHORTS", "6"))   # 06/12: 6 por dia (pedido do Andre)',
+      'META = int(os.environ.get("META_SHORTS", "1"))   # SERIE2D:meta', "SERIE2D:meta", obrigatorio=False)   # o Mata Adentro passou a 6/dia em 06/12
 troca("meta_dia.py", 'META = int(os.environ.get("META_SHORTS", "4"))', 'META = int(os.environ.get("META_SHORTS", "1"))   # SERIE2D:meta', "SERIE2D:meta")
 troca("programador.py", "    horas = horas_do_dia(d)\n", "    horas = horas_do_dia(d, qtd=1)   # SERIE2D:1-por-dia\n", "SERIE2D:1-por-dia")
 troca("programador.py", '    horas = horas_do_dia(d, qtd=1)   # SERIE2D:1-por-dia\n',
