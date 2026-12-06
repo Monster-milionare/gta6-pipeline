@@ -1,10 +1,12 @@
 {
- "atualizado": "05/12/2026 08:58 UTC",
+ "atualizado": "06/12/2026 08:49 UTC",
  "tema_peso": {},
  "formato_peso": {},
  "alertas": [
-  "REPETICAO de tema: '30 dias pra mudar' em 3 dos ultimos 3 Shorts.",
-  "2 pares de Shorts seguidos com o mesmo tema.",
+  "REPETICAO de tema: '30 dias pra mudar' em 4 dos ultimos 4 Shorts.",
+  "3 pares de Shorts seguidos com o mesmo tema.",
+  "CENARIO repetido: 'quarto' aparece em 4 dos ultimos 4 Shorts.",
+  "MODELO repetido: 'ze' aparece em 4 dos ultimos 4 Shorts.",
   "ESTOQUE baixo de Shorts 2D liberados: 1 (meta >= 3).",
   "ESTOQUE total de roteiros liberados: 1 (meta >= 8)."
  ],
