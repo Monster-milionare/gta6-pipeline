@@ -1,8 +1,12 @@
 {
- "estilos": {},
- "formatos": {},
- "amostra": 4,
- "media_views_dia": 208.5,
- "atualizado": "2026-12-07T09:45+00:00",
+ "estilos": {
+  "aquarela": 1.0
+ },
+ "formatos": {
+  "serie": 1.0
+ },
+ "amostra": 5,
+ "media_views_dia": 215.4,
+ "atualizado": "2026-12-08T11:49+00:00",
  "fonte_views": "pagina"
 }
