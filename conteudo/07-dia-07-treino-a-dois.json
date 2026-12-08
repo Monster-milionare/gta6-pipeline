@@ -1,0 +1,210 @@
+{
+  "id": "07-dia-07-treino-a-dois",
+  "ordem": 7,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 7 DE 30",
+  "titulo": "Dia 7: o Zé chamou a B. pra treinar e ela esperou ele na volta",
+  "titulo_youtube": "DIA 7/30: o Zé tomou coragem e chamou a B. pra treinar junto. A ou B",
+  "titulo_curto": "DIA 7: TREINO A DOIS",
+  "thumb_texto": "TREINO A DOIS",
+  "descricao": "Dia 7 de 30. Sem voto, o Zé decidiu sozinho: chamou a B. pra treinar junto. Ela veio, contra o sol, com uma fita vermelha no pulso. Você decide o dia 8.",
+  "comentario_fixado": "A: o Zé corre a corrida de domingo do lado dela. B: o Zé treina sozinho até domingo pra fazer surpresa. Comenta A ou B: a mais votada vira o Dia 8!",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 7"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: correr do lado dela",
+      "palavras": [
+        "a",
+        "lado",
+        "junto",
+        "junto dela"
+      ]
+    },
+    "B": {
+      "rotulo": "B: treinar sozinho",
+      "palavras": [
+        "b",
+        "sozinho",
+        "surpresa"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 7,
+    "antes": {
+      "chance": 39,
+      "forma": 33,
+      "moral": 53,
+      "grana": 31
+    },
+    "depois": {
+      "chance": 46,
+      "forma": 37,
+      "moral": 58,
+      "grana": 30
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "praca": [
+        "bia"
+      ],
+      "quarto": [
+        "tiao"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.78,
+        "revela": [
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.93
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "vc me chamou pra treinar??",
+        "6h na praça. não se atrasa, atleta 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "gostei de hoje",
+        "amanhã eu conto pq tô contando 30 dias tbm... ou não kkk"
+      ],
+      "passo": 1.3,
+      "fica": 2.4
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "praca",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "eu-frente",
+        "ampla",
+        "f0"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Sem voto até agora, o Zé decidiu sozinho: chamou a B. pra treinar junto."
+        },
+        {
+          "quem": "prot",
+          "texto": "Mandei a mensagem. Agora não dá pra fugir."
+        }
+      ],
+      "fala": "Sem voto até agora, o Zé decidiu sozinho: chamou a B. pra treinar junto. Mandei a mensagem. Agora não dá pra fugir."
+    },
+    {
+      "amb": "praca",
+      "hora": "manha",
+      "emocao": "misterioso",
+      "cams": [
+        "ampla",
+        "f0",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ela chegou contra o sol, como sempre. Só a silhueta e uma fita vermelha no pulso."
+        },
+        {
+          "quem": "f0",
+          "texto": "Você veio mesmo. Aposto que não aguenta três voltas."
+        },
+        {
+          "quem": "prot",
+          "texto": "Três? Eu aguento... umas duas e meia."
+        }
+      ],
+      "fala": "Ela chegou contra o sol, como sempre. Só a silhueta e uma fita vermelha no pulso. Você veio mesmo. Aposto que não aguenta três voltas. Três? Eu aguento... umas duas e meia."
+    },
+    {
+      "amb": "praca",
+      "hora": "dia",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na segunda volta, ela diminuiu o passo pra ele alcançar. Sem dizer nada."
+        },
+        {
+          "quem": "prot",
+          "texto": "Ela tá me esperando. Ou tá com pena de mim?"
+        }
+      ],
+      "fala": "Na segunda volta, ela diminuiu o passo pra ele alcançar. Sem dizer nada. Ela tá me esperando. Ou tá com pena de mim?"
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "engracado",
+      "cams": [
+        "eu-frente",
+        "f0"
+      ],
+      "falas": [
+        {
+          "quem": "f0",
+          "texto": "Treino a dois? Cara, isso já é quase um encontro."
+        },
+        {
+          "quem": "prot",
+          "texto": "Fala baixo, Tião. Ela mora em cima."
+        }
+      ],
+      "fala": "Treino a dois? Cara, isso já é quase um encontro. Fala baixo, Tião. Ela mora em cima."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "misterioso",
+      "cams": [
+        "eu-frente",
+        "eu-lado"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Domingo é a corrida. A: o Zé corre do lado dela. B: ele treina sozinho até domingo pra fazer surpresa. Comenta A ou B."
+        }
+      ],
+      "fala": "Domingo é a corrida. A: o Zé corre do lado dela. B: ele treina sozinho até domingo pra fazer surpresa. Comenta A ou B."
+    }
+  ]
+}
