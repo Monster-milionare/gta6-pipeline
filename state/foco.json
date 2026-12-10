@@ -1,5 +1,5 @@
 {
- "atualizado": "09/12/2026 12:41 UTC",
+ "atualizado": "10/12/2026 15:20 UTC",
  "tema_peso": {
   "30 dias pra mudar": 1.0
  },
@@ -7,14 +7,13 @@
   "serie": 1.0
  },
  "alertas": [
-  "REPETICAO de tema: '30 dias pra mudar' em 7 dos ultimos 7 Shorts.",
-  "6 pares de Shorts seguidos com o mesmo tema.",
-  "CENARIO repetido: 'quarto' aparece em 7 dos ultimos 7 Shorts.",
-  "CENARIO repetido: 'praca' aparece em 4 dos ultimos 7 Shorts.",
-  "MODELO repetido: 'tiao' aparece em 5 dos ultimos 7 Shorts.",
-  "MODELO repetido: 'ze' aparece em 7 dos ultimos 7 Shorts.",
-  "ESTOQUE baixo de Shorts 2D liberados: 1 (meta >= 3).",
-  "ESTOQUE total de roteiros liberados: 1 (meta >= 8)."
+  "REPETICAO de tema: '30 dias pra mudar' em 8 dos ultimos 8 Shorts.",
+  "7 pares de Shorts seguidos com o mesmo tema.",
+  "CENARIO repetido: 'quarto' aparece em 8 dos ultimos 8 Shorts.",
+  "CENARIO repetido: 'praca' aparece em 5 dos ultimos 8 Shorts.",
+  "MODELO repetido: 'ze' aparece em 8 dos ultimos 8 Shorts.",
+  "ESTOQUE baixo de Shorts 2D liberados: 0 (meta >= 3).",
+  "ESTOQUE total de roteiros liberados: 0 (meta >= 8)."
  ],
  "tarefas": [
   "Criar roteiros de OUTROS temas (nao '30 dias pra mudar') e novos cenarios/modelos para sair da mesmice.",
