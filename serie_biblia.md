@@ -53,3 +53,18 @@ Modelo: `conteudo/01-dia-01-numero-desconhecido.json`. Campos: `"motor": "2d"`, 
 `"estilo": "aquarela"`, `"episodio": "DIA N DE 30"`, `serie` {dia, antes, depois}, `elenco` (prot ze, f, amb, visual),
 `celular`, `cenas` (falas + fala, amb, hora, cams). 110 a 140 palavras. Validar com `python coerencia.py <id>`.
 Atualizar `state/serie.json` (dia, atributos, bia, visual, historico com o voto).
+
+
+## Opção C e agradecimento (desde 12/12/2026, pedido do Andre)
+- Todo episódio fecha com **A, B ou a sua própria ideia C** nos comentários ("Ou escreve a sua opção C: a mais curtida vira o Dia N+1").
+- Quem decide o dia seguinte é o comentário com MAIS CURTIDAS, contando votos A/B e ideias livres. Para contar: abra o vídeo
+  em youtube.com/watch?v=<id>, role até os comentários e leia `ytd-comment-thread-renderer`: autor (`#author-text`), texto
+  (`#content-text`) e curtidas (`#vote-count-middle`). Cada voto vale 1 + as curtidas dele. Uma ideia C ganha se tiver mais
+  peso que A e que B somados separadamente; empate entre A e B fica com a opção mais divertida.
+- Ideia C boa vira o episódio mesmo sem voto em A ou B (foi assim no Dia 12, com a ideia do jogo de VR). Ideia que quebra o tom
+  da série (sexo, violência, humilhar o Zé, menores) não entra: pega a próxima mais curtida.
+- **Agradecimento**: o episódio agradece, numa fala curta do narrador, a pessoa que mais engajou (quem deu a ideia vencedora, ou
+  o comentário mais curtido, ou quem votou primeiro). Diga só o nome legível do perfil, sem @ e sem números ou letras soltas
+  do final (@Menino_habilidouso vira "Menino Habilidouso"; @Maristelasilveirajoay vira "Maristela"). Nunca agradeça nome
+  ofensivo, de propaganda ou que pareça de criança expondo nome completo. Coloque o mesmo agradecimento na descrição.
+- No serie.json, registre no histórico: `"escolha"`, `"contagem"` e `"agradecido"` (o nome usado).
