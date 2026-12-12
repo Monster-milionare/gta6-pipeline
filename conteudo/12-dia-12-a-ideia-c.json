@@ -1,0 +1,214 @@
+{
+  "id": "12-dia-12-a-ideia-c",
+  "ordem": 12,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 12 DE 30",
+  "titulo": "Dia 12: vocês inventaram a opção C e o Zé chamou a B. pra jogar VR",
+  "titulo_youtube": "DIA 12/30: um de vocês inventou a opção C, e o Zé chamou a B. pra jogar realidade virtual. A, B ou C?",
+  "titulo_curto": "DIA 12: OPÇÃO C",
+  "thumb_texto": "OPÇÃO C",
+  "descricao": "Dia 12 de 30. Ninguém votou A nem B, mas o Menino Habilidouso comentou uma ideia nova: chamar a B. pra jogar realidade virtual. Virou o episódio. A partir de agora vale A, B ou a sua própria ideia C nos comentários: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: o Zé conta que sabe do aluguel e quer ajudar. B: ele chama a B. pra revanche contra o Rafa. Ou escreve a sua opção C! A mais curtida vira o Dia 13.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 12"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: ajudar com o aluguel",
+      "palavras": [
+        "a",
+        "aluguel",
+        "ajudar"
+      ]
+    },
+    "B": {
+      "rotulo": "B: revanche com o Rafa",
+      "palavras": [
+        "b",
+        "revanche",
+        "rafa"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 12,
+    "antes": {
+      "chance": 71,
+      "forma": 53,
+      "moral": 64,
+      "grana": 16
+    },
+    "depois": {
+      "chance": 78,
+      "forma": 54,
+      "moral": 70,
+      "grana": 16
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "quarto": [
+        "bia",
+        "tiao"
+      ],
+      "predio": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.63,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.87,
+        "camisa": "#d4302c",
+        "manga": "#d4302c"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "ouvi dizer que vc tem um óculos de vr 👀",
+        "o tião contou pro prédio inteiro kkk"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "ganhei de vc no dragão kkk",
+        "amanhã eu te conto o que acontece no dia 30"
+      ],
+      "passo": 1.3,
+      "fica": 2.4
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "tarde",
+      "emocao": "engracado",
+      "cams": [
+        "eu-frente",
+        "f1",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou A nem B. Mas o Menino Habilidouso comentou uma opção C: chamar a B. pra jogar realidade virtual."
+        },
+        {
+          "quem": "f1",
+          "texto": "Óculos de VR? Eu tenho. Meio quebrado, mas tem."
+        }
+      ],
+      "fala": "Ninguém votou A nem B. Mas o Menino Habilidouso comentou uma opção C: chamar a B. pra jogar realidade virtual. Óculos de VR? Eu tenho. Meio quebrado, mas tem."
+    },
+    {
+      "amb": "predio",
+      "hora": "tarde",
+      "emocao": "misterioso",
+      "cams": [
+        "ampla",
+        "f0",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No elevador, o Zé fez o convite."
+        },
+        {
+          "quem": "f0",
+          "texto": "VR? Tô dentro. Mas se eu ganhar, você paga o café."
+        },
+        {
+          "quem": "prot",
+          "texto": "Fechado. Eu nunca perco. Quer dizer, quase nunca."
+        }
+      ],
+      "fala": "No elevador, o Zé fez o convite. VR? Tô dentro. Mas se eu ganhar, você paga o café. Fechado. Eu nunca perco. Quer dizer, quase nunca."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "engracado",
+      "cams": [
+        "eu-frente",
+        "f0",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "De óculos, o Zé lutou contra um dragão e derrubou o abajur."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, você tá socando o guarda-roupa."
+        }
+      ],
+      "fala": "De óculos, o Zé lutou contra um dragão e derrubou o abajur. Zé, você tá socando o guarda-roupa."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "misterioso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ela riu tanto que tirou o cachecol. Pela primeira vez, ele ouviu a risada dela de perto."
+        },
+        {
+          "quem": "prot",
+          "texto": "Melhor prêmio que eu podia escolher."
+        }
+      ],
+      "fala": "Ela riu tanto que tirou o cachecol. Pela primeira vez, ele ouviu a risada dela de perto. Melhor prêmio que eu podia escolher."
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "misterioso",
+      "cams": [
+        "eu-frente",
+        "eu-lado"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Valeu pela ideia, Menino Habilidouso! Agora é com vocês. A: o Zé conta que sabe do aluguel. B: revanche contra o Rafa. Ou escreve a sua opção C: a mais curtida vira o Dia 13."
+        }
+      ],
+      "fala": "Valeu pela ideia, Menino Habilidouso! Agora é com vocês. A: o Zé conta que sabe do aluguel. B: revanche contra o Rafa. Ou escreve a sua opção C: a mais curtida vira o Dia 13."
+    }
+  ]
+}
