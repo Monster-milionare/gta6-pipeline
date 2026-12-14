@@ -1,0 +1,203 @@
+{
+ "id": "14-dia-14-ela-saiu-de-mala",
+ "ordem": 14,
+ "formato": "serie",
+ "motor": "2d",
+ "estilo": "aquarela",
+ "tema": "30 dias pra mudar",
+ "episodio": "DIA 14 DE 30",
+ "titulo": "Dia 14: a B. saiu cedinho de mala e deixou um desenho do Zé",
+ "titulo_youtube": "DIA 14/30: a B. saiu de mala... e o dia 30 complicou. A, B ou C?",
+ "titulo_curto": "DIA 14: DE MALA?",
+ "thumb_texto": "CADÊ ELA?",
+ "descricao": "Dia 14 de 30. O Zé não quis escolher e fez os dois: paçoca na porta e treino. A B. saiu de mala, deixou um desenho e um problema marcado pro dia 30. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+ "comentario_fixado": "A: o Zé torce por ela de coração. B: o Zé pede pra ela ficar. Ou escreve a sua opção C! A mais curtida vira o Dia 15.",
+ "tags": [
+  "30 dias pra mudar",
+  "serie",
+  "voce decide",
+  "romance",
+  "humor",
+  "animacao",
+  "dia 14"
+ ],
+ "votacao": {
+  "A": {
+   "rotulo": "A: torcer por ela",
+   "palavras": [
+    "a",
+    "torcer",
+    "boa sorte"
+   ]
+  },
+  "B": {
+   "rotulo": "B: pedir pra ela ficar",
+   "palavras": [
+    "b",
+    "ficar",
+    "fica"
+   ]
+  }
+ },
+ "serie": {
+  "dia": 14,
+  "antes": {
+   "chance": 82,
+   "forma": 60,
+   "moral": 76,
+   "grana": 16
+  },
+  "depois": {
+   "chance": 84,
+   "forma": 66,
+   "moral": 72,
+   "grana": 13
+  }
+ },
+ "elenco": {
+  "prot": "ze",
+  "f": [
+   "cida"
+  ],
+  "amb": {
+   "predio": [
+    "cida"
+   ],
+   "praca": [
+    "tiao"
+   ],
+   "quarto": [
+    "tiao"
+   ]
+  },
+  "visual": {
+   "bia": {
+    "misterio": 0.57,
+    "revela": [
+     "olhos",
+     "sorriso"
+    ]
+   },
+   "ze": {
+    "barriga": 0.83,
+    "camisa": "#e0a030",
+    "manga": "#e0a030"
+   }
+  }
+ },
+ "celular": [
+  {
+   "quando": 0.15,
+   "de": "B.",
+   "msgs": [
+    "mensagem programada: já saí kkk",
+    "hoje não vale me esperar na janela"
+   ],
+   "passo": 0.9,
+   "fica": 1.2
+  },
+  {
+   "quando": "fim",
+   "de": "B.",
+   "msgs": [
+    "passei pra fase final!",
+    "é no dia 30. na hora da nossa corrida 🧣"
+   ],
+   "passo": 1.3,
+   "fica": 2.4
+  }
+ ],
+ "cenas": [
+  {
+   "amb": "predio",
+   "hora": "manha",
+   "emocao": "surpreso",
+   "cams": [
+    "f0",
+    "eu-frente",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O Zé não quis escolher: deixou a paçoca na porta e ainda foi treinar!"
+    },
+    {
+     "quem": "f0",
+     "texto": "Procurando a moça do cachecol? Saiu cedinho, puxando uma mala."
+    },
+    {
+     "quem": "prot",
+     "texto": "Mala?! De que tamanho, Dona Cida?"
+    }
+   ],
+   "fala": "O Zé não quis escolher: deixou a paçoca na porta e ainda foi treinar! Procurando a moça do cachecol? Saiu cedinho, puxando uma mala. Mala?! De que tamanho, Dona Cida?"
+  },
+  {
+   "amb": "praca",
+   "hora": "dia",
+   "emocao": "engracado",
+   "cams": [
+    "f0",
+    "eu-lado",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "f0",
+     "texto": "Corre, campeão! Saudade também queima caloria."
+    },
+    {
+     "quem": "prot",
+     "texto": "Tô correndo. E olhando todo ônibus que passa."
+    },
+    {
+     "quem": "narrador",
+     "texto": "Deu três voltas na praça sem parar."
+    }
+   ],
+   "fala": "Corre, campeão! Saudade também queima caloria. Tô correndo. E olhando todo ônibus que passa. Deu três voltas na praça sem parar."
+  },
+  {
+   "amb": "predio",
+   "hora": "tarde",
+   "emocao": "misterioso",
+   "cams": [
+    "eu-frente",
+    "ampla",
+    "eu-lado"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Na volta, a paçoca tinha sumido. No lugar, uma folha de caderno."
+    },
+    {
+     "quem": "prot",
+     "texto": "Sou eu pulando corda! Ela desenha!"
+    }
+   ],
+   "fala": "Na volta, a paçoca tinha sumido. No lugar, uma folha de caderno. Sou eu pulando corda! Ela desenha!"
+  },
+  {
+   "amb": "quarto",
+   "hora": "noite",
+   "emocao": "misterioso",
+   "cams": [
+    "eu-lado",
+    "eu-frente"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "No verso: fui numa entrevista. Se der certo, trabalho em outra cidade a partir do dia trinta e um."
+    },
+    {
+     "quem": "narrador",
+     "texto": "A: torcer por ela de coração. B: pedir pra ela ficar. Ou escreve a sua opção C: a mais curtida vira o Dia 15."
+    }
+   ],
+   "fala": "No verso: fui numa entrevista. Se der certo, trabalho em outra cidade a partir do dia trinta e um. A: torcer por ela de coração. B: pedir pra ela ficar. Ou escreve a sua opção C: a mais curtida vira o Dia 15."
+  }
+ ]
+}
