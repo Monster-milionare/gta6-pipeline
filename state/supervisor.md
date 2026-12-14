@@ -1,11 +1,11 @@
-# Supervisor geral - Mata Adentro (13/12/2026 14:23 UTC)
+# Supervisor geral - Mata Adentro (14/12/2026 15:34 UTC)
 
 ## Alertas
 
 - REPETICAO de tema: '30 dias pra mudar' em 8 dos ultimos 8 Shorts.
 - 7 pares de Shorts seguidos com o mesmo tema.
-- CENARIO repetido: 'predio' aparece em 6 dos ultimos 8 Shorts.
 - CENARIO repetido: 'quarto' aparece em 8 dos ultimos 8 Shorts.
+- CENARIO repetido: 'predio' aparece em 5 dos ultimos 8 Shorts.
 - MODELO repetido: 'ze' aparece em 8 dos ultimos 8 Shorts.
 - ESTOQUE baixo de Shorts 2D liberados: 1 (meta >= 3).
 - ESTOQUE total de roteiros liberados: 1 (meta >= 8).
@@ -25,10 +25,10 @@
 
 | tema | videos | views/dia | peso |
 |---|---|---|---|
-| 30 dias pra mudar | 11 | 235 | 1.0 |
+| 30 dias pra mudar | 12 | 218 | 1.0 |
 
 ## Foco por formato
 
 | formato | videos | views/dia | peso |
 |---|---|---|---|
-| serie | 11 | 235 | 1.0 |
+| serie | 12 | 218 | 1.0 |
