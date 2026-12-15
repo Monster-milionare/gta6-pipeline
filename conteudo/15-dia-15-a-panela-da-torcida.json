@@ -1,0 +1,209 @@
+{
+ "id": "15-dia-15-a-panela-da-torcida",
+ "ordem": 15,
+ "formato": "serie",
+ "motor": "2d",
+ "estilo": "aquarela",
+ "tema": "30 dias pra mudar",
+ "episodio": "DIA 15 DE 30",
+ "titulo": "Dia 15: o Zé torceu pela B. com uma panela e uma toalha de renda",
+ "titulo_youtube": "DIA 15/30: o Zé torceu por ela com uma panela... A, B ou C?",
+ "titulo_curto": "DIA 15: A PANELA",
+ "thumb_texto": "VAI, B.!",
+ "descricao": "Dia 15 de 30. Ninguém votou, então o Zé decidiu sozinho: torcer pela B. de coração. Com a ajuda do Tião, uma panela e uma toalha de renda, gravou um vídeo de torcida. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+ "comentario_fixado": "A: o Zé vai de ônibus até a cidade dela. B: o Zé liga pra ela hoje à noite. Ou escreve a sua opção C! A mais curtida vira o Dia 16.",
+ "tags": [
+  "30 dias pra mudar",
+  "serie",
+  "voce decide",
+  "romance",
+  "humor",
+  "animacao",
+  "dia 15"
+ ],
+ "votacao": {
+  "A": {
+   "rotulo": "A: ir de ônibus até ela",
+   "palavras": [
+    "a",
+    "ônibus",
+    "onibus",
+    "ir"
+   ]
+  },
+  "B": {
+   "rotulo": "B: ligar hoje à noite",
+   "palavras": [
+    "b",
+    "ligar",
+    "ligação",
+    "ligacao"
+   ]
+  }
+ },
+ "serie": {
+  "dia": 15,
+  "antes": {
+   "chance": 84,
+   "forma": 66,
+   "moral": 72,
+   "grana": 13
+  },
+  "depois": {
+   "chance": 85,
+   "forma": 68,
+   "moral": 78,
+   "grana": 10
+  }
+ },
+ "elenco": {
+  "prot": "ze",
+  "f": [
+   "cida"
+  ],
+  "amb": {
+   "predio": [
+    "cida"
+   ],
+   "praca": [
+    "tiao"
+   ],
+   "quarto": [
+    "tiao"
+   ]
+  },
+  "visual": {
+   "bia": {
+    "misterio": 0.54,
+    "revela": [
+     "olhos",
+     "sorriso"
+    ]
+   },
+   "ze": {
+    "barriga": 0.82,
+    "camisa": "#e0a030",
+    "manga": "#e0a030"
+   }
+  }
+ },
+ "celular": [
+  {
+   "quando": 0.15,
+   "de": "B.",
+   "msgs": [
+    "cheguei! cidade grande, pastel gigante 🥟",
+    "tô tremendo mais que o Zé no sorvete"
+   ],
+   "passo": 0.9,
+   "fica": 1.2
+  },
+  {
+   "quando": "fim",
+   "de": "B.",
+   "msgs": [
+    "recebi o vídeo. a panela me salvou 😂",
+    "guarda esse grito até o dia 30. vou precisar 🧣"
+   ],
+   "passo": 1.3,
+   "fica": 2.4
+  }
+ ],
+ "cenas": [
+  {
+   "amb": "predio",
+   "hora": "manha",
+   "emocao": "surpreso",
+   "cams": [
+    "f0",
+    "eu-frente",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ninguém votou, então o Zé decidiu sozinho: torcer por ela de coração!"
+    },
+    {
+     "quem": "prot",
+     "texto": "Dona Cida, preciso de uma faixa gigante escrito: boa sorte, B.!"
+    },
+    {
+     "quem": "f0",
+     "texto": "Só tenho uma toalha de mesa lisa. Mas é de renda, viu?"
+    }
+   ],
+   "fala": "Ninguém votou, então o Zé decidiu sozinho: torcer por ela de coração! Dona Cida, preciso de uma faixa gigante escrito: boa sorte, B.! Só tenho uma toalha de mesa lisa. Mas é de renda, viu?"
+  },
+  {
+   "amb": "praca",
+   "hora": "dia",
+   "emocao": "engracado",
+   "cams": [
+    "f0",
+    "eu-lado",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "f0",
+     "texto": "Torcida de verdade faz barulho! Eu trouxe a panela."
+    },
+    {
+     "quem": "prot",
+     "texto": "Tião, ela está a duzentos quilômetros daqui."
+    },
+    {
+     "quem": "f0",
+     "texto": "Então a gente grita mais alto!"
+    },
+    {
+     "quem": "narrador",
+     "texto": "Gravaram: o Zé, o Tião, a toalha e uma panela gritando: vai, B.!"
+    }
+   ],
+   "fala": "Torcida de verdade faz barulho! Eu trouxe a panela. Tião, ela está a duzentos quilômetros daqui. Então a gente grita mais alto! Gravaram: o Zé, o Tião, a toalha e uma panela gritando: vai, B.!"
+  },
+  {
+   "amb": "predio",
+   "hora": "tarde",
+   "emocao": "surpreso",
+   "cams": [
+    "eu-frente",
+    "ampla",
+    "eu-lado"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "O Zé mandou sem rever. Só depois notou: o Tião gritava mais alto, e a toalha estava de ponta-cabeça."
+    },
+    {
+     "quem": "prot",
+     "texto": "Ela vai achar que a torcida é do Tião!"
+    }
+   ],
+   "fala": "O Zé mandou sem rever. Só depois notou: o Tião gritava mais alto, e a toalha estava de ponta-cabeça. Ela vai achar que a torcida é do Tião!"
+  },
+  {
+   "amb": "quarto",
+   "hora": "noite",
+   "emocao": "engracado",
+   "cams": [
+    "eu-lado",
+    "eu-frente"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Meia-noite, o celular vibrou. Ela ria tanto que o Zé nem precisou ler."
+    },
+    {
+     "quem": "narrador",
+     "texto": "A: ir de ônibus até a cidade dela. B: ligar pra ela hoje à noite. Ou escreve a sua opção C: a mais curtida vira o Dia 16."
+    }
+   ],
+   "fala": "Meia-noite, o celular vibrou. Ela ria tanto que o Zé nem precisou ler. A: ir de ônibus até a cidade dela. B: ligar pra ela hoje à noite. Ou escreve a sua opção C: a mais curtida vira o Dia 16."
+  }
+ ]
+}
