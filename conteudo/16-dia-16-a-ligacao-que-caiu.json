@@ -1,0 +1,221 @@
+{
+ "id": "16-dia-16-a-ligacao-que-caiu",
+ "ordem": 16,
+ "formato": "serie",
+ "motor": "2d",
+ "estilo": "aquarela",
+ "tema": "30 dias pra mudar",
+ "episodio": "DIA 16 DE 30",
+ "titulo": "Dia 16: o Zé ligou pra B. e só conseguiu dizer uma palavra",
+ "titulo_youtube": "DIA 16/30: o Zé ligou pra ela e só disse uma palavra... A, B ou C?",
+ "titulo_curto": "DIA 16: A LIGAÇÃO",
+ "thumb_texto": "FICA.",
+ "descricao": "Dia 16 de 30. Ninguém votou, então o Zé decidiu sozinho: ligar pra B. hoje à noite. Ensaiou com o Tião, com o sorveteiro e com a Dona Cida, e na hora H só saiu uma palavra. Valeu, Menino Habilidouso, pelo voto atrasado! Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+ "comentario_fixado": "A: esperar a B. ligar de volta. B: o Zé manda um áudio cantando pra ela. Ou escreve a sua opção C! A mais curtida vira o Dia 17.",
+ "tags": [
+  "30 dias pra mudar",
+  "serie",
+  "voce decide",
+  "romance",
+  "humor",
+  "animacao",
+  "dia 16"
+ ],
+ "votacao": {
+  "A": {
+   "rotulo": "A: esperar ela ligar de volta",
+   "palavras": [
+    "a",
+    "esperar",
+    "aguardar",
+    "volta"
+   ]
+  },
+  "B": {
+   "rotulo": "B: mandar áudio cantando",
+   "palavras": [
+    "b",
+    "áudio",
+    "audio",
+    "cantando",
+    "cantar"
+   ]
+  }
+ },
+ "serie": {
+  "dia": 16,
+  "antes": {
+   "chance": 85,
+   "forma": 68,
+   "moral": 78,
+   "grana": 10
+  },
+  "depois": {
+   "chance": 87,
+   "forma": 68,
+   "moral": 76,
+   "grana": 8
+  }
+ },
+ "elenco": {
+  "prot": "ze",
+  "f": [
+   "tiao"
+  ],
+  "amb": {
+   "rua": [
+    "tiao"
+   ],
+   "praca": [
+    "sorveteiro"
+   ],
+   "predio": [
+    "cida"
+   ],
+   "quarto": [
+    "tiao"
+   ]
+  },
+  "visual": {
+   "bia": {
+    "misterio": 0.5,
+    "revela": [
+     "olhos",
+     "sorriso"
+    ]
+   },
+   "ze": {
+    "barriga": 0.81,
+    "camisa": "#e0a030",
+    "manga": "#e0a030"
+   }
+  }
+ },
+ "celular": [
+  {
+   "quando": 0.15,
+   "de": "B.",
+   "msgs": [
+    "acordei e meu pé tem opinião sobre a cidade inteira 😂",
+    "hoje é ensaio da entrevista. cruza os dedos 🤞"
+   ],
+   "passo": 0.9,
+   "fica": 1.2
+  },
+  {
+   "quando": "fim",
+   "de": "B.",
+   "msgs": [
+    "eu ouvi o 'fica'",
+    "a ligação caiu na hora de eu responder. ou foi de propósito 😅 🧣"
+   ],
+   "passo": 1.3,
+   "fica": 2.4
+  }
+ ],
+ "cenas": [
+  {
+   "amb": "rua",
+   "hora": "manha",
+   "emocao": "surpreso",
+   "cams": [
+    "f0",
+    "eu-frente",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Ninguém votou, então o Zé decidiu sozinho: ligar pra ela hoje à noite!"
+    },
+    {
+     "quem": "prot",
+     "texto": "Tião, eu nunca liguei pra ninguém além da pizzaria."
+    },
+    {
+     "quem": "f0",
+     "texto": "Então ensaia! Eu sou a B. Alô?"
+    },
+    {
+     "quem": "prot",
+     "texto": "Alô, pizzaria... digo, B.!"
+    },
+    {
+     "quem": "f0",
+     "texto": "Ela vai pedir uma calabresa."
+    }
+   ],
+   "fala": "Ninguém votou, então o Zé decidiu sozinho: ligar pra ela hoje à noite! Tião, eu nunca liguei pra ninguém além da pizzaria. Então ensaia! Eu sou a B. Alô? Alô, pizzaria... digo, B.! Ela vai pedir uma calabresa."
+  },
+  {
+   "amb": "praca",
+   "hora": "dia",
+   "emocao": "engracado",
+   "cams": [
+    "f0",
+    "eu-lado",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Na praça, o Zé ensaiou de novo, com a sorveteria de plateia."
+    },
+    {
+     "quem": "f0",
+     "texto": "Moço, são dez ensaios. Leva um sorvete e liga logo."
+    },
+    {
+     "quem": "prot",
+     "texto": "Só tenho dois reais de crédito."
+    }
+   ],
+   "fala": "Na praça, o Zé ensaiou de novo, com a sorveteria de plateia. Moço, são dez ensaios. Leva um sorvete e liga logo. Só tenho dois reais de crédito."
+  },
+  {
+   "amb": "predio",
+   "hora": "tarde",
+   "emocao": "surpreso",
+   "cams": [
+    "f0",
+    "eu-frente",
+    "ampla"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Dona Cida ouviu do elevador e emprestou o celular dela."
+    },
+    {
+     "quem": "f0",
+     "texto": "Fala baixinho, que o prédio inteiro escuta, viu?"
+    }
+   ],
+   "fala": "Dona Cida ouviu do elevador e emprestou o celular dela. Fala baixinho, que o prédio inteiro escuta, viu?"
+  },
+  {
+   "amb": "quarto",
+   "hora": "noite",
+   "emocao": "engracado",
+   "cams": [
+    "eu-lado",
+    "eu-frente"
+   ],
+   "falas": [
+    {
+     "quem": "narrador",
+     "texto": "Nove da noite. Ela atendeu no primeiro toque, e o Zé só disse: fica."
+    },
+    {
+     "quem": "narrador",
+     "texto": "Ela riu tanto que a ligação caiu. Valeu, Menino Habilidouso, seu voto atrasado entrou na ligação!"
+    },
+    {
+     "quem": "narrador",
+     "texto": "A: esperar ela ligar de volta. B: mandar um áudio cantando. Ou escreve a sua opção C: a mais curtida vira o Dia 17."
+    }
+   ],
+   "fala": "Nove da noite. Ela atendeu no primeiro toque, e o Zé só disse: fica. Ela riu tanto que a ligação caiu. Valeu, Menino Habilidouso, seu voto atrasado entrou na ligação! A: esperar ela ligar de volta. B: mandar um áudio cantando. Ou escreve a sua opção C: a mais curtida vira o Dia 17."
+  }
+ ]
+}
