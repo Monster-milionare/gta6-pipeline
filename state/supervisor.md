@@ -1,4 +1,4 @@
-# Supervisor geral - Mata Adentro (16/12/2026 12:19 UTC)
+# Supervisor geral - Mata Adentro (17/12/2026 07:11 UTC)
 
 ## Alertas
 
@@ -25,10 +25,10 @@
 
 | tema | videos | views/dia | peso |
 |---|---|---|---|
-| 30 dias pra mudar | 14 | 245 | 1.0 |
+| 30 dias pra mudar | 15 | 204 | 1.0 |
 
 ## Foco por formato
 
 | formato | videos | views/dia | peso |
 |---|---|---|---|
-| serie | 14 | 245 | 1.0 |
+| serie | 15 | 204 | 1.0 |
