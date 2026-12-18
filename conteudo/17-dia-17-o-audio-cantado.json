@@ -1,0 +1,194 @@
+{
+  "id": "17-dia-17-o-audio-cantado",
+  "ordem": 17,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 17 DE 30",
+  "titulo": "Dia 17: o Zé mandou um áudio cantando pra B.",
+  "titulo_youtube": "DIA 17/30: o Zé mandou um áudio cantando pra ela... A, B ou C?",
+  "titulo_curto": "DIA 17: O ÁUDIO",
+  "thumb_texto": "CANTOU.",
+  "descricao": "Dia 17 de 30. Ninguém votou, então o Zé decidiu sozinho: mandar um áudio cantando pra B. Ensaiou na academia, gravou onze vezes e mandou a do cachorro uivando junto. Valeu, Luciana, pelo comentário no Dia 16! Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: ir buscar a B. na rodoviária com um cartaz. B: esperar na praça e deixar ela encontrar o Zé. Ou escreve a sua opção C! A mais curtida vira o Dia 18.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 17"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: buscar na rodoviária com cartaz",
+      "palavras": [
+        "a",
+        "rodoviária",
+        "rodoviaria",
+        "buscar",
+        "cartaz"
+      ]
+    },
+    "B": {
+      "rotulo": "B: esperar na praça",
+      "palavras": [
+        "b",
+        "praça",
+        "praca",
+        "esperar",
+        "encontrar"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 17,
+    "antes": {
+      "chance": 87,
+      "forma": 68,
+      "moral": 76,
+      "grana": 8
+    },
+    "depois": {
+      "chance": 90,
+      "forma": 68,
+      "moral": 82,
+      "grana": 6
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "academia": [
+        "personal"
+      ],
+      "rua": [
+        "tiao"
+      ],
+      "quarto": [
+        "tiao"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.45,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.8,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia! sonhei que o 'fica' vinha com sorvete de coco 🍦",
+        "e que o Zé cantava. ainda bem que foi sonho kkk 🧣"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "ouvi 4 vezes 🎧 o final desafinou e foi a melhor parte",
+        "volto sábado, de ônibus, às 14h. ninguém sabe ainda 🤫🧣"
+      ],
+      "passo": 1.3,
+      "fica": 2.4
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "academia",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: mandar um áudio cantando pra ela!"
+        },
+        {
+          "quem": "f0",
+          "texto": "Cantar na academia? Aqui só se grita no agachamento."
+        },
+        {
+          "quem": "prot",
+          "texto": "É pra B. Só preciso de uma música que diga fica."
+        },
+        {
+          "quem": "f0",
+          "texto": "Canta no ritmo da esteira: um, dois, fica!"
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: mandar um áudio cantando pra ela! Cantar na academia? Aqui só se grita no agachamento. É pra B. Só preciso de uma música que diga fica. Canta no ritmo da esteira: um, dois, fica!"
+    },
+    {
+      "amb": "rua",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na rua, o Zé gravou onze vezes."
+        },
+        {
+          "quem": "prot",
+          "texto": "Na quarta, o cachorro do vizinho uivou junto."
+        },
+        {
+          "quem": "f0",
+          "texto": "Manda essa! Áudio bom não precisa de afinação, precisa de coragem."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Valeu, Luciana, pelo comentário no Dia 16!"
+        }
+      ],
+      "fala": "Na rua, o Zé gravou onze vezes. Na quarta, o cachorro do vizinho uivou junto. Manda essa! Áudio bom não precisa de afinação, precisa de coragem. Valeu, Luciana, pelo comentário no Dia 16!"
+    },
+    {
+      "amb": "quarto",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Dez da noite. O Zé apertou enviar, desafinou no final e deitou com o celular no peito."
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: ir buscar a B. na rodoviária com um cartaz. B: esperar na praça. Ou escreve a sua opção C: a mais curtida vira o Dia 18."
+        }
+      ],
+      "fala": "Dez da noite. O Zé apertou enviar, desafinou no final e deitou com o celular no peito. A: ir buscar a B. na rodoviária com um cartaz. B: esperar na praça. Ou escreve a sua opção C: a mais curtida vira o Dia 18."
+    }
+  ]
+}
