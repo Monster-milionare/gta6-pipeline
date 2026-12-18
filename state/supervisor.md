@@ -1,9 +1,10 @@
-# Supervisor geral - Mata Adentro (17/12/2026 07:11 UTC)
+# Supervisor geral - Mata Adentro (18/12/2026 06:30 UTC)
 
 ## Alertas
 
 - REPETICAO de tema: '30 dias pra mudar' em 8 dos ultimos 8 Shorts.
 - 7 pares de Shorts seguidos com o mesmo tema.
+- CENARIO repetido: 'praca' aparece em 5 dos ultimos 8 Shorts.
 - CENARIO repetido: 'predio' aparece em 7 dos ultimos 8 Shorts.
 - CENARIO repetido: 'quarto' aparece em 8 dos ultimos 8 Shorts.
 - MODELO repetido: 'ze' aparece em 8 dos ultimos 8 Shorts.
@@ -25,10 +26,10 @@
 
 | tema | videos | views/dia | peso |
 |---|---|---|---|
-| 30 dias pra mudar | 15 | 204 | 1.0 |
+| 30 dias pra mudar | 15 | 181 | 1.0 |
 
 ## Foco por formato
 
 | formato | videos | views/dia | peso |
 |---|---|---|---|
-| serie | 15 | 204 | 1.0 |
+| serie | 15 | 181 | 1.0 |
