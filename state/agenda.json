@@ -1,6 +1,13 @@
 {
  "data": "2026-12-18",
- "shorts": [],
+ "shorts": [
+  {
+   "slot": 0,
+   "id": "17-dia-17-o-audio-cantado",
+   "motor": "2d",
+   "publicar_em": "2026-12-18T21:00:00Z"
+  }
+ ],
  "longo": null,
- "gerado_em": "2026-12-18T19:00:48+00:00"
+ "gerado_em": "2026-12-18T19:03:24+00:00"
 }
