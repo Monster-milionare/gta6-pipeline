@@ -1,0 +1,200 @@
+{
+  "id": "18-dia-18-o-cartaz-da-rodoviaria",
+  "ordem": 18,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 18 DE 30",
+  "titulo": "Dia 18: o Zé foi buscar a B. na rodoviária com um cartaz",
+  "titulo_youtube": "DIA 18/30: o Zé esperou a B. na rodoviária com um cartaz... A, B ou C?",
+  "titulo_curto": "DIA 18: O CARTAZ",
+  "thumb_texto": "SÓ B.",
+  "descricao": "Dia 18 de 30. Ninguém votou, então o Zé decidiu sozinho: buscar a B. na rodoviária com um cartaz. Escreveu só um B. e três Beatrizes e um Benedito acharam que era pra eles. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: pedir pra B. contar agora por que ela também conta 30 dias. B: esperar ela contar no Dia 30. Ou escreve a sua opção C! A mais curtida vira o Dia 19.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 18"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: pedir pra ela contar agora",
+      "palavras": [
+        "a",
+        "pedir",
+        "contar",
+        "agora"
+      ]
+    },
+    "B": {
+      "rotulo": "B: esperar o Dia 30",
+      "palavras": [
+        "b",
+        "esperar",
+        "dia 30",
+        "depois"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 18,
+    "antes": {
+      "chance": 90,
+      "forma": 68,
+      "moral": 82,
+      "grana": 6
+    },
+    "depois": {
+      "chance": 94,
+      "forma": 69,
+      "moral": 90,
+      "grana": 4
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "rua": [
+        "tiao"
+      ],
+      "praca": [
+        "tiao"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.42,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.8,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia! hoje é sábado 🧣",
+        "dizem que sábado é bom pra voltar 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "cheguei 🧣 amei o cartaz com só um B kkk",
+        "os 30 dias eu conto. mas depende de você 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.4
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: buscar a B. na rodoviária com um cartaz!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Hoje é sábado. Cartaz pronto, falta coragem."
+        },
+        {
+          "quem": "f0",
+          "texto": "Escreveu o nome dela inteiro?"
+        },
+        {
+          "quem": "prot",
+          "texto": "Eu só sei B. Mas é um B. bem bonito."
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: buscar a B. na rodoviária com um cartaz! Hoje é sábado. Cartaz pronto, falta coragem. Escreveu o nome dela inteiro? Eu só sei B. Mas é um B. bem bonito."
+    },
+    {
+      "amb": "rua",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Duas da tarde. O ônibus parou e desceram três Beatrizes e um Benedito."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, todo mundo achou que o cartaz era pra eles!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Eu juro que era pra uma só!"
+        },
+        {
+          "quem": "narrador",
+          "texto": "Atrás do cartaz, uma risada que o Zé conhecia."
+        }
+      ],
+      "fala": "Duas da tarde. O ônibus parou e desceram três Beatrizes e um Benedito. Zé, todo mundo achou que o cartaz era pra eles! Eu juro que era pra uma só! Atrás do cartaz, uma risada que o Zé conhecia."
+    },
+    {
+      "amb": "praca",
+      "hora": "tarde",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Era ela, de cachecol vermelho, rindo tanto que ficou sem ar."
+        },
+        {
+          "quem": "prot",
+          "texto": "Escrevi só B. pra ver se você aparecia."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Ela tomou o sorvete de coco do Zé e disse que ia contar por que também conta 30 dias."
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: pedir pra ela contar agora. B: esperar o Dia 30. Ou escreve a sua opção C: a mais curtida vira o Dia 19."
+        }
+      ],
+      "fala": "Era ela, de cachecol vermelho, rindo tanto que ficou sem ar. Escrevi só B. pra ver se você aparecia. Ela tomou o sorvete de coco do Zé e disse que ia contar por que também conta 30 dias. A: pedir pra ela contar agora. B: esperar o Dia 30. Ou escreve a sua opção C: a mais curtida vira o Dia 19."
+    }
+  ]
+}
