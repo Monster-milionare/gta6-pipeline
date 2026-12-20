@@ -1,6 +1,13 @@
 {
  "data": "2026-12-20",
- "shorts": [],
+ "shorts": [
+  {
+   "slot": 0,
+   "id": "19-dia-19-zero-perguntas",
+   "motor": "2d",
+   "publicar_em": "2026-12-20T21:00:00Z"
+  }
+ ],
  "longo": null,
- "gerado_em": "2026-12-20T14:25:26+00:00"
+ "gerado_em": "2026-12-20T15:52:29+00:00"
 }
