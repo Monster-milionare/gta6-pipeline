@@ -1,0 +1,200 @@
+{
+  "id": "19-dia-19-zero-perguntas",
+  "ordem": 19,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 19 DE 30",
+  "titulo": "Dia 19: o Zé jurou não fazer nenhuma pergunta pra B.",
+  "titulo_youtube": "DIA 19/30: o Zé não pode perguntar NADA pra B. hoje... A, B ou C?",
+  "titulo_curto": "DIA 19: ZERO PERGUNTAS",
+  "thumb_texto": "ZERO PERGUNTAS",
+  "descricao": "Dia 19 de 30. Vocês escolheram esperar o Dia 30 pra B. contar por que ela também conta 30 dias. Então o Zé jurou não perguntar nada o dia inteiro, e o elevador travou justo com ela dentro. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: apresentar a B. pro Tião e a Cida. B: investigar sozinho o que começou antes da primeira mensagem. Ou escreve a sua opção C! A mais curtida vira o Dia 20.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 19"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: apresentar a B. pro Tião e a Cida",
+      "palavras": [
+        "a",
+        "apresentar",
+        "tiao",
+        "cida"
+      ]
+    },
+    "B": {
+      "rotulo": "B: investigar sozinho",
+      "palavras": [
+        "b",
+        "investigar",
+        "sozinho",
+        "antes"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 19,
+    "antes": {
+      "chance": 94,
+      "forma": 69,
+      "moral": 90,
+      "grana": 4
+    },
+    "depois": {
+      "chance": 96,
+      "forma": 70,
+      "moral": 92,
+      "grana": 3
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "academia": [
+        "tiao"
+      ],
+      "predio": [
+        "tiao"
+      ],
+      "praca": [
+        "tiao"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.38,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.8,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia! hoje é domingo 🧣",
+        "prometo não dar pista nenhuma. quase 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "passou no teste 👏 zero perguntas o dia inteiro",
+        "uma pista só: meus 30 dias começaram antes da minha primeira mensagem 🧣"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "academia",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Vocês escolheram esperar o Dia 30! Então hoje o Zé jurou não perguntar nada."
+        },
+        {
+          "quem": "prot",
+          "texto": "Regra de hoje: zero pergunta. Eu aguento."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, você está levantando peso com cara de quem engole uma pergunta."
+        },
+        {
+          "quem": "prot",
+          "texto": "Tião, são onze perguntas. Anotei tudo no braço."
+        }
+      ],
+      "fala": "Vocês escolheram esperar o Dia 30! Então hoje o Zé jurou não perguntar nada. Regra de hoje: zero pergunta. Eu aguento. Zé, você está levantando peso com cara de quem engole uma pergunta. Tião, são onze perguntas. Anotei tudo no braço."
+    },
+    {
+      "amb": "predio",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No elevador, entrou a B., de cachecol vermelho e sorriso de quem sabe de tudo."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, ela está esperando a pergunta!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Não pergunto. Nem se o elevador travar."
+        },
+        {
+          "quem": "narrador",
+          "texto": "O elevador travou. Dois minutos. O Zé mordeu a língua e contou até cem."
+        }
+      ],
+      "fala": "No elevador, entrou a B., de cachecol vermelho e sorriso de quem sabe de tudo. Zé, ela está esperando a pergunta! Não pergunto. Nem se o elevador travar. O elevador travou. Dois minutos. O Zé mordeu a língua e contou até cem."
+    },
+    {
+      "amb": "praca",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ele aguentou o dia inteiro sem perguntar nada. Até o Tião ficou orgulhoso."
+        },
+        {
+          "quem": "prot",
+          "texto": "Eu quase explodi, mas não perguntei."
+        },
+        {
+          "quem": "f0",
+          "texto": "Isso é amor ou é teimosia?"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: apresentar a B. pro Tião e a Cida. B: investigar sozinho. Ou escreve a sua opção C: a mais curtida vira o Dia 20."
+        }
+      ],
+      "fala": "Ele aguentou o dia inteiro sem perguntar nada. Até o Tião ficou orgulhoso. Eu quase explodi, mas não perguntei. Isso é amor ou é teimosia? A: apresentar a B. pro Tião e a Cida. B: investigar sozinho. Ou escreve a sua opção C: a mais curtida vira o Dia 20."
+    }
+  ]
+}
