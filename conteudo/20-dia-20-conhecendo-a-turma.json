@@ -66,7 +66,7 @@
       "academia": [
         "tiao"
       ],
-      "elevador": [
+      "predio": [
         "cida"
       ],
       "rua": [
@@ -141,7 +141,7 @@
       "fala": "Ninguém votou, então o Zé decidiu sozinho: apresentar a B. pro Tião e pra Dona Cida! Hoje é segunda. Almoço às duas. Tião, você vem? Eu vou de terno. Tenho um, do meu casamento. Só não aperta a mão dela igual você aperta a barra do supino."
     },
     {
-      "amb": "elevador",
+      "amb": "predio",
       "hora": "tarde",
       "emocao": "surpreso",
       "cams": [
@@ -152,7 +152,7 @@
       "falas": [
         {
           "quem": "narrador",
-          "texto": "No elevador, a Dona Cida já sabia de tudo. O prédio inteiro já sabia."
+          "texto": "Na portaria, a Dona Cida já sabia de tudo. O prédio inteiro já sabia."
         },
         {
           "quem": "f0",
@@ -167,7 +167,7 @@
           "texto": "Então leva o bolo inteiro, que aí não tem erro."
         }
       ],
-      "fala": "No elevador, a Dona Cida já sabia de tudo. O prédio inteiro já sabia. Fiz bolo de fubá. Ela gosta de fubá, Zé? Dona Cida, eu nem sei o nome inteiro dela! Então leva o bolo inteiro, que aí não tem erro."
+      "fala": "Na portaria, a Dona Cida já sabia de tudo. O prédio inteiro já sabia. Fiz bolo de fubá. Ela gosta de fubá, Zé? Dona Cida, eu nem sei o nome inteiro dela! Então leva o bolo inteiro, que aí não tem erro."
     },
     {
       "amb": "rua",
