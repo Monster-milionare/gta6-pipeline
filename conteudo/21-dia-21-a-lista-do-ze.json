@@ -1,0 +1,192 @@
+{
+  "id": "21-dia-21-a-lista-do-ze",
+  "ordem": 21,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 21 DE 30",
+  "titulo": "Dia 21: o Zé mostrou a lista dos 30 dias pra B.",
+  "titulo_youtube": "DIA 21/30: o Zé mostrou a LISTA dos 30 dias pra B. e ela riscou o item 7... A, B ou C?",
+  "titulo_curto": "DIA 21: A LISTA",
+  "thumb_texto": "ELA RISCOU O 7",
+  "descricao": "Dia 21 de 30. Ninguém votou, então o Zé decidiu sozinho: mostrar a lista dos 30 dias pra B. Teve caderno amassado, sorvete por conta do Zé e um item riscado com uma palavra só. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: pedir pra ler o item 2 da lista dela. B: escrever o item 31 juntos. Ou escreve a sua opção C! A mais curtida vira o Dia 22.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 21"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: ler o item 2 da lista dela",
+      "palavras": [
+        "a",
+        "item",
+        "dois",
+        "ler",
+        "lista"
+      ]
+    },
+    "B": {
+      "rotulo": "B: escrever o item 31 juntos",
+      "palavras": [
+        "b",
+        "escrever",
+        "trinta",
+        "juntos"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 21,
+    "antes": {
+      "chance": 97,
+      "forma": 71,
+      "moral": 95,
+      "grana": 2
+    },
+    "depois": {
+      "chance": 98,
+      "forma": 72,
+      "moral": 97,
+      "grana": 2
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao",
+      "sorveteiro"
+    ],
+    "amb": {
+      "rua": [
+        "tiao"
+      ],
+      "praca": [
+        "sorveteiro"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.31,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.78,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia! hoje é terça 🧣",
+        "o Tião me disse que vc faz listas 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "o item 2 da minha lista diz: não contar o item 2 ainda 🧣",
+        "vc ainda me deve o sorvete de coco kkk"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "rua",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: mostrar a lista dos 30 dias pra B.!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Tião, e se ela achar a lista boba?"
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, o item um é parar de fugir do espelho. Boba é só a letra."
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: mostrar a lista dos 30 dias pra B.! Tião, e se ela achar a lista boba? Zé, o item um é parar de fugir do espelho. Boba é só a letra."
+    },
+    {
+      "amb": "praca",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na praça, o Zé entregou um caderno amassado pra uma moça de cachecol vermelho."
+        },
+        {
+          "quem": "f0",
+          "texto": "Caderno na praça? Pedido de casamento ou prestação de contas?"
+        },
+        {
+          "quem": "prot",
+          "texto": "É só a minha lista! O sorvete é por minha conta."
+        }
+      ],
+      "fala": "Na praça, o Zé entregou um caderno amassado pra uma moça de cachecol vermelho. Caderno na praça? Pedido de casamento ou prestação de contas? É só a minha lista! O sorvete é por minha conta."
+    },
+    {
+      "amb": "praca",
+      "hora": "entardecer",
+      "emocao": "misterioso",
+      "cams": [
+        "eu-lado",
+        "ampla",
+        "eu-frente"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "A B. leu em silêncio. No item sete, descobrir quem é a B., riscou e escreveu: quase."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Na saída, tirou do cachecol uma lista dela. O item um já estava riscado."
+        },
+        {
+          "quem": "prot",
+          "texto": "Eu sou o item um?!"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: ler o item dois da lista dela. B: escrever o item trinta e um juntos. Ou escreve a sua opção C: a mais curtida vira o Dia 22."
+        }
+      ],
+      "fala": "A B. leu em silêncio. No item sete, descobrir quem é a B., riscou e escreveu: quase. Na saída, tirou do cachecol uma lista dela. O item um já estava riscado. Eu sou o item um?! A: ler o item dois da lista dela. B: escrever o item trinta e um juntos. Ou escreve a sua opção C: a mais curtida vira o Dia 22."
+    }
+  ]
+}
