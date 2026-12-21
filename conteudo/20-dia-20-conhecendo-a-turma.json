@@ -1,0 +1,202 @@
+{
+  "id": "20-dia-20-conhecendo-a-turma",
+  "ordem": 20,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 20 DE 30",
+  "titulo": "Dia 20: o Zé apresentou a B. pro Tião e a Dona Cida",
+  "titulo_youtube": "DIA 20/30: o Zé apresentou a B. pros amigos e o Tião CHOROU... A, B ou C?",
+  "titulo_curto": "DIA 20: CONHECENDO A TURMA",
+  "thumb_texto": "O TIÃO CHOROU",
+  "descricao": "Dia 20 de 30. Ninguém votou, então o Zé decidiu sozinho: apresentar a B. pro Tião e pra Dona Cida. Teve terno de casamento, bolo de fubá e um Tião chorando antes do oi. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: chamar a B. pra correr junto amanhã cedo. B: mostrar pra ela a lista dos 30 dias. Ou escreve a sua opção C! A mais curtida vira o Dia 21.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 20"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: chamar a B. pra correr junto",
+      "palavras": [
+        "a",
+        "correr",
+        "corrida",
+        "junto"
+      ]
+    },
+    "B": {
+      "rotulo": "B: mostrar a lista dos 30 dias",
+      "palavras": [
+        "b",
+        "lista",
+        "mostrar",
+        "caderno"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 20,
+    "antes": {
+      "chance": 96,
+      "forma": 70,
+      "moral": 92,
+      "grana": 3
+    },
+    "depois": {
+      "chance": 97,
+      "forma": 71,
+      "moral": 95,
+      "grana": 2
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao",
+      "cida"
+    ],
+    "amb": {
+      "academia": [
+        "tiao"
+      ],
+      "elevador": [
+        "cida"
+      ],
+      "rua": [
+        "tiao"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.34,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.79,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia! hoje é segunda 🧣",
+        "ouvi dizer que vou conhecer gente importante 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "o Tião chorou mesmo? kkk amei eles 🧣",
+        "fala pra Dona Cida que o bolo merece um dia só pra ele 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "academia",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: apresentar a B. pro Tião e pra Dona Cida!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Hoje é segunda. Almoço às duas. Tião, você vem?"
+        },
+        {
+          "quem": "f0",
+          "texto": "Eu vou de terno. Tenho um, do meu casamento."
+        },
+        {
+          "quem": "prot",
+          "texto": "Só não aperta a mão dela igual você aperta a barra do supino."
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: apresentar a B. pro Tião e pra Dona Cida! Hoje é segunda. Almoço às duas. Tião, você vem? Eu vou de terno. Tenho um, do meu casamento. Só não aperta a mão dela igual você aperta a barra do supino."
+    },
+    {
+      "amb": "elevador",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No elevador, a Dona Cida já sabia de tudo. O prédio inteiro já sabia."
+        },
+        {
+          "quem": "f0",
+          "texto": "Fiz bolo de fubá. Ela gosta de fubá, Zé?"
+        },
+        {
+          "quem": "prot",
+          "texto": "Dona Cida, eu nem sei o nome inteiro dela!"
+        },
+        {
+          "quem": "f0",
+          "texto": "Então leva o bolo inteiro, que aí não tem erro."
+        }
+      ],
+      "fala": "No elevador, a Dona Cida já sabia de tudo. O prédio inteiro já sabia. Fiz bolo de fubá. Ela gosta de fubá, Zé? Dona Cida, eu nem sei o nome inteiro dela! Então leva o bolo inteiro, que aí não tem erro."
+    },
+    {
+      "amb": "rua",
+      "hora": "tarde",
+      "emocao": "feliz",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Duas da tarde. A B. chegou de cachecol vermelho, e o Tião chorou antes de dizer oi."
+        },
+        {
+          "quem": "f0",
+          "texto": "Desculpa, moça. É que ele fala de você desde o Dia 1!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Tião! Isso era segredo!"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: chamar a B. pra correr junto amanhã cedo. B: mostrar pra ela a lista dos 30 dias. Ou escreve a sua opção C: a mais curtida vira o Dia 21."
+        }
+      ],
+      "fala": "Duas da tarde. A B. chegou de cachecol vermelho, e o Tião chorou antes de dizer oi. Desculpa, moça. É que ele fala de você desde o Dia 1! Tião! Isso era segredo! A: chamar a B. pra correr junto amanhã cedo. B: mostrar pra ela a lista dos 30 dias. Ou escreve a sua opção C: a mais curtida vira o Dia 21."
+    }
+  ]
+}
