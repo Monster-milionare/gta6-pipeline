@@ -1,0 +1,201 @@
+{
+  "id": "21-dia-21-correndo-com-a-b",
+  "ordem": 21,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 21 DE 30",
+  "titulo": "Dia 21: o Zé foi correr com a B.",
+  "titulo_youtube": "DIA 21/30: o Zé foi correr com a B. e ela passou ele na subida... A, B ou C?",
+  "titulo_curto": "DIA 21: CORRENDO COM A B.",
+  "thumb_texto": "ELA PASSOU ELE",
+  "descricao": "Dia 21 de 30. O Zé não aguentou esperar e chamou a B. pra correr junto de manhã cedo. Ela passou ele na primeira subida, mas depois soltou mais uma pista sobre os 30 dias dela. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: treinar com ela pra uma corrida de rua. B: chamar a B. pra ceia de Natal com a turma. Ou escreve a sua opção C! A mais curtida vira o Dia 22.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 21"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: treinar pra uma corrida de rua",
+      "palavras": [
+        "a",
+        "corrida",
+        "treinar",
+        "rua"
+      ]
+    },
+    "B": {
+      "rotulo": "B: chamar a B. pra ceia de Natal",
+      "palavras": [
+        "b",
+        "ceia",
+        "natal",
+        "turma"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 21,
+    "antes": {
+      "chance": 97,
+      "forma": 71,
+      "moral": 95,
+      "grana": 2
+    },
+    "depois": {
+      "chance": 97,
+      "forma": 73,
+      "moral": 97,
+      "grana": 2
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "academia": [
+        "tiao"
+      ],
+      "rua": [
+        "bia"
+      ],
+      "praca": [
+        "sorveteiro"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.3,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.78,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia, atleta! te espero na esquina 🧣",
+        "traz fôlego 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "você correu bem... pra quem parou 4 vezes kkk 🧣",
+        "os nossos 30 dias acabam no mesmo dia. pensa nisso 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "academia",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "O Zé não aguentou esperar o voto e decidiu sozinho: chamar a B. pra correr junto!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Seis da manhã. Tênis novo, fôlego velho."
+        },
+        {
+          "quem": "f0",
+          "texto": "Ritmo de conversa, Zé. Se não conseguir falar, diminui."
+        },
+        {
+          "quem": "prot",
+          "texto": "Tião, perto dela eu não consigo falar nem parado."
+        }
+      ],
+      "fala": "O Zé não aguentou esperar o voto e decidiu sozinho: chamar a B. pra correr junto! Seis da manhã. Tênis novo, fôlego velho. Ritmo de conversa, Zé. Se não conseguir falar, diminui. Tião, perto dela eu não consigo falar nem parado."
+    },
+    {
+      "amb": "rua",
+      "hora": "manha",
+      "emocao": "surpreso",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na esquina, a B. já estava alongando, de cachecol vermelho até pra correr."
+        },
+        {
+          "quem": "prot",
+          "texto": "Bom dia! Eu corro todo dia, viu? Desde o Dia 3."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Na primeira subida, ela passou o Zé e ainda acenou."
+        },
+        {
+          "quem": "prot",
+          "texto": "Eu tô... guardando energia pro final!"
+        }
+      ],
+      "fala": "Na esquina, a B. já estava alongando, de cachecol vermelho até pra correr. Bom dia! Eu corro todo dia, viu? Desde o Dia 3. Na primeira subida, ela passou o Zé e ainda acenou. Eu tô... guardando energia pro final!"
+    },
+    {
+      "amb": "praca",
+      "hora": "tarde",
+      "emocao": "feliz",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Depois, sorvete de coco pra dois. E ela soltou mais uma pista: os 30 dias dela acabam no mesmo dia que os dele."
+        },
+        {
+          "quem": "f0",
+          "texto": "Dois de coco de novo? Isso já virou tradição."
+        },
+        {
+          "quem": "prot",
+          "texto": "No mesmo dia? Então é tudo junto até o fim!"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: treinar com ela pra uma corrida de rua. B: chamar a B. pra ceia de Natal com a turma. Ou escreve a sua opção C: a mais curtida vira o Dia 22."
+        }
+      ],
+      "fala": "Depois, sorvete de coco pra dois. E ela soltou mais uma pista: os 30 dias dela acabam no mesmo dia que os dele. Dois de coco de novo? Isso já virou tradição. No mesmo dia? Então é tudo junto até o fim! A: treinar com ela pra uma corrida de rua. B: chamar a B. pra ceia de Natal com a turma. Ou escreve a sua opção C: a mais curtida vira o Dia 22."
+    }
+  ]
+}
