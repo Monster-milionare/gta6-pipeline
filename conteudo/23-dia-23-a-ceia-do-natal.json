@@ -1,0 +1,195 @@
+{
+  "id": "23-dia-23-a-ceia-do-natal",
+  "ordem": 23,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 23 DE 30",
+  "titulo": "Dia 23: o Zé convidou a B. pra ceia de Natal com a turma",
+  "titulo_youtube": "DIA 23/30: o Zé convidou a B. pra CEIA DE NATAL e ela nunca teve mais de duas cadeiras. A, B ou C?",
+  "titulo_curto": "DIA 23: A CEIA",
+  "thumb_texto": "A CEIA DE NATAL",
+  "descricao": "Dia 23 de 30. Ninguém votou, então o Zé decidiu sozinho: chamar a B. pra ceia de Natal com a turma. A Dona Cida já levou três panelas, o Tião prometeu o peru, e a B. contou que nunca teve uma ceia com mais de duas cadeiras. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: pedir pra B. levar a sobremesa. B: o Zé fazer o pudim sozinho (sem saber cozinhar). Ou escreve a sua opção C! A mais curtida vira o Dia 24.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 23",
+    "natal"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: pedir pra B. levar a sobremesa",
+      "palavras": [
+        "a",
+        "sobremesa",
+        "levar",
+        "rabanada"
+      ]
+    },
+    "B": {
+      "rotulo": "B: o Zé fazer o pudim sozinho",
+      "palavras": [
+        "b",
+        "pudim",
+        "sozinho",
+        "cozinhar"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 23,
+    "antes": {
+      "chance": 98,
+      "forma": 73,
+      "moral": 98,
+      "grana": 1
+    },
+    "depois": {
+      "chance": 99,
+      "forma": 73,
+      "moral": 99,
+      "grana": 1
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao",
+      "cida"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "predio": [
+        "cida"
+      ],
+      "rua": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.24,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.76,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia! faltam 7 dias 🧣",
+        "li o item 31 de novo. sorri sozinha no ônibus 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "ceia combinada. já separei meu garfo 🧣",
+        "dica: eu como rabanada de tudo 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: chamar a B. pra ceia de Natal com a turma!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Tião, convidei a B. pra ceia. Agora preciso de mesa, peru e personalidade."
+        },
+        {
+          "quem": "f0",
+          "texto": "Peru eu arranjo, Zé. Personalidade, só no Natal do ano que vem."
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: chamar a B. pra ceia de Natal com a turma! Tião, convidei a B. pra ceia. Agora preciso de mesa, peru e personalidade. Peru eu arranjo, Zé. Personalidade, só no Natal do ano que vem."
+    },
+    {
+      "amb": "predio",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No hall, a Dona Cida chegou carregando três panelas e uma opinião sobre o cardápio."
+        },
+        {
+          "quem": "f0",
+          "texto": "Rabanada, farofa e docinho! Quem não gosta de farofa não é de confiança."
+        },
+        {
+          "quem": "prot",
+          "texto": "Dona Cida, a B. nem disse se vem!"
+        }
+      ],
+      "fala": "No hall, a Dona Cida chegou carregando três panelas e uma opinião sobre o cardápio. Rabanada, farofa e docinho! Quem não gosta de farofa não é de confiança. Dona Cida, a B. nem disse se vem!"
+    },
+    {
+      "amb": "rua",
+      "hora": "noite",
+      "emocao": "misterioso",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No ponto de ônibus, a B. ouviu o convite inteiro, de cachecol vermelho."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Ela riu baixinho e disse: nunca tive uma ceia com mais de duas cadeiras. Eu vou."
+        },
+        {
+          "quem": "prot",
+          "texto": "Duas cadeiras? A gente arranja doze!"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: pedir pra B. levar a sobremesa. B: o Zé fazer o pudim sozinho. Ou escreve a sua opção C: a mais curtida vira o Dia 24."
+        }
+      ],
+      "fala": "No ponto de ônibus, a B. ouviu o convite inteiro, de cachecol vermelho. Ela riu baixinho e disse: nunca tive uma ceia com mais de duas cadeiras. Eu vou. Duas cadeiras? A gente arranja doze! A: pedir pra B. levar a sobremesa. B: o Zé fazer o pudim sozinho. Ou escreve a sua opção C: a mais curtida vira o Dia 24."
+    }
+  ]
+}
