@@ -1,0 +1,195 @@
+{
+  "id": "23-dia-23-o-cachecol-torto",
+  "ordem": 23,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 23 DE 30",
+  "titulo": "Dia 23: o Zé fez um cachecol à mão pra B.",
+  "titulo_youtube": "DIA 23/30: o Zé tricotou um cachecol pra B. e ficou TORTO... A, B ou C?",
+  "titulo_curto": "DIA 23: O CACHECOL TORTO",
+  "thumb_texto": "O CACHECOL TORTO",
+  "descricao": "Dia 23 de 30. Vocês escolheram B: um presente feito à mão! A Dona Cida ensinou tricô, o Tião achou que era uma cobra e a B. cantarolou uma música que o Zé conhecia. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: chamar a B. pra ceia de Natal com a turma. B: levar a B. pra ver as luzes de Natal da praça. Ou escreve a sua opção C! A mais curtida vira o Dia 24.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 23",
+    "natal"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: ceia de Natal com a turma",
+      "palavras": [
+        "a",
+        "ceia",
+        "turma",
+        "jantar"
+      ]
+    },
+    "B": {
+      "rotulo": "B: ver as luzes de Natal da praça",
+      "palavras": [
+        "b",
+        "luzes",
+        "praca",
+        "luz"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 23,
+    "antes": {
+      "chance": 98,
+      "forma": 73,
+      "moral": 98,
+      "grana": 1
+    },
+    "depois": {
+      "chance": 99,
+      "forma": 73,
+      "moral": 99,
+      "grana": 0
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "cida",
+      "tiao"
+    ],
+    "amb": {
+      "predio": [
+        "cida"
+      ],
+      "quarto": [
+        "tiao"
+      ],
+      "praca": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.24,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.76,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia! faltam 7 dias 🧣",
+        "vi a Dona Cida comprando lã... suspeito 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "nunca ganhei nada feito à mão 🧣",
+        "amanhã é véspera de Natal. tô livre 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "predio",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Vocês escolheram B: um presente feito à mão! Valeu, Menino Habilidouso!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Dona Cida, me ensina a fazer um cachecol? Igual ao dela, só que meu."
+        },
+        {
+          "quem": "f0",
+          "texto": "Duas agulhas, paciência e nada de pressa, menino."
+        }
+      ],
+      "fala": "Vocês escolheram B: um presente feito à mão! Valeu, Menino Habilidouso! Dona Cida, me ensina a fazer um cachecol? Igual ao dela, só que meu. Duas agulhas, paciência e nada de pressa, menino."
+    },
+    {
+      "amb": "quarto",
+      "hora": "tarde",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Seis horas depois, o cachecol tinha três metros e uma curva no meio."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, isso é um cachecol ou uma cobra de lã?"
+        },
+        {
+          "quem": "prot",
+          "texto": "É estilo, Tião. Cada curva é um dia da lista."
+        }
+      ],
+      "fala": "Seis horas depois, o cachecol tinha três metros e uma curva no meio. Zé, isso é um cachecol ou uma cobra de lã? É estilo, Tião. Cada curva é um dia da lista."
+    },
+    {
+      "amb": "praca",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na praça, a B. enrolou o cachecol torto por cima do vermelho e não tirou mais."
+        },
+        {
+          "quem": "narrador",
+          "texto": "E cantarolou baixinho a mesma música do áudio que o Zé mandou no Dia 17."
+        },
+        {
+          "quem": "prot",
+          "texto": "Você decorou a minha música?"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: chamar a B. pra ceia de Natal com a turma. B: levar a B. pra ver as luzes de Natal da praça. Ou escreve a sua opção C: a mais curtida vira o Dia 24."
+        }
+      ],
+      "fala": "Na praça, a B. enrolou o cachecol torto por cima do vermelho e não tirou mais. E cantarolou baixinho a mesma música do áudio que o Zé mandou no Dia 17. Você decorou a minha música? A: chamar a B. pra ceia de Natal com a turma. B: levar a B. pra ver as luzes de Natal da praça. Ou escreve a sua opção C: a mais curtida vira o Dia 24."
+    }
+  ]
+}
