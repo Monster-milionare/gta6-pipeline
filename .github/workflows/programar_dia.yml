@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "10,40 8-11 * * *"   # 05h10-08h40 Brasilia a cada 30 min: o GitHub atrasa/pula agendados; o programador e idempotente (so faz o que faltar)
     - cron: "20 14,18 * * *"     # reforco a tarde para os horarios da noite
+    - cron: "3 4,6 * * *"         # madrugada: o GitHub vem pulando os disparos da manha
   workflow_dispatch:
 
 permissions:
