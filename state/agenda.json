@@ -1,6 +1,13 @@
 {
  "data": "2026-12-24",
- "shorts": [],
+ "shorts": [
+  {
+   "slot": 0,
+   "id": "24-dia-24-o-pudim-torto",
+   "motor": "2d",
+   "publicar_em": "2026-12-24T21:00:00Z"
+  }
+ ],
  "longo": null,
- "gerado_em": "2026-12-24T15:39:57+00:00"
+ "gerado_em": "2026-12-24T19:28:59+00:00"
 }
