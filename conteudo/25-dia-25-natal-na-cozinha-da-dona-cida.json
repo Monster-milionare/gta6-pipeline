@@ -1,0 +1,199 @@
+{
+  "id": "25-dia-25-natal-na-cozinha-da-dona-cida",
+  "ordem": 25,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 25 DE 30",
+  "titulo": "Dia 25: o Zé passou o Natal na cozinha da Dona Cida",
+  "titulo_youtube": "DIA 25/30: Natal do Zé na cozinha da Dona Cida... e a B. apareceu de cachecol igual. A, B ou C?",
+  "titulo_curto": "DIA 25: NATAL NA COZINHA",
+  "thumb_texto": "NATAL DO ZÉ",
+  "descricao": "Dia 25 de 30. Ninguém votou, então o Zé decidiu sozinho: passar o Natal ajudando a Dona Cida no almoço. Teve cebola atacando em grupo, o Tião de gorro de Papai Noel e a B. na praça de cachecol igual ao dele. Comenta A, B ou a sua própria ideia C: a mais curtida vira o Dia 26.",
+  "comentario_fixado": "A: treinar pra corrida de domingo com o Tião. B: ensaiar o que dizer à B. no Dia 30. Ou escreve a sua opção C! A mais curtida vira o Dia 26.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 25",
+    "natal"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: treinar pra corrida de domingo",
+      "palavras": [
+        "a",
+        "treinar",
+        "corrida",
+        "tiao"
+      ]
+    },
+    "B": {
+      "rotulo": "B: ensaiar o que dizer no Dia 30",
+      "palavras": [
+        "b",
+        "ensaiar",
+        "dia 30",
+        "dizer"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 25,
+    "antes": {
+      "chance": 99,
+      "forma": 73,
+      "moral": 100,
+      "grana": 0
+    },
+    "depois": {
+      "chance": 99,
+      "forma": 74,
+      "moral": 100,
+      "grana": 0
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao",
+      "cida"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "predio": [
+        "cida"
+      ],
+      "praca": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.17,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.75,
+        "camisa": "#2e8b57",
+        "manga": "#2e8b57"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "feliz natal, zé 🎄",
+        "o cachecol serviu? 🧣"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "fiz dois iguais, um pra cada 🧣",
+        "faltam 5 dias. eu tô contando também 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "predio",
+      "hora": "tarde",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: passar o Natal ajudando a Dona Cida no almoço!"
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, descasca a cebola. E sem chorar, hein."
+        },
+        {
+          "quem": "prot",
+          "texto": "Dona Cida, não é choro. É a cebola atacando em grupo!"
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: passar o Natal ajudando a Dona Cida no almoço! Zé, descasca a cebola. E sem chorar, hein. Dona Cida, não é choro. É a cebola atacando em grupo!"
+    },
+    {
+      "amb": "quarto",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No intervalo, o Tião apareceu de gorro de Papai Noel."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, a B. está na janela de cima, olhando o seu cachecol novo."
+        },
+        {
+          "quem": "prot",
+          "texto": "Ela mora aqui, Tião. Isso se chama vizinha."
+        },
+        {
+          "quem": "f0",
+          "texto": "Vizinha que ri do seu pudim torto é nível dois."
+        }
+      ],
+      "fala": "No intervalo, o Tião apareceu de gorro de Papai Noel. Zé, a B. está na janela de cima, olhando o seu cachecol novo. Ela mora aqui, Tião. Isso se chama vizinha. Vizinha que ri do seu pudim torto é nível dois."
+    },
+    {
+      "amb": "praca",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "À noite, na praça, a B. chegou de cachecol igual ao do Zé: os dois vermelhos."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Ela não disse nada. Só abriu a mão: faltam cinco dias."
+        },
+        {
+          "quem": "prot",
+          "texto": "Feliz Natal, B. Eu já ganhei o presente."
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: treinar pra corrida de domingo com o Tião. B: ensaiar o que dizer à B. no Dia 30. Ou escreve a sua opção C: a mais curtida vira o Dia 26."
+        }
+      ],
+      "fala": "À noite, na praça, a B. chegou de cachecol igual ao do Zé: os dois vermelhos. Ela não disse nada. Só abriu a mão: faltam cinco dias. Feliz Natal, B. Eu já ganhei o presente. A: treinar pra corrida de domingo com o Tião. B: ensaiar o que dizer à B. no Dia 30. Ou escreve a sua opção C: a mais curtida vira o Dia 26."
+    }
+  ]
+}
