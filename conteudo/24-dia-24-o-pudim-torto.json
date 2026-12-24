@@ -1,0 +1,195 @@
+{
+  "id": "24-dia-24-o-pudim-torto",
+  "ordem": 24,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 24 DE 30",
+  "titulo": "Dia 24: o Zé fez o pudim da ceia sozinho",
+  "titulo_youtube": "DIA 24/30: o Zé fez o PUDIM da ceia sozinho... e a B. trouxe um presente. A, B ou C?",
+  "titulo_curto": "DIA 24: O PUDIM TORTO",
+  "thumb_texto": "O PUDIM TORTO",
+  "descricao": "Dia 24 de 30. Ninguém votou, então o Zé decidiu sozinho: fazer o pudim da ceia. Ficou torto, a Dona Cida aprovou e a B. chegou com um presente feito à mão. Comenta A, B ou a sua própria ideia C: a mais curtida vira o próximo dia.",
+  "comentario_fixado": "A: levar a B. pra ver as luzes de Natal da praça. B: passar o Natal ajudando a Dona Cida no almoço. Ou escreve a sua opção C! A mais curtida vira o Dia 25.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 24",
+    "natal"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: ver as luzes de Natal da praça",
+      "palavras": [
+        "a",
+        "luzes",
+        "praca",
+        "luz"
+      ]
+    },
+    "B": {
+      "rotulo": "B: almoço de Natal com a Dona Cida",
+      "palavras": [
+        "b",
+        "almoco",
+        "cida",
+        "ajudar"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 24,
+    "antes": {
+      "chance": 99,
+      "forma": 73,
+      "moral": 99,
+      "grana": 1
+    },
+    "depois": {
+      "chance": 99,
+      "forma": 73,
+      "moral": 100,
+      "grana": 0
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao",
+      "cida"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "predio": [
+        "cida"
+      ],
+      "praca": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.21,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.76,
+        "camisa": "#e0a030",
+        "manga": "#e0a030"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "feliz véspera! faltam 6 dias 🧣",
+        "quem faz o pudim? 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "melhor pudim torto da minha vida 🧣",
+        "gostou do cachecol? fiz com as minhas mãos 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "tarde",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: fazer o pudim da ceia!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Tião, leite condensado, ovos e fé. O resto eu improviso."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, o pudim tá fazendo barulho de vulcão!"
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: fazer o pudim da ceia! Tião, leite condensado, ovos e fé. O resto eu improviso. Zé, o pudim tá fazendo barulho de vulcão!"
+    },
+    {
+      "amb": "predio",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No hall, a Dona Cida provou o pudim com cara de jurada."
+        },
+        {
+          "quem": "f0",
+          "texto": "Ficou torto, mas tá doce que só. Igual você, menino."
+        },
+        {
+          "quem": "prot",
+          "texto": "Torto é o novo redondo, Dona Cida."
+        }
+      ],
+      "fala": "No hall, a Dona Cida provou o pudim com cara de jurada. Ficou torto, mas tá doce que só. Igual você, menino. Torto é o novo redondo, Dona Cida."
+    },
+    {
+      "amb": "praca",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na ceia, a B. comeu duas fatias e entregou um presente embrulhado em papel de pão."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Dentro, um cachecol vermelho igual ao dela, feito à mão."
+        },
+        {
+          "quem": "prot",
+          "texto": "Feliz Natal, B. Mesmo sem saber o seu nome."
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: levar a B. pra ver as luzes de Natal da praça. B: passar o Natal ajudando a Dona Cida no almoço. Ou escreve a sua opção C: a mais curtida vira o Dia 25."
+        }
+      ],
+      "fala": "Na ceia, a B. comeu duas fatias e entregou um presente embrulhado em papel de pão. Dentro, um cachecol vermelho igual ao dela, feito à mão. Feliz Natal, B. Mesmo sem saber o seu nome. A: levar a B. pra ver as luzes de Natal da praça. B: passar o Natal ajudando a Dona Cida no almoço. Ou escreve a sua opção C: a mais curtida vira o Dia 25."
+    }
+  ]
+}
