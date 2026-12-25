@@ -1,0 +1,190 @@
+{
+  "id": "26-dia-26-o-ensaio-do-ze",
+  "ordem": 26,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 26 DE 30",
+  "titulo": "Dia 26: o Zé ensaiou o que vai dizer à B.",
+  "titulo_youtube": "DIA 26/30: o Zé ensaiou o discurso pra B. com o Tião de cachecol na cabeça. A, B ou C?",
+  "titulo_curto": "DIA 26: O ENSAIO",
+  "thumb_texto": "O ENSAIO DO ZÉ",
+  "descricao": "Dia 26 de 30. Ninguém votou, então o Zé decidiu sozinho: ensaiar o que dizer à B. no Dia 30. Teve Tião de cachecol na cabeça fazendo a B., discurso de três páginas e a B. no elevador ouvindo o final. Comenta A, B ou a sua própria ideia C: a mais curtida vira o Dia 27.",
+  "comentario_fixado": "A: ensaiar correndo na praça com a B. B: escrever o discurso à mão pro Dia 30. Ou escreve a sua opção C! A mais curtida vira o Dia 27.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 26"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: ensaiar correndo na praça com a B.",
+      "palavras": [
+        "a",
+        "ensaiar",
+        "correndo",
+        "praca"
+      ]
+    },
+    "B": {
+      "rotulo": "B: escrever o discurso à mão pro Dia 30",
+      "palavras": [
+        "b",
+        "escrever",
+        "discurso",
+        "mao"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 26,
+    "antes": {
+      "chance": 99,
+      "forma": 74,
+      "moral": 100,
+      "grana": 0
+    },
+    "depois": {
+      "chance": 99,
+      "forma": 74,
+      "moral": 100,
+      "grana": 0
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "predio": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.13,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.74,
+        "camisa": "#2e8b57",
+        "manga": "#2e8b57"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia, zé ☀️",
+        "ensaiou o que vai me dizer? eu ensaiei e esqueci tudo 🙈"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "guardei o seu ensaio no bolso do cachecol 🧣",
+        "faltam 4 dias 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: ensaiar o que dizer à B. no Dia 30!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Bom dia, B. Eu queria dizer que... o que eu queria dizer mesmo?"
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, eu sou a B. de cachecol na cabeça. Fala comigo."
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: ensaiar o que dizer à B. no Dia 30! Bom dia, B. Eu queria dizer que... o que eu queria dizer mesmo? Zé, eu sou a B. de cachecol na cabeça. Fala comigo."
+    },
+    {
+      "amb": "rua",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na rua, o Zé ensaiou dez vezes, e cada versão ficava mais comprida."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, já tem três páginas. A B. vai querer sentar."
+        },
+        {
+          "quem": "prot",
+          "texto": "Então resumo: oi, eu sou o Zé, contei trinta dias, e valeu cada um."
+        }
+      ],
+      "fala": "Na rua, o Zé ensaiou dez vezes, e cada versão ficava mais comprida. Zé, já tem três páginas. A B. vai querer sentar. Então resumo: oi, eu sou o Zé, contei trinta dias, e valeu cada um."
+    },
+    {
+      "amb": "predio",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "À noite, o elevador abriu: a B., de cachecol, com um sorriso que chegou antes dela."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Ela ouviu o fim do ensaio e só disse: faltam quatro dias. Guarda o resto."
+        },
+        {
+          "quem": "prot",
+          "texto": "Guardado, B."
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: ensaiar correndo na praça com a B. B: escrever o discurso à mão pro Dia 30. Ou escreve a sua opção C: a mais curtida vira o Dia 27."
+        }
+      ],
+      "fala": "À noite, o elevador abriu: a B., de cachecol, com um sorriso que chegou antes dela. Ela ouviu o fim do ensaio e só disse: faltam quatro dias. Guarda o resto. Guardado, B. A: ensaiar correndo na praça com a B. B: escrever o discurso à mão pro Dia 30. Ou escreve a sua opção C: a mais curtida vira o Dia 27."
+    }
+  ]
+}
