@@ -1,26 +1,27 @@
-# Placar do Mata Adentro - 24/12/2026 07:21 UTC
+# Placar do Mata Adentro - 25/12/2026 07:38 UTC
 
-Fonte das views: pagina. Videos medidos (20h+ no ar): 23. Media geral: 190.2 views/dia (janela de 4 dias).
+Fonte das views: pagina. Videos medidos (20h+ no ar): 24. Media geral: 184.5 views/dia (janela de 4 dias).
 
 
 ## Estilos de edicao
 
 | nome | videos | views/dia | peso |
 |---|---|---|---|
-| aquarela | 23 | 190.2 | 1.0 |
+| aquarela | 24 | 184.5 | 1.0 |
 
 ## Formatos
 
 | nome | videos | views/dia | peso |
 |---|---|---|---|
-| serie | 23 | 190.2 | 1.0 |
+| serie | 24 | 184.5 | 1.0 |
 
 ## Ultimos videos
 
 | video | estilo | formato | views |
 |---|---|---|---|
-| Dia 23: o Zé convidou a B. pra ceia de Natal com a turm | aquarela | serie | 318 |
-| Dia 22: o Zé e a B. escreveram o item 31 da lista | aquarela | serie | 298 |
+| Dia 24: o Zé fez o pudim da ceia sozinho | aquarela | serie | 755 |
+| Dia 23: o Zé convidou a B. pra ceia de Natal com a turm | aquarela | serie | 590 |
+| Dia 22: o Zé e a B. escreveram o item 31 da lista | aquarela | serie | 341 |
 | Dia 22: o Zé e a B. escreveram o item 31 da lista | aquarela | serie | 979 |
 | Dia 21: o Zé mostrou a lista dos 30 dias pra B. | aquarela | serie | 90 |
 | Dia 20: o Zé apresentou a B. pro Tião e a Dona Cida | aquarela | serie | 192 |
@@ -33,4 +34,3 @@ Fonte das views: pagina. Videos medidos (20h+ no ar): 23. Media geral: 190.2 vie
 | Dia 13: a revanche contra o Rafa foi na corda, e a B. t | aquarela | serie | 860 |
 | Dia 12: vocês inventaram a opção C e o Zé chamou a B. p | aquarela | serie | 892 |
 | Dia 11: o Zé correu de vermelho e o rival teve a mesma  | aquarela | serie | 1005 |
-| Dia 10: o Zé botou o bilhete na porta errada e o prédio | aquarela | serie | 904 |
