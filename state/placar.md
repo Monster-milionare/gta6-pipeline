@@ -1,36 +1,36 @@
-# Placar do Mata Adentro - 25/12/2026 07:38 UTC
+# Placar do Mata Adentro - 26/12/2026 07:12 UTC
 
-Fonte das views: pagina. Videos medidos (20h+ no ar): 24. Media geral: 184.5 views/dia (janela de 4 dias).
+Fonte das views: pagina. Videos medidos (20h+ no ar): 26. Media geral: 221.4 views/dia (janela de 4 dias).
 
 
 ## Estilos de edicao
 
 | nome | videos | views/dia | peso |
 |---|---|---|---|
-| aquarela | 24 | 184.5 | 1.0 |
+| aquarela | 26 | 221.4 | 1.0 |
 
 ## Formatos
 
 | nome | videos | views/dia | peso |
 |---|---|---|---|
-| serie | 24 | 184.5 | 1.0 |
+| serie | 26 | 221.4 | 1.0 |
 
 ## Ultimos videos
 
 | video | estilo | formato | views |
 |---|---|---|---|
-| Dia 24: o Zé fez o pudim da ceia sozinho | aquarela | serie | 755 |
-| Dia 23: o Zé convidou a B. pra ceia de Natal com a turm | aquarela | serie | 590 |
-| Dia 22: o Zé e a B. escreveram o item 31 da lista | aquarela | serie | 341 |
-| Dia 22: o Zé e a B. escreveram o item 31 da lista | aquarela | serie | 979 |
-| Dia 21: o Zé mostrou a lista dos 30 dias pra B. | aquarela | serie | 90 |
-| Dia 20: o Zé apresentou a B. pro Tião e a Dona Cida | aquarela | serie | 192 |
-| Dia 19: o Zé jurou não fazer nenhuma pergunta pra B. | aquarela | serie | 790 |
-| Dia 18: o Zé foi buscar a B. na rodoviária com um carta | aquarela | serie | 919 |
-| Dia 17: o Zé mandou um áudio cantando pra B. | aquarela | serie | 230 |
-| Dia 16: o Zé ligou pra B. e só conseguiu dizer uma pala | aquarela | serie | 797 |
-| Dia 15: o Zé torceu pela B. com uma panela e uma toalha | aquarela | serie | 866 |
-| Dia 14: a B. saiu cedinho de mala e deixou um desenho d | aquarela | serie | 985 |
-| Dia 13: a revanche contra o Rafa foi na corda, e a B. t | aquarela | serie | 860 |
-| Dia 12: vocês inventaram a opção C e o Zé chamou a B. p | aquarela | serie | 892 |
-| Dia 11: o Zé correu de vermelho e o rival teve a mesma  | aquarela | serie | 1005 |
+| Dia 25: o Zé passou o Natal na cozinha da Dona Cida | aquarela | serie | 937 |
+| Dia 24: o Zé fez o pudim da ceia sozinho | aquarela | serie | 978 |
+| Dia 23: o Zé convidou a B. pra ceia de Natal com a turm | aquarela | serie | 623 |
+| Dia 22: o Zé e a B. escreveram o item 31 da lista | aquarela | serie | 343 |
+| Dia 22: o Zé e a B. escreveram o item 31 da lista | aquarela | serie | 980 |
+| Dia 21: o Zé mostrou a lista dos 30 dias pra B. | aquarela | serie | 92 |
+| Dia 20: o Zé apresentou a B. pro Tião e a Dona Cida | aquarela | serie | 193 |
+| Dia 19: o Zé jurou não fazer nenhuma pergunta pra B. | aquarela | serie | 791 |
+| Dia 18: o Zé foi buscar a B. na rodoviária com um carta | aquarela | serie | 920 |
+| Dia 17: o Zé mandou um áudio cantando pra B. | aquarela | serie | 231 |
+| Dia 16: o Zé ligou pra B. e só conseguiu dizer uma pala | aquarela | serie | 799 |
+| Dia 15: o Zé torceu pela B. com uma panela e uma toalha | aquarela | serie | 868 |
+| Dia 14: a B. saiu cedinho de mala e deixou um desenho d | aquarela | serie | 986 |
+| Dia 13: a revanche contra o Rafa foi na corda, e a B. t | aquarela | serie | 861 |
+| Dia 12: vocês inventaram a opção C e o Zé chamou a B. p | aquarela | serie | 893 |
