@@ -1,0 +1,194 @@
+{
+  "id": "27-dia-27-o-discurso-a-mao",
+  "ordem": 27,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 27 DE 30",
+  "titulo": "Dia 27: o Zé escreveu o discurso à mão pra B.",
+  "titulo_youtube": "DIA 27/30: o Zé escreveu o discurso à mão e o vento levou a página 2. A, B ou C?",
+  "titulo_curto": "DIA 27: O DISCURSO",
+  "thumb_texto": "O DISCURSO DO ZÉ",
+  "descricao": "Dia 27 de 30. Ninguém votou, então o Zé decidiu sozinho: escrever à mão o discurso do Dia 30. Teve letra de médico, a Dona Cida contando onze 'enfim' e o vento levando a página 2 até a B. Comenta A, B ou a sua própria ideia C: a mais curtida vira o Dia 28.",
+  "comentario_fixado": "A: pedir pro Tião ouvir o discurso inteiro. B: decorar o discurso e jogar o papel fora. Ou escreve a sua opção C! A mais curtida vira o Dia 28.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 27"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: pedir pro Tião ouvir o discurso inteiro",
+      "palavras": [
+        "a",
+        "tiao",
+        "ouvir",
+        "discurso"
+      ]
+    },
+    "B": {
+      "rotulo": "B: decorar o discurso e jogar o papel fora",
+      "palavras": [
+        "b",
+        "decorar",
+        "jogar",
+        "papel"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 27,
+    "antes": {
+      "chance": 99,
+      "forma": 74,
+      "moral": 100,
+      "grana": 0
+    },
+    "depois": {
+      "chance": 99,
+      "forma": 74,
+      "moral": 100,
+      "grana": 0
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao",
+      "cida"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "predio": [
+        "cida"
+      ],
+      "praca": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.09,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.74,
+        "camisa": "#2e8b57",
+        "manga": "#2e8b57"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia, zé ☀️",
+        "vi uma caneta azul na sua mão ontem. segredo? 👀"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "a página 2 tá comigo. só li a primeira linha 🧣",
+        "faltam 3 dias 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: escrever à mão o discurso do Dia 30!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Papel bonito, caneta azul, e uma letra que nem eu entendo."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, isso é um discurso ou uma receita de pudim torto?"
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: escrever à mão o discurso do Dia 30! Papel bonito, caneta azul, e uma letra que nem eu entendo. Zé, isso é um discurso ou uma receita de pudim torto?"
+    },
+    {
+      "amb": "predio",
+      "hora": "tarde",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "No prédio, a Dona Cida leu a primeira página e tirou os óculos."
+        },
+        {
+          "quem": "f0",
+          "texto": "Meu filho, está lindo, mas a palavra enfim aparece onze vezes."
+        },
+        {
+          "quem": "prot",
+          "texto": "Então corto o enfim e deixo só o que eu sinto."
+        }
+      ],
+      "fala": "No prédio, a Dona Cida leu a primeira página e tirou os óculos. Meu filho, está lindo, mas a palavra enfim aparece onze vezes. Então corto o enfim e deixo só o que eu sinto."
+    },
+    {
+      "amb": "praca",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "À noite, na praça, o vento levou a página dois até os pés da B., de cachecol."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Ela leu só a primeira linha, sorriu e devolveu dobrada: faltam três dias."
+        },
+        {
+          "quem": "prot",
+          "texto": "Era a página mais importante, B.!"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: pedir pro Tião ouvir o discurso inteiro. B: decorar o discurso e jogar o papel fora. Ou escreve a sua opção C: a mais curtida vira o Dia 28."
+        }
+      ],
+      "fala": "À noite, na praça, o vento levou a página dois até os pés da B., de cachecol. Ela leu só a primeira linha, sorriu e devolveu dobrada: faltam três dias. Era a página mais importante, B.! A: pedir pro Tião ouvir o discurso inteiro. B: decorar o discurso e jogar o papel fora. Ou escreve a sua opção C: a mais curtida vira o Dia 28."
+    }
+  ]
+}
