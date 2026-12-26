@@ -2,7 +2,7 @@
  "temporada": 1,
  "titulo": "O Zé tem 30 dias pra descobrir quem é B.",
  "formato": "2d",
- "dia": 26,
+ "dia": 27,
  "atributos": {
   "chance": 99,
   "forma": 74,
@@ -10,7 +10,7 @@
   "grana": 0
  },
  "bia": {
-  "misterio": 0.13,
+  "misterio": 0.09,
   "revela": [
    "olhos",
    "sorriso"
@@ -60,7 +60,8 @@
    "disse que nunca teve uma ceia com mais de duas cadeiras e aceitou ir na ceia de Natal com a turma",
    "comeu duas fatias do pudim torto do Zé na ceia",
    "fez um cachecol vermelho à mão pro Zé, igual ao dela",
-   "ensaiou o que vai dizer ao Zé e esqueceu tudo; guardou o ensaio do Zé no bolso do cachecol"
+   "ensaiou o que vai dizer ao Zé e esqueceu tudo; guardou o ensaio do Zé no bolso do cachecol",
+   "deixou a página 2 do discurso do Zé voar até os pés dela, leu só a primeira linha e devolveu dobrada"
   ]
  },
  "visual": {
@@ -421,6 +422,20 @@
    "opcoes": {
     "A": "ensaiar correndo na praça com a B.",
     "B": "escrever o discurso à mão pro Dia 30",
+    "C": "ideia livre dos comentários (a mais curtida)"
+   },
+   "escolha": "B (sem voto até a escrita do dia 27: o Zé decidiu sozinho e escreveu o discurso à mão pro Dia 30)",
+   "contagem": {
+    "A": 0,
+    "B": 0
+   }
+  },
+  {
+   "dia": 27,
+   "id": "27-dia-27-o-discurso-a-mao",
+   "opcoes": {
+    "A": "pedir pro Tião ouvir o discurso inteiro",
+    "B": "decorar o discurso e jogar o papel fora",
     "C": "ideia livre dos comentários (a mais curtida)"
    }
   }
