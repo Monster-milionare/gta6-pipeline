@@ -57,13 +57,14 @@ def agendar(c, quando):
     from googleapiclient.http import MediaFileUpload
     cr = Credentials.from_authorized_user_file("token.json")
     if not cr.valid: cr.refresh(Request())
-    y = build("youtube", "v3", credentials=cr); meu = y.channels().list(part="id", mine=True).execute()["items"][0]["id"]
-    if meu != CANAL: raise SystemExit("a chave e de outro canal: nada foi enviado")
+    y = build("youtube", "v3", credentials=cr)
     pasta = Path(tempfile.mkdtemp()); base = f"https://github.com/{FONTE}/releases/download/prontos3d/{c['id']}"
     v = baixar(base + ".mp4", pasta / "v.mp4", 1_000_000); r = requests.get(base + ".txt", timeout=60); t, d = textos(c, r.content.decode("utf-8", "ignore") if r.status_code == 200 else "")
     corpo = {"snippet": {"title": t, "description": d, "tags": TAGS, "categoryId": "23", "defaultLanguage": "pt-BR", "defaultAudioLanguage": "pt-BR"},
              "status": {"privacyStatus": "private", "publishAt": quando.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"), "selfDeclaredMadeForKids": False}}
-    vid = y.videos().insert(part="snippet,status", body=corpo, media_body=MediaFileUpload(str(v), chunksize=-1, resumable=True)).execute()["id"]
+    vid = y.videos().insert(part="snippet,status", body=corpo, media_body=MediaFileUpload(str(v), chunksize=-1, resumable=True)).execute()
+    if vid["snippet"]["channelId"] != CANAL: raise SystemExit(f"ATENCAO: o video {vid['id']} subiu em outro canal ({vid['snippet']['channelId']})")   # a chave so tem permissao de envio, entao a conferencia e na resposta
+    vid = vid["id"]
     try: y.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(baixar(base + ".jpg", pasta / "c.jpg", 5000)))).execute()
     except Exception as e: print("capa nao entrou:", str(e)[:120])
     return vid
