@@ -1,0 +1,193 @@
+{
+  "id": "28-dia-28-o-discurso-decorado",
+  "ordem": 28,
+  "formato": "serie",
+  "motor": "2d",
+  "estilo": "aquarela",
+  "tema": "30 dias pra mudar",
+  "episodio": "DIA 28 DE 30",
+  "titulo": "Dia 28: o Zé decorou o discurso e jogou o papel fora",
+  "titulo_youtube": "DIA 28/30: o Zé decorou o discurso pra B. e misturou com a receita do pudim. A, B ou C?",
+  "titulo_curto": "DIA 28: DECOREBA",
+  "thumb_texto": "O DISCURSO DECORADO",
+  "descricao": "Dia 28 de 30. Ninguém votou, então o Zé decidiu sozinho: decorar o discurso e jogar o papel fora. Na academia, o Tião virou plateia e o discurso virou receita de pudim. Faltam dois dias! Comenta A, B ou a sua própria ideia C: a mais curtida vira o Dia 29.",
+  "comentario_fixado": "A: ensaiar o discurso na frente da turma toda. B: dormir cedo e confiar na memória. Ou escreve a sua opção C! A mais curtida vira o Dia 29.",
+  "tags": [
+    "30 dias pra mudar",
+    "serie",
+    "voce decide",
+    "romance",
+    "humor",
+    "animacao",
+    "dia 28"
+  ],
+  "votacao": {
+    "A": {
+      "rotulo": "A: ensaiar o discurso na frente da turma toda",
+      "palavras": [
+        "a",
+        "ensaiar",
+        "discurso",
+        "turma"
+      ]
+    },
+    "B": {
+      "rotulo": "B: dormir cedo e confiar na memória",
+      "palavras": [
+        "b",
+        "dormir",
+        "cedo",
+        "memoria"
+      ]
+    }
+  },
+  "serie": {
+    "dia": 28,
+    "antes": {
+      "chance": 99,
+      "forma": 74,
+      "moral": 100,
+      "grana": 0
+    },
+    "depois": {
+      "chance": 99,
+      "forma": 75,
+      "moral": 100,
+      "grana": 0
+    }
+  },
+  "elenco": {
+    "prot": "ze",
+    "f": [
+      "tiao"
+    ],
+    "amb": {
+      "quarto": [
+        "tiao"
+      ],
+      "academia": [
+        "tiao"
+      ],
+      "rua": [
+        "bia"
+      ]
+    },
+    "visual": {
+      "bia": {
+        "misterio": 0.07,
+        "revela": [
+          "olhos",
+          "sorriso"
+        ]
+      },
+      "ze": {
+        "barriga": 0.73,
+        "camisa": "#2e8b57",
+        "manga": "#2e8b57"
+      }
+    }
+  },
+  "celular": [
+    {
+      "quando": 0.15,
+      "de": "B.",
+      "msgs": [
+        "bom dia, zé ☀️",
+        "soube que vc rasgou o papel. coragem ou desespero? 🧣"
+      ],
+      "passo": 0.9,
+      "fica": 1.2
+    },
+    {
+      "quando": "fim",
+      "de": "B.",
+      "msgs": [
+        "vc errou o começo 3 vezes e eu amei kkk 🧣",
+        "faltam 2 dias 👀"
+      ],
+      "passo": 1.3,
+      "fica": 2.6
+    }
+  ],
+  "cenas": [
+    {
+      "amb": "quarto",
+      "hora": "manha",
+      "emocao": "engracado",
+      "cams": [
+        "f0",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Ninguém votou, então o Zé decidiu sozinho: decorar o discurso e jogar o papel fora!"
+        },
+        {
+          "quem": "prot",
+          "texto": "Zero papel, zero vento. Agora o discurso mora na minha cabeça."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, a sua cabeça perdeu a chave de casa ontem."
+        }
+      ],
+      "fala": "Ninguém votou, então o Zé decidiu sozinho: decorar o discurso e jogar o papel fora! Zero papel, zero vento. Agora o discurso mora na minha cabeça. Zé, a sua cabeça perdeu a chave de casa ontem."
+    },
+    {
+      "amb": "academia",
+      "hora": "dia",
+      "emocao": "surpreso",
+      "cams": [
+        "f0",
+        "eu-lado",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "Na academia, o Tião virou plateia e o Zé recitou correndo na esteira."
+        },
+        {
+          "quem": "prot",
+          "texto": "Queridos amigos: três ovos, uma xícara de amor e o resto é coragem."
+        },
+        {
+          "quem": "f0",
+          "texto": "Zé, você misturou o discurso com a receita do pudim!"
+        }
+      ],
+      "fala": "Na academia, o Tião virou plateia e o Zé recitou correndo na esteira. Queridos amigos: três ovos, uma xícara de amor e o resto é coragem. Zé, você misturou o discurso com a receita do pudim!"
+    },
+    {
+      "amb": "rua",
+      "hora": "noite",
+      "emocao": "feliz",
+      "cams": [
+        "eu-lado",
+        "eu-frente",
+        "ampla"
+      ],
+      "falas": [
+        {
+          "quem": "narrador",
+          "texto": "À noite, no ponto de ônibus, a B. apareceu de cachecol e ouviu o Zé errar o começo três vezes."
+        },
+        {
+          "quem": "narrador",
+          "texto": "Ela riu com a voz rouca e disse: faltam dois dias."
+        },
+        {
+          "quem": "prot",
+          "texto": "Eu sabia tudo, até você chegar, B.!"
+        },
+        {
+          "quem": "narrador",
+          "texto": "A: ensaiar o discurso na frente da turma toda. B: dormir cedo e confiar na memória. Ou escreve a sua opção C: a mais curtida vira o Dia 29."
+        }
+      ],
+      "fala": "À noite, no ponto de ônibus, a B. apareceu de cachecol e ouviu o Zé errar o começo três vezes. Ela riu com a voz rouca e disse: faltam dois dias. Eu sabia tudo, até você chegar, B.! A: ensaiar o discurso na frente da turma toda. B: dormir cedo e confiar na memória. Ou escreve a sua opção C: a mais curtida vira o Dia 29."
+    }
+  ]
+}
