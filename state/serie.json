@@ -2,15 +2,15 @@
  "temporada": 1,
  "titulo": "O Zé tem 30 dias pra descobrir quem é B.",
  "formato": "2d",
- "dia": 27,
+ "dia": 28,
  "atributos": {
   "chance": 99,
-  "forma": 74,
+  "forma": 75,
   "moral": 100,
   "grana": 0
  },
  "bia": {
-  "misterio": 0.09,
+  "misterio": 0.07,
   "revela": [
    "olhos",
    "sorriso"
@@ -61,12 +61,13 @@
    "comeu duas fatias do pudim torto do Zé na ceia",
    "fez um cachecol vermelho à mão pro Zé, igual ao dela",
    "ensaiou o que vai dizer ao Zé e esqueceu tudo; guardou o ensaio do Zé no bolso do cachecol",
-   "deixou a página 2 do discurso do Zé voar até os pés dela, leu só a primeira linha e devolveu dobrada"
+   "deixou a página 2 do discurso do Zé voar até os pés dela, leu só a primeira linha e devolveu dobrada",
+   "ouviu o Zé errar o começo do discurso três vezes e riu com a voz rouca de tanto rir"
   ]
  },
  "visual": {
   "ze": {
-   "barriga": 0.74
+   "barriga": 0.73
   }
  },
  "historico": [
@@ -436,6 +437,20 @@
    "opcoes": {
     "A": "pedir pro Tião ouvir o discurso inteiro",
     "B": "decorar o discurso e jogar o papel fora",
+    "C": "ideia livre dos comentários (a mais curtida)"
+   },
+   "escolha": "B (sem voto: o Dia 27 só sai às 12h do dia 27; o Zé decidiu sozinho e decorou o discurso, jogando o papel fora)",
+   "contagem": {
+    "A": 0,
+    "B": 0
+   }
+  },
+  {
+   "dia": 28,
+   "id": "28-dia-28-o-discurso-decorado",
+   "opcoes": {
+    "A": "ensaiar o discurso na frente da turma toda",
+    "B": "dormir cedo e confiar na memória",
     "C": "ideia livre dos comentários (a mais curtida)"
    }
   }
