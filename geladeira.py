@@ -47,7 +47,7 @@ def textos(c, creditos):
     else: d += ["Se inscreve que amanhã tem mais barraco!", ""]
     d += ["Humor para maiores de 16 anos. Personagens originais, animação 3D.", ""]
     if creditos.strip(): d += [creditos.strip(), ""]
-    d += ["#shorts #barraconageladeira #humor #animacao3d #comidasfalantes"]
+    d += ["#animacao3d #humor #comidafalante #barraconageladeira #shorts"]
     return t, "\n".join(d).replace("<", "").replace(">", "")[:4900]
 
 
