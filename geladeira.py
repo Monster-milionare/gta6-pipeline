@@ -12,6 +12,7 @@ FONTE = "Monster-milionare/plano-b-pipeline"
 BR = ZoneInfo("America/Sao_Paulo")
 ESTADO = Path(__file__).resolve().parent / "state" / "geladeira.json"
 HORARIOS = [("12:00", "barraco"), ("18:30", "reality")]
+VOZES_NOVAS = "2026-12-28T06:00:00Z"      # render mais velho que isso ainda tem as vozes antigas: a fabrica esta refazendo, espera
 CANAL = "UC-Z7zfatKJXqgNS3NOhdoRA"
 TAGS = ["barraco na geladeira", "festa das comidas", "comidas falantes", "animação 3d", "humor", "comédia brasileira", "reality", "desenho engraçado", "shorts"]
 
@@ -25,7 +26,7 @@ def prontos():
     h = {"Accept": "application/vnd.github+json"}
     if os.environ.get("GH_TOKEN"): h["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
     r = requests.get(f"https://api.github.com/repos/{FONTE}/releases/tags/prontos3d", headers=h, timeout=60); r.raise_for_status()
-    n = {a["name"] for a in r.json()["assets"]}; ids = sorted(x[:-4] for x in n if x.startswith("gel-") and x.endswith(".mp4") and x[:-4] + ".json" in n); L = []
+    n = {a["name"] for a in r.json()["assets"] if a.get("updated_at", "9") >= VOZES_NOVAS}; ids = sorted(x[:-4] for x in n if x.startswith("gel-") and x.endswith(".mp4") and x[:-4] + ".json" in n); L = []
     for i in ids:
         c = requests.get(f"https://github.com/{FONTE}/releases/download/prontos3d/{i}.json", timeout=60); c.raise_for_status(); L.append(json.loads(c.content.decode("utf-8")))
     return sorted(L, key=lambda c: c.get("ordem", 999))
