@@ -1,4 +1,4 @@
-# Supervisor geral - Mata Adentro (28/12/2026 08:00 UTC)
+# Supervisor geral - Mata Adentro (29/12/2026 08:15 UTC)
 
 ## Alertas
 
@@ -7,8 +7,8 @@
 - CENARIO repetido: 'predio' aparece em 7 dos ultimos 8 Shorts.
 - CENARIO repetido: 'quarto' aparece em 7 dos ultimos 8 Shorts.
 - CENARIO repetido: 'rua' aparece em 5 dos ultimos 8 Shorts.
-- MODELO repetido: 'tiao' aparece em 8 dos ultimos 8 Shorts.
 - MODELO repetido: 'cida' aparece em 6 dos ultimos 8 Shorts.
+- MODELO repetido: 'tiao' aparece em 8 dos ultimos 8 Shorts.
 - MODELO repetido: 'ze' aparece em 8 dos ultimos 8 Shorts.
 - ESTOQUE baixo de Shorts 2D liberados: 1 (meta >= 3).
 - ESTOQUE total de roteiros liberados: 1 (meta >= 8).
@@ -28,10 +28,10 @@
 
 | tema | videos | views/dia | peso |
 |---|---|---|---|
-| 30 dias pra mudar | 26 | 177 | 1.0 |
+| 30 dias pra mudar | 26 | 172 | 1.0 |
 
 ## Foco por formato
 
 | formato | videos | views/dia | peso |
 |---|---|---|---|
-| serie | 26 | 177 | 1.0 |
+| serie | 26 | 172 | 1.0 |
