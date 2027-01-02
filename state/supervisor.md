@@ -1,4 +1,4 @@
-# Supervisor geral - Mata Adentro (01/01/2027 08:08 UTC)
+# Supervisor geral - Mata Adentro (02/01/2027 07:41 UTC)
 
 ## Alertas
 
@@ -8,8 +8,8 @@
 - CENARIO repetido: 'quarto' aparece em 7 dos ultimos 8 Shorts.
 - CENARIO repetido: 'rua' aparece em 5 dos ultimos 8 Shorts.
 - MODELO repetido: 'tiao' aparece em 8 dos ultimos 8 Shorts.
-- MODELO repetido: 'cida' aparece em 6 dos ultimos 8 Shorts.
 - MODELO repetido: 'ze' aparece em 8 dos ultimos 8 Shorts.
+- MODELO repetido: 'cida' aparece em 6 dos ultimos 8 Shorts.
 - ESTOQUE baixo de Shorts 2D liberados: 1 (meta >= 3).
 - ESTOQUE total de roteiros liberados: 1 (meta >= 8).
 
